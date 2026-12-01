@@ -201,6 +201,9 @@
   function campiValidi(contenitore) {
     var campi = contenitore.querySelectorAll("input, select, textarea");
     for (var i = 0; i < campi.length; i++) {
+      // I campi nascosti non contano: per il regalo dei soci la scelta
+      // dell'ente è nascosta, e altrimenti bloccava l'invio senza dire nulla.
+      if (campi[i].closest("[hidden]")) continue;
       if (!campi[i].checkValidity()) {
         campi[i].reportValidity();
         return false;
