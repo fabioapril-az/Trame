@@ -2115,3 +2115,7 @@ p {
 @media (max-width: 1140px) and (min-width: 721px) {
   .nav > .btn { display: none; }
 }
+@media (max-width: 920px) and (min-width: 721px) {
+  .nav__list { gap: 13px; }
+  .nav__link { font-size: 0.82rem; }
+}
