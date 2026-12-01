@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campagna di Natale — Progetto TraMe</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500&family=Caveat:wght@500;600;700&family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container admin-header">
+      <a href="index.html" class="logo">
+        <img src="assets/img/logo-icon.png" alt="" class="logo__icon logo__icon--header">
+        <span class="logo__text">
+          <span class="logo__word">TraMe</span>
+          <span class="logo__tagline">campagna di Natale</span>
+        </span>
+      </a>
+      <div class="admin-header__user">
+        <span id="auth-user-label">Non collegato</span>
+        <button type="button" class="btn btn--primary btn--small" id="btn-login">Accedi</button>
+        <button type="button" class="btn btn--outline btn--small" id="btn-logout" hidden>Esci</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="page-hero__eyebrow">Area riservata</span>
+        <h1>Campagna di Natale</h1>
+        <p class="page-hero__subtitle">Buoni regalo venduti e attivati, conteggio della donazione in beneficenza e voti per ente.</p>
+        <p class="page-hero__subtitle">
+          <a href="admin-soci.html">vai a Libro Soci →</a> ·
+          <a href="admin-pagamenti.html">vai a Pagamenti →</a> ·
+          <a href="natale.html" target="_blank" rel="noopener">apri la pagina pubblica →</a>
+        </p>
+      </div>
+    </section>
+    <div class="container">
+      <p class="form-note" id="auth-gate-note">Accedi con il tuo account Microsoft per continuare.</p>
+    </div>
+    <div id="area-riservata" hidden>
+      <section class="section" style="padding-top:30px;">
+        <div class="container">
+          <p class="form-note" id="nt-status" role="status" hidden></p>
+
+          <div class="admin-panel an-pannello" id="nt-pannello-riepilogo" hidden>
+            <h3>Donazione in beneficenza</h3>
+            <p class="form-note" id="nt-periodo"></p>
+            <div class="an-kpi" id="nt-kpi"></div>
+            <p class="form-note">Contano tutti i nuovi soci del periodo (da qualunque canale, anche prenotando un evento o registrati
+              in admin), esclusi i rinnovi e i soci nati da un buono, più i buoni da 15 € pagati entro la fine della campagna,
+              anche se attivati dopo. I buoni da 10 € dei soci non portano donazione. I rimborsati non contano.</p>
+            <h4>Voti per ente</h4>
+            <div style="overflow-x:auto;" id="nt-voti"></div>
+          </div>
+
+          <div class="admin-panel an-pannello">
+            <div class="an-intestazione">
+              <h3>Buoni regalo</h3>
+              <div class="an-intestazione__azioni">
+                <label class="an-filtro">Tipo
+                  <select id="nt-tipo">
+                    <option value="">Tutti</option>
+                    <option value="socio_10">Regalo socio (10 €)</option>
+                    <option value="natale_15">Regalo con donazione (15 €)</option>
+                  </select>
+                </label>
+                <label class="an-filtro">Stato
+                  <select id="nt-stato">
+                    <option value="">Tutti</option>
+                    <option value="pagato">Da attivare</option>
+                    <option value="attivato">Attivati</option>
+                    <option value="scaduto">Scaduti</option>
+                    <option value="rimborsato">Rimborsati</option>
+                  </select>
+                </label>
+                <button type="button" class="btn btn--primary btn--small" id="nt-aggiorna">Aggiorna</button>
+              </div>
+            </div>
+            <p class="form-note">Rimborso di un buono non ancora attivato: prima restituisci i soldi dalla dashboard di Stripe, poi premi
+              "Segna rimborsato" (non muove denaro, aggiorna solo il gestionale). Un buono già attivato si rimborsa come tessera, dal Libro Soci.</p>
+            <div style="overflow-x:auto;" id="nt-buoni"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__bottom">
+        <span>© <span id="year">2026</span> Progetto TraMe — Associazione culturale</span>
+        <span>TraMe, insieme ♥</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@azure/msal-browser@5.19.0/lib/msal-browser.min.js"></script>
+  <script src="assets/js/trame-config.js"></script>
+  <script src="assets/js/trame-api.js"></script>
+  <script src="assets/js/msal-auth.js"></script>
+  <script src="assets/js/admin-natale.js"></script>
+</body>
+</html>

@@ -88,7 +88,7 @@
 
   // --- Elenco pagamenti ---
 
-  var TIPO_LABELS = { evento: "Evento", tessera: "Tessera" };
+  var TIPO_LABELS = { evento: "Evento", tessera: "Tessera", buono: "Buono regalo" };
   var STATO_LABELS = {
     confermata: "Confermata", in_attesa: "In attesa pagamento", annullata: "Annullata",
     rimborso_richiesto: "Rimborso richiesto", rimborsato: "Rimborsato",
@@ -264,7 +264,7 @@
 
   function nomeFileCsv(filtri) {
     var parti = ["pagamenti"];
-    if (filtri.tipo) parti.push(filtri.tipo === "evento" ? "eventi" : "tessere");
+    if (filtri.tipo) parti.push({ evento: "eventi", tessera: "tessere", buono: "buoni-regalo" }[filtri.tipo] || filtri.tipo);
     if (filtri.eventoId) {
       var select = document.getElementById("pag-filtro-evento");
       var titolo = select.options[select.selectedIndex] ? select.options[select.selectedIndex].text : "";

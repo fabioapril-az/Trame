@@ -34,6 +34,18 @@
     prezzo_richiesto: "Per aprire le iscrizioni inserisci almeno un prezzo tra Singolo, Gruppo e Aperitivo.",
     opzioni_non_piu_supportate: "Le modalità di partecipazione non sono più supportate: usa i prezzi Singolo, Gruppo e Aperitivo.",
     funzione_non_disponibile: "Questa funzione non è più disponibile. Per informazioni scrivici a info@progettotrame.org.",
+    campagna_non_trovata: "Al momento non ci sono campagne attive.",
+    campagna_non_attiva: "La campagna di Natale è terminata: i buoni non si possono più acquistare.",
+    campagna_non_pronta: "Questa proposta apre a breve: stiamo scegliendo gli enti da sostenere.",
+    ente_non_valido: "Scegli l'ente a cui destinare la donazione.",
+    voto_non_ammesso: "Il regalo per i soci non prevede il voto per la donazione.",
+    buono_richiede_socio_attivo: "Il regalo a prezzo speciale è riservato ai soci con la tessera attiva: usa l'email, il nome e il cognome con cui sei iscritto. In alternativa puoi regalare la tessera a 15 €.",
+    buono_non_trovato: "Buono non trovato: controlla il codice.",
+    buono_gia_usato: "Questo buono è già stato attivato.",
+    buono_scaduto: "Questo buono è scaduto: non si può più attivare.",
+    buono_rimborsato: "Questo buono è stato rimborsato e non è più valido.",
+    buono_socio_gia_attivo: "Con questa email risulti già socio con la tessera attiva: il buono resta valido e puoi regalarlo a un'altra persona.",
+    email_ripetuta: "Hai indicato la stessa email più volte.",
     validation_error: "Controlla i dati inseriti.",
     internal_error: "Si è verificato un errore imprevisto. Riprova più tardi."
   };

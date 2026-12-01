@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Il tuo buono regalo — Progetto TraMe</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500&family=Caveat:wght@500;600;700&family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <img src="assets/img/logo-icon.png" alt="" class="logo__icon logo__icon--header">
+        <span class="logo__text">
+          <span class="logo__word">TraMe</span>
+          <span class="logo__tagline">tra me, insieme <span class="heart">♥</span></span>
+        </span>
+      </a>
+      <nav class="nav">
+        <ul class="nav__list">
+          <li><a href="index.html" class="nav__link">Home</a></li>
+          <li><a href="chi-siamo.html" class="nav__link">Chi siamo</a></li>
+          <li><a href="eventi.html" class="nav__link">Eventi</a></li>
+          <li><a href="fili.html" class="nav__link">I Fili di TraMe</a></li>
+          <li><a href="contatti.html" class="nav__link">Contatti</a></li>
+          <li><a href="diventa-socio.html" class="nav__link">Diventa socio</a></li>
+        </ul>
+        <a href="eventi.html" class="btn btn--primary">Scopri gli eventi</a>
+      </nav>
+      <button class="nav__toggle" aria-label="Apri il menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="section buono-pagina">
+      <div class="container" style="max-width:900px;">
+
+        <p class="form-note" id="buono-caricamento">Caricamento del buono…</p>
+        <div class="coming-soon" id="buono-errore" hidden>
+          <span class="coming-soon__icon" aria-hidden="true">🎁</span>
+          <h2 id="buono-errore-titolo">Buono non trovato</h2>
+          <p id="buono-errore-testo">Controlla di aver aperto il link completo ricevuto via email.</p>
+          <a href="natale.html" class="btn btn--primary">Torna alla pagina di Natale</a>
+        </div>
+
+        <div class="buono-strumenti" id="buono-strumenti" hidden>
+          <p class="form-note" id="buono-stato"></p>
+          <div class="admin-form__actions">
+            <button type="button" class="btn btn--primary" id="buono-stampa">Stampa o salva in PDF</button>
+            <a href="#" class="btn btn--outline" id="buono-attiva-link">Attivalo ora →</a>
+          </div>
+          <p class="form-note">Per salvarlo in PDF scegli "Salva come PDF" come stampante. Si stampa su un foglio A4 orizzontale, da piegare a metà.</p>
+        </div>
+
+        <!-- Il buono vero e proprio: questo è l'unico elemento stampato. -->
+        <article class="buono" id="buono" hidden>
+          <div class="buono__fronte">
+            <img src="assets/img/logo-photo.jpg" alt="Progetto TraMe" class="buono__logo">
+            <p class="buono__eyebrow">Un regalo per</p>
+            <h1 class="buono__nome" id="buono-nome"></h1>
+            <p class="buono__messaggio" id="buono-messaggio" hidden></p>
+            <p class="buono__cosa">Una tessera <strong>TraMe</strong> di 12 mesi: persone, territori ed esperienze da vivere insieme.</p>
+            <p class="buono__dono" id="buono-dono" hidden>Questo regalo fa bene due volte: una parte va in beneficenza.</p>
+          </div>
+          <div class="buono__retro">
+            <p class="buono__titolo-retro">Come attivarlo</p>
+            <ol class="buono__passi">
+              <li>Inquadra il codice QR, oppure vai su <strong>progettotrame.org/attiva-buono.html</strong></li>
+              <li>Inserisci il codice qui sotto e i tuoi dati</li>
+              <li>Ricevi la tessera via email: da quel giorno vale 12 mesi</li>
+            </ol>
+            <div class="buono__qr" id="buono-qr" aria-hidden="true"></div>
+            <p class="buono__codice" id="buono-codice"></p>
+            <p class="buono__scadenza">Da attivare entro il <strong id="buono-scadenza"></strong></p>
+            <p class="buono__note">Riservato ai maggiorenni. Per informazioni: info@progettotrame.org</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__about">
+          <a href="index.html" class="logo">
+            <img src="assets/img/logo-icon-dark.png" alt="" class="logo__icon">
+            <span class="logo__text">
+              <span class="logo__word">TraMe</span>
+              <span class="logo__tagline">tra me, insieme <span class="heart">♥</span></span>
+            </span>
+          </a>
+          <p>Un'associazione che crea eventi e corsi per ritrovare se stessi, insieme agli altri.</p>
+        </div>
+        <div class="footer__col">
+          <h4>Esplora</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="chi-siamo.html">Chi siamo</a></li>
+            <li><a href="eventi.html">Eventi</a></li>
+            <li><a href="contatti.html">Contatti</a></li>
+            <li><a href="diventa-socio.html">Diventa socio</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Contatti</h4>
+          <ul>
+            <li><a href="mailto:info@progettotrame.org">info@progettotrame.org</a></li>
+            <li>Milano</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© <span id="year">2026</span> Progetto TraMe — Associazione culturale</span>
+        <span><a href="privacy.html">Privacy</a></span>
+        <span><a href="consenso-foto.html">Consenso foto</a></span>
+        <span>TraMe, insieme ♥</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/trame-config.js"></script>
+  <script src="assets/js/trame-analytics.js"></script>
+  <script src="assets/js/trame-api.js"></script>
+  <script src="assets/js/vendor/qrcode-generator-1.4.4.js"></script>
+  <script src="assets/js/buono.js"></script>
+</body>
+</html>
