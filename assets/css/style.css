@@ -2109,3 +2109,9 @@ p {
   .nav { gap: 22px; }
   .nav__list { gap: 20px; }
 }
+.nav > .btn { white-space: nowrap; }
+/* Sugli schermi medi il pulsante dell'intestazione non ci sta più accanto al
+   menu: ripete una voce del menu, quindi si nasconde (torna nel menu mobile). */
+@media (max-width: 1140px) and (min-width: 721px) {
+  .nav > .btn { display: none; }
+}
