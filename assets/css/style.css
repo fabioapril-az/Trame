@@ -2123,3 +2123,8 @@ p {
 @media (max-width: 900px) and (min-width: 721px) {
   .nav__list > li:first-child { display: none; }
 }
+/* Messaggi di errore dei moduli della campagna di Natale e dell'attivazione del buono. */
+#rg-status, #pm-status, #ab-status, #ab-cerca-status {
+  color: var(--color-heart);
+  font-weight: 600;
+}
