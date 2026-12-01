@@ -2116,8 +2116,8 @@ p {
   .nav > .btn { display: none; }
 }
 @media (max-width: 920px) and (min-width: 721px) {
-  .nav__list { gap: 13px; }
-  .nav__link { font-size: 0.82rem; }
+  .nav__list { gap: 11px; }
+  .nav__link { font-size: 0.8rem; }
 }
 /* Sotto i 900 px la voce "Home" non ci sta più: c'è già il logo per tornare alla home. */
 @media (max-width: 900px) and (min-width: 721px) {
