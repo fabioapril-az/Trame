@@ -2102,3 +2102,10 @@ p {
 @media (max-width: 760px) {
   .natale-banner__inner { flex-direction: column; align-items: flex-start; }
 }
+/* Con la voce "Natale" il menu ha una voce in più: niente a capo dentro le
+   voci, spazi un po' più stretti sugli schermi medi. */
+.nav__link { white-space: nowrap; }
+@media (max-width: 1240px) {
+  .nav { gap: 22px; }
+  .nav__list { gap: 20px; }
+}
