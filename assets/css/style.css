@@ -2092,3 +2092,13 @@ p {
   .buono__nome { font-size: 40pt; }
   .buono__messaggio { font-size: 18pt; }
 }
+
+/* Voce di menu e riquadro in home della campagna di Natale 2026 (da togliere a fine campagna). */
+.nav__link--natale { color: var(--color-terracotta-dark); }
+.natale-banner { background: var(--color-sage-light); padding: 28px 0; }
+.natale-banner__inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.natale-banner h2 { margin: 4px 0 6px; font-size: 1.5rem; }
+.natale-banner p { margin: 0; color: var(--color-ink-soft); }
+@media (max-width: 760px) {
+  .natale-banner__inner { flex-direction: column; align-items: flex-start; }
+}

@@ -37,7 +37,8 @@ const ICONE = {
 };
 
 // Pagine pubbliche fisse: ricevono canonical e anteprima social.
-const PAGINE_FISSE = ["index.html", "chi-siamo.html", "eventi.html", "fili.html", "contatti.html", "diventa-socio.html"];
+// natale.html: campagna di Natale 2026, da togliere a fine campagna.
+const PAGINE_FISSE = ["index.html", "chi-siamo.html", "eventi.html", "fili.html", "contatti.html", "diventa-socio.html", "natale.html"];
 
 // --- utilità ---------------------------------------------------------------
 
