@@ -15,6 +15,7 @@ Le pagine riservate sono quattro, e si aprono direttamente dal browser:
 | Impostazioni ed eventi | progettotrame.org/admin.html | Eventi, pacchetti, talenti, link social, interruttore delle statistiche |
 | Libro Soci | progettotrame.org/admin-soci.html | Soci, tessere, rinnovi, scadenze, quota e sconto socio |
 | Pagamenti | progettotrame.org/admin-pagamenti.html | Tutti gli incassi in un unico elenco, con export |
+| Campagna di Natale | progettotrame.org/admin-natale.html | Buoni regalo, donazione e voti (capitolo 10 bis) |
 | Analytics | progettotrame.org/admin-analytics.html | Visite alla pagina eventi e agli eventi, clic su Prenota, prenotazioni e provenienza |
 
 Da ciascuna si passa alle altre con i link in alto.
@@ -441,6 +442,29 @@ Facebook e Instagram non dicono da soli se un visitatore arriva da un'inserzione
 
 - La registrazione si accende e si spegne da **admin.html → Impostazioni → Analytics attivo**. Quando è spenta la dashboard lo segnala.
 - In fondo alla pagina Analytics c'è **"Escludi questo dispositivo dalle statistiche"**: premilo su ogni browser con cui controlli il sito, così le tue visite non falsano i numeri. I pagamenti veri restano sempre contati. L'esclusione vale solo per quel browser e resta finché non la togli.
+
+---
+
+## 10 bis. Campagna di Natale 2026 (admin-natale.html)
+
+Dal 1° al 25 dicembre 2026 la pagina **progettotrame.org/natale.html** (voce "🎄 Natale" nel menu e riquadro in home) propone due regali:
+
+- **Regalo socio, 10 €**: un socio con la tessera attiva regala la tessera a un amico. Per riconoscerlo servono la sua email, il nome e il cognome come nel Libro Soci. **Non porta donazione.**
+- **Un Natale che fa bene due volte, 15 €**: chiunque fa la tessera per sé o la regala. Per ogni nuovo iscritto TraMe dona 5 € all'ente più votato. Vota chi paga i 15 €, al momento dell'acquisto: un voto per tessera o buono.
+
+**Come funziona un regalo.** Chi regala paga online e riceve per email un link per ogni buono (`buono.html?codice=…`): una pagina da stampare su A4 orizzontale, con nome, messaggio, codice e QR. Chi lo riceve lo attiva su **attiva-buono.html** con i propri dati e consensi, entro il **31 gennaio 2027**: da quel giorno la tessera vale 12 mesi. Se aveva una tessera scaduta, il buono la rinnova. Se è già socio attivo, il buono non si attiva e resta valido per un'altra persona. Online si attivano solo i maggiorenni: un regalo a un minorenne si gestisce a mano.
+
+**Cosa conta per la donazione.** Tutti i nuovi soci dal 1° al 25 dicembre, da qualunque canale (Diventa socio, tessera prenotando un evento, registrazione in admin). In più i buoni da 15 € pagati entro il 25, anche se attivati dopo. Non contano i rinnovi, i soci nati da un buono (il buono da 15 € conta già all'acquisto) e i rimborsati.
+
+**La pagina admin-natale.html** (stessi permessi di Pagamenti) mostra:
+
+- **Da donare**: il totale e come è calcolato;
+- **i voti per ente**;
+- **l'elenco dei buoni**, con chi li ha comprati, per chi sono, lo stato e il link al buono. Il pulsante **Segna rimborsato** si usa su un buono non ancora attivato, dopo aver restituito i soldi da Stripe: non muove denaro. **Annulla rimborso** corregge un clic sbagliato. Un buono già attivato si rimborsa come tessera, dal Libro Soci.
+
+In **Pagamenti** i buoni compaiono come "Buono regalo", alla data del pagamento: l'incasso è all'acquisto, non all'attivazione.
+
+**A fine campagna** (dopo il 31 gennaio 2027) vanno tolti la voce di menu, il riquadro in home e la pagina dalla mappa del sito.
 
 ---
 
