@@ -1993,3 +1993,138 @@ p {
     grid-row: 2;
   }
 }
+
+/* ===================== Campagna di Natale (natale.html) ===================== */
+.natale-proposte {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-bottom: 28px;
+}
+.natale-proposta {
+  background: var(--color-white);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-soft);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.natale-proposta--dono { border-top: 4px solid var(--color-sage); }
+.natale-proposta:not(.natale-proposta--dono) { border-top: 4px solid var(--color-terracotta); }
+.natale-proposta h2 { margin: 0; font-size: 1.6rem; }
+.natale-proposta__prezzo { font-size: 1.15rem; margin: 0; }
+.natale-proposta__prezzo strong { font-size: 1.6rem; color: var(--color-terracotta-dark); }
+.natale-proposta .btn, .natale-proposta .admin-form__actions { margin-top: auto; align-self: flex-start; }
+.natale-enti { margin: 4px 0 8px; padding-left: 20px; }
+.natale-enti:empty { display: none; }
+.natale-modulo { margin-bottom: 24px; }
+.natale-modulo h4 { margin: 22px 0 8px; font-family: var(--font-heading); }
+.natale-buono { border: 1px solid var(--color-line); border-radius: var(--radius-s); padding: 12px 16px; margin: 0 0 14px; }
+.natale-buono legend { font-weight: 600; padding: 0 6px; }
+.natale-buono textarea { width: 100%; font: inherit; }
+.natale-voto { display: grid; gap: 8px; margin-bottom: 8px; }
+.natale-voto__scelta { display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--color-line); border-radius: var(--radius-s); padding: 10px 12px; cursor: pointer; }
+.natale-voto__scelta:has(input:checked) { border-color: var(--color-sage-dark); background: var(--color-sage-light); }
+.natale-avvisi { background: var(--color-cream-alt); border-radius: var(--radius-s); padding: 12px 16px; margin: 18px 0; font-size: 0.92rem; }
+.natale-avvisi p { margin: 4px 0; }
+.natale-totale { font-weight: 700; font-size: 1.1rem; }
+.natale-esito { margin-bottom: 24px; border-left: 4px solid var(--color-sage); }
+.natale-attiva-link { text-align: center; }
+@media (max-width: 760px) {
+  .natale-proposte { grid-template-columns: 1fr; }
+}
+
+/* ===================== Buono regalo (buono.html) ===================== */
+.buono-strumenti { margin-bottom: 20px; }
+.buono {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--color-cream);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-m);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  aspect-ratio: 297 / 210;
+}
+.buono__fronte, .buono__retro {
+  padding: 6% 7%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.6em;
+}
+.buono__fronte { background: var(--color-white); border-right: 1px dashed var(--color-line); }
+.buono__logo { width: 34%; max-width: 150px; border-radius: 50%; }
+.buono__eyebrow { margin: 0; text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.8rem; color: var(--color-ink-soft); }
+.buono__nome { margin: 0; font-family: var(--font-script); font-size: 3rem; line-height: 1.05; color: var(--color-terracotta-dark); }
+.buono__messaggio { margin: 0; font-family: var(--font-script); font-size: 1.5rem; line-height: 1.2; color: var(--color-ink); }
+.buono__messaggio--modulo { text-align: center; margin-bottom: 12px; }
+.buono__cosa { margin: 0; font-size: 0.95rem; color: var(--color-ink-soft); }
+.buono__dono { margin: 0; font-size: 0.85rem; color: var(--color-sage-dark); font-weight: 600; }
+.buono__titolo-retro { margin: 0; font-family: var(--font-heading); font-size: 1.3rem; }
+.buono__passi { margin: 0; padding-left: 1.2em; text-align: left; font-size: 0.85rem; line-height: 1.45; }
+.buono__qr { width: 32%; max-width: 140px; }
+.buono__qr svg { width: 100%; height: auto; display: block; }
+.buono__codice { margin: 0; font-family: "Courier New", monospace; font-weight: 700; font-size: 1.05rem; letter-spacing: 0.06em; }
+.buono__scadenza { margin: 0; font-size: 0.9rem; }
+.buono__note { margin: 0; font-size: 0.72rem; color: var(--color-ink-soft); }
+.buono--non-valido { opacity: 0.45; }
+@media (max-width: 640px) {
+  .buono { grid-template-columns: 1fr; aspect-ratio: auto; }
+  .buono__fronte { border-right: none; border-bottom: 1px dashed var(--color-line); }
+  .buono__nome { font-size: 2.4rem; }
+}
+@media print {
+  @page { size: A4 landscape; margin: 0; }
+  body { background: #fff; }
+  .site-header, .site-footer, .buono-strumenti, .nav__toggle { display: none !important; }
+  .buono-pagina, .buono-pagina .container { padding: 0 !important; margin: 0 !important; max-width: none !important; }
+  .buono {
+    width: 297mm; height: 210mm; aspect-ratio: auto;
+    border: none; border-radius: 0; box-shadow: none;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .buono__fronte { border-right: 0.3mm dashed #c9b89f; }
+  .buono__nome { font-size: 40pt; }
+  .buono__messaggio { font-size: 18pt; }
+}
+
+/* Voce di menu e riquadro in home della campagna di Natale 2026 (da togliere a fine campagna). */
+.nav__link--natale { color: var(--color-terracotta-dark); }
+.natale-banner { background: var(--color-sage-light); padding: 28px 0; }
+.natale-banner__inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.natale-banner h2 { margin: 4px 0 6px; font-size: 1.5rem; }
+.natale-banner p { margin: 0; color: var(--color-ink-soft); }
+@media (max-width: 760px) {
+  .natale-banner__inner { flex-direction: column; align-items: flex-start; }
+}
+/* Con la voce "Natale" il menu ha una voce in più: niente a capo dentro le
+   voci, spazi un po' più stretti sugli schermi medi. */
+.nav__link { white-space: nowrap; }
+@media (max-width: 1240px) {
+  .nav { gap: 22px; }
+  .nav__list { gap: 20px; }
+}
+.nav > .btn { white-space: nowrap; }
+/* Sugli schermi medi il pulsante dell'intestazione non ci sta più accanto al
+   menu: ripete una voce del menu, quindi si nasconde (torna nel menu mobile). */
+@media (max-width: 1140px) and (min-width: 721px) {
+  .nav > .btn { display: none; }
+}
+@media (max-width: 920px) and (min-width: 721px) {
+  .nav__list { gap: 11px; }
+  .nav__link { font-size: 0.8rem; }
+}
+/* Sotto i 900 px la voce "Home" non ci sta più: c'è già il logo per tornare alla home. */
+@media (max-width: 900px) and (min-width: 721px) {
+  .nav__list > li:first-child { display: none; }
+}
+/* Messaggi di errore dei moduli della campagna di Natale e dell'attivazione del buono. */
+#rg-status, #pm-status, #ab-status, #ab-cerca-status {
+  color: var(--color-heart);
+  font-weight: 600;
+}

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Regala TraMe a Natale — Progetto TraMe</title>
+  <meta name="description" content="Natale 2026 con Progetto TraMe: regala la tessera dell'associazione o falla per te. Per ogni nuovo iscritto entro il 25 dicembre, 5 € vanno in beneficenza.">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500&family=Caveat:wght@500;600;700&family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <img src="assets/img/logo-icon.png" alt="" class="logo__icon logo__icon--header">
+        <span class="logo__text">
+          <span class="logo__word">TraMe</span>
+          <span class="logo__tagline">tra me, insieme <span class="heart">♥</span></span>
+        </span>
+      </a>
+      <nav class="nav">
+        <ul class="nav__list">
+          <li><a href="index.html" class="nav__link">Home</a></li>
+          <li><a href="chi-siamo.html" class="nav__link">Chi siamo</a></li>
+          <li><a href="eventi.html" class="nav__link">Eventi</a></li>
+          <li><a href="natale.html" class="nav__link nav__link--natale" aria-current="page">🎄 Natale</a></li>
+          <li><a href="fili.html" class="nav__link">I Fili di TraMe</a></li>
+          <li><a href="contatti.html" class="nav__link">Contatti</a></li>
+          <li><a href="diventa-socio.html" class="nav__link">Diventa socio</a></li>
+        </ul>
+        <a href="eventi.html" class="btn btn--primary">Scopri gli eventi</a>
+      </nav>
+      <button class="nav__toggle" aria-label="Apri il menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="page-hero__eyebrow">Natale 2026</span>
+        <h1>Regala TraMe</h1>
+        <p class="page-hero__subtitle">Un anno di persone, territori ed esperienze da vivere insieme: quest'anno
+          il regalo è un posto nella comunità.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:20px;">
+      <div class="container" style="max-width:980px;">
+
+        <p class="form-note" id="natale-caricamento">Caricamento della campagna…</p>
+        <div class="coming-soon" id="natale-chiusa" hidden>
+          <span class="coming-soon__icon" aria-hidden="true">🎄</span>
+          <h2 id="natale-chiusa-titolo">La campagna di Natale è terminata</h2>
+          <p id="natale-chiusa-testo">Grazie a chi ha partecipato! Se hai ricevuto un buono regalo, puoi ancora attivarlo.</p>
+          <a href="attiva-buono.html" class="btn btn--primary">Attiva un buono regalo</a>
+        </div>
+
+        <div class="admin-panel natale-esito" id="natale-esito" hidden></div>
+
+        <div class="natale-proposte" id="natale-proposte" hidden>
+          <article class="natale-proposta">
+            <span class="section__eyebrow">Solo per i soci</span>
+            <h2>Regala TraMe a un amico</h2>
+            <p class="natale-proposta__prezzo"><strong data-prezzo-socio>10,00 €</strong> invece di <span data-prezzo-regalo>15,00 €</span></p>
+            <p>Se sei socio TraMe, puoi regalare la tessera a una persona a cui vuoi bene a un prezzo speciale.
+              Ricevi un <strong>buono da stampare</strong> con il suo nome e il tuo messaggio: lo attiva lei sul sito
+              entro il <span data-fine-attivazione>31 gennaio 2027</span>.</p>
+            <p class="form-note">Il regalo a prezzo speciale non rientra nella donazione in beneficenza.</p>
+            <button type="button" class="btn btn--primary" data-apri="socio_10"><span>Regala a <span data-prezzo-socio>10,00 €</span> →</span></button>
+          </article>
+
+          <article class="natale-proposta natale-proposta--dono">
+            <span class="section__eyebrow">Per tutti</span>
+            <h2>Un Natale che fa bene due volte</h2>
+            <p class="natale-proposta__prezzo"><strong data-prezzo-regalo>15,00 €</strong> · <span data-donazione>5,00 €</span> in beneficenza</p>
+            <p>Fai la tessera TraMe per te o regalala: per ogni nuova persona che si iscrive entro il
+              <span data-fine-vendita>25 dicembre</span>, TraMe dona <span data-donazione>5,00 €</span> a un ente benefico.
+              E sei tu, con il tuo acquisto, a votare a chi destinarli.</p>
+            <ul class="natale-enti" id="natale-enti"></ul>
+            <p class="form-note" id="natale-enti-attesa" hidden>Stiamo scegliendo gli enti da sostenere: questa proposta apre a breve.</p>
+            <div class="admin-form__actions" id="natale-azioni-dono">
+              <button type="button" class="btn btn--primary" data-apri="per_me">La faccio per me →</button>
+              <button type="button" class="btn btn--outline" data-apri="natale_15">La regalo →</button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Modulo buoni regalo: stesso modulo per il regalo dei soci (10 €) e
+             per quello aperto a tutti (15 €, con voto). -->
+        <form class="admin-panel natale-modulo" id="modulo-regalo" hidden novalidate>
+          <h3 id="regalo-titolo">Regala TraMe</h3>
+          <p class="form-note" id="regalo-intro"></p>
+
+          <h4>I tuoi dati</h4>
+          <p class="form-note" id="regalo-nota-socio" hidden>Usa l'email, il nome e il cognome con cui sei iscritto a TraMe: servono a riconoscerti come socio.</p>
+          <div class="form-row"><label for="rg-nome">Nome</label><input type="text" id="rg-nome" required maxlength="100"></div>
+          <div class="form-row"><label for="rg-cognome">Cognome</label><input type="text" id="rg-cognome" required maxlength="100"></div>
+          <div class="form-row"><label for="rg-email">Email (qui riceverai i buoni da stampare)</label><input type="email" id="rg-email" required maxlength="255"></div>
+
+          <h4>I buoni</h4>
+          <div class="form-row">
+            <label for="rg-numero">Quanti buoni vuoi regalare?</label>
+            <select id="rg-numero"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+          </div>
+          <div id="rg-buoni"></div>
+
+          <div id="rg-voto-blocco" hidden>
+            <h4>A chi destiniamo la donazione?</h4>
+            <p class="form-note">Ogni buono vale un voto. A fine campagna doneremo tutto all'ente più votato e pubblicheremo la ricevuta del versamento.</p>
+            <div class="natale-voto" id="rg-voto"></div>
+          </div>
+
+          <div class="natale-avvisi">
+            <p>📅 Il buono va attivato entro il <strong data-fine-attivazione>31 gennaio 2027</strong>. La tessera dura 12 mesi dal giorno dell'attivazione.</p>
+            <p>🔞 Il buono può essere attivato online solo da una persona maggiorenne. Se vuoi fare un regalo a un minorenne, scrivici prima a <a href="mailto:info@progettotrame.org">info@progettotrame.org</a>.</p>
+            <p>🎁 Se chi lo riceve è già socio con la tessera in corso, il buono non si attiva per lui ma resta valido: potrai regalarlo a un'altra persona.</p>
+          </div>
+
+          <div class="form-row form-row--checkbox">
+            <label><input type="checkbox" id="rg-consenso" required> <span>Ho letto
+              <a href="privacy.html" target="_blank" rel="noopener" class="link-documentazione">l'informativa privacy</a>.</span></label>
+          </div>
+          <p class="natale-totale" id="rg-totale"></p>
+          <div class="admin-form__actions">
+            <button type="submit" class="btn btn--primary" id="rg-paga">Vai al pagamento</button>
+            <button type="button" class="btn btn--outline" data-chiudi>Annulla</button>
+          </div>
+          <p class="form-note" id="rg-status" role="alert" hidden></p>
+        </form>
+
+        <!-- Tessera per sé, con voto: stesso checkout di diventa-socio.html
+             (POST /api/soci/checkout-session) con la marcatura della campagna. -->
+        <form class="admin-panel natale-modulo" id="modulo-per-me" hidden novalidate>
+          <h3>La tessera TraMe per te</h3>
+          <p class="form-note">12 mesi di eventi, persone e territorio. <span data-donazione>5,00 €</span> vanno in beneficenza all'ente che scegli tu.</p>
+          <div class="form-row"><label for="pm-nome">Nome</label><input type="text" id="pm-nome" required maxlength="100"></div>
+          <div class="form-row"><label for="pm-cognome">Cognome</label><input type="text" id="pm-cognome" required maxlength="100"></div>
+          <div class="form-row"><label for="pm-email">Email</label><input type="email" id="pm-email" required maxlength="255"></div>
+          <div class="form-row"><label for="pm-telefono">Telefono (facoltativo)</label><input type="tel" id="pm-telefono" maxlength="20"></div>
+          <div class="form-row"><label for="pm-data-nascita">Data di nascita</label><input type="date" id="pm-data-nascita" required></div>
+          <div class="form-row"><label for="pm-cf">Codice fiscale</label><input type="text" id="pm-cf" required maxlength="16"
+            pattern="^[A-Za-z]{6}\d{2}[A-EHLMPRSTabcdehlmprst]\d{2}([A-Za-z]\d{3}|\d{4})[A-Za-z]$" title="Formato codice fiscale non valido"></div>
+          <div class="form-row"><label for="pm-indirizzo">Indirizzo (facoltativo)</label><input type="text" id="pm-indirizzo" maxlength="255"></div>
+          <div class="form-row"><label for="pm-citta">Città (facoltativo)</label><input type="text" id="pm-citta" maxlength="100"></div>
+          <div class="form-row"><label for="pm-cap">CAP (facoltativo)</label><input type="text" id="pm-cap" maxlength="10"></div>
+          <div class="form-row">
+            <label>Autorizzi Progetto TraMe, i suoi amministratori e i talenti che conducono gli eventi a pubblicare, sui propri canali social e nel materiale promozionale, foto e video in cui compari?
+              <a href="consenso-foto.html" target="_blank" rel="noopener" class="link-documentazione">(documentazione)</a></label>
+            <div class="form-row--radio-pair">
+              <label><input type="radio" name="pm-foto" value="si" required> Sì</label>
+              <label><input type="radio" name="pm-foto" value="no" required> No</label>
+            </div>
+          </div>
+
+          <h4>A chi destiniamo la donazione?</h4>
+          <div class="natale-voto" id="pm-voto"></div>
+
+          <div class="form-row form-row--checkbox">
+            <label><input type="checkbox" id="pm-newsletter"> <span>Vuoi ricevere anche la nostra newsletter, con gli altri eventi e novità di TraMe?</span></label>
+          </div>
+          <div class="form-row form-row--checkbox">
+            <label><input type="checkbox" id="pm-consenso" required> <span>Ho letto e accetto
+              <a href="privacy.html" target="_blank" rel="noopener" class="link-documentazione">l'informativa privacy</a>.</span></label>
+          </div>
+          <p class="natale-totale" id="pm-totale"></p>
+          <div class="admin-form__actions">
+            <button type="submit" class="btn btn--primary" id="pm-paga">Vai al pagamento</button>
+            <button type="button" class="btn btn--outline" data-chiudi>Annulla</button>
+          </div>
+          <p class="form-note" id="pm-status" role="alert" hidden></p>
+        </form>
+
+        <p class="form-note natale-attiva-link">Hai ricevuto un buono regalo? <a href="attiva-buono.html">Attivalo qui →</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__about">
+          <a href="index.html" class="logo">
+            <img src="assets/img/logo-icon-dark.png" alt="" class="logo__icon">
+            <span class="logo__text">
+              <span class="logo__word">TraMe</span>
+              <span class="logo__tagline">tra me, insieme <span class="heart">♥</span></span>
+            </span>
+          </a>
+          <p>Un'associazione che crea eventi e corsi per ritrovare se stessi, insieme agli altri.</p>
+        </div>
+        <div class="footer__col">
+          <h4>Esplora</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="chi-siamo.html">Chi siamo</a></li>
+            <li><a href="eventi.html">Eventi</a></li>
+            <li><a href="contatti.html">Contatti</a></li>
+            <li><a href="diventa-socio.html">Diventa socio</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Contatti</h4>
+          <ul>
+            <li><a href="mailto:info@progettotrame.org">info@progettotrame.org</a></li>
+            <li>Milano</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© <span id="year">2026</span> Progetto TraMe — Associazione culturale</span>
+        <span><a href="privacy.html">Privacy</a></span>
+        <span><a href="consenso-foto.html">Consenso foto</a></span>
+        <span>TraMe, insieme ♥</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/trame-config.js"></script>
+  <script src="assets/js/trame-analytics.js"></script>
+  <script src="assets/js/trame-api.js"></script>
+  <script src="assets/js/natale.js"></script>
+</body>
+</html>
