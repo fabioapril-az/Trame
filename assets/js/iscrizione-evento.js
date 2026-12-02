@@ -75,8 +75,9 @@
       // Un evento annunciato può non avere ancora la data.
       var dettagli = [evento.dataEvento ? formattaData(evento.dataEvento) : null, evento.luogo || null]
         .filter(Boolean).join(" · ");
-      if (evento.quotaEvento) {
-        dettagli += " · quota: " + evento.quotaEvento + " €";
+      var quotaMostrata = evento.offertaAttiva && evento.prezzoSingoloInVigore != null ? evento.prezzoSingoloInVigore : evento.quotaEvento;
+      if (quotaMostrata) {
+        dettagli += " · quota: " + quotaMostrata + " €" + (quotaMostrata !== evento.quotaEvento ? " (in offerta)" : "");
       }
       sottotitoloEl.textContent = dettagli;
 
@@ -275,10 +276,16 @@
       pgTotale.textContent = "Totale (senza eventuale sconto socio): " + formattaEuro(calcolaTotaleEvento());
     }
 
+    function inVigore(attuale, pieno) {
+      return attuale != null ? attuale : pieno;
+    }
+
     function calcolaTotaleEvento() {
       var modalita = modalitaAttiva();
-      var prezzoBase = modalita === "singolo" ? evento.prezzoSingolo
-        : modalita === "gruppo" ? evento.prezzoGruppoPersona
+      // Prezzi "in vigore": il prezzo in offerta, se attivo, altrimenti il
+      // pieno. Il server ricalcola comunque tutto al pagamento.
+      var prezzoBase = modalita === "singolo" ? inVigore(evento.prezzoSingoloInVigore, evento.prezzoSingolo)
+        : modalita === "gruppo" ? inVigore(evento.prezzoGruppoPersonaInVigore, evento.prezzoGruppoPersona)
         : evento.prezzoAperitivoPersona; // "aperitivo"
       var n = modalita === "singolo" ? 1 : parseInt(pgNumeroGruppo.value, 10);
       var totale = (prezzoBase || 0) * n;

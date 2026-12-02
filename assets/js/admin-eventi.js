@@ -239,6 +239,11 @@
       .catch(function (err) { mostraMessaggio(document.getElementById("crea-evento-status"), err.message, true); });
   });
 
+  function numeroODiNull(id) {
+    var v = document.getElementById(id).value;
+    return v === "" ? null : parseFloat(v);
+  }
+
   function leggiCampiEvento(prefix) {
     var quota = document.getElementById(prefix + "quota").value;
     var quotaIscrizione = document.getElementById(prefix + "quota-iscrizione").value;
@@ -271,6 +276,9 @@
       opzioniPartecipazione: [],
       prezzoSingolo: prezzoSingolo ? parseFloat(prezzoSingolo) : null,
       prezzoGruppoPersona: prezzoGruppo ? parseFloat(prezzoGruppo) : null,
+      prezzoSingoloOfferta: numeroODiNull(prefix + "prezzo-singolo-offerta"),
+      prezzoGruppoPersonaOfferta: numeroODiNull(prefix + "prezzo-gruppo-offerta"),
+      offertaFino: document.getElementById(prefix + "offerta-fino").value || null,
       prezzoAperitivoPersona: prezzoAperitivo ? parseFloat(prezzoAperitivo) : null,
       pagamentoOnlineAttivo: document.getElementById(prefix + "pagamento-online-attivo").checked,
       condizioniCancellazione: contenutoQuill(quillEditors[prefix + "condizioni-cancellazione"])
@@ -370,6 +378,9 @@
     document.getElementById("mod-ev-dettagli-attivi").checked = Boolean(evento.dettagliAttivi);
     document.getElementById("mod-ev-prezzo-singolo").value = evento.prezzoSingolo != null ? evento.prezzoSingolo : "";
     document.getElementById("mod-ev-prezzo-gruppo").value = evento.prezzoGruppoPersona != null ? evento.prezzoGruppoPersona : "";
+    document.getElementById("mod-ev-prezzo-singolo-offerta").value = evento.prezzoSingoloOfferta != null ? evento.prezzoSingoloOfferta : "";
+    document.getElementById("mod-ev-prezzo-gruppo-offerta").value = evento.prezzoGruppoPersonaOfferta != null ? evento.prezzoGruppoPersonaOfferta : "";
+    document.getElementById("mod-ev-offerta-fino").value = evento.offertaFino ? String(evento.offertaFino).slice(0, 10) : "";
     document.getElementById("mod-ev-prezzo-aperitivo").value = evento.prezzoAperitivoPersona != null ? evento.prezzoAperitivoPersona : "";
     // Assente sugli eventi creati prima di questo campo: di default attivo,
     // coerente con "prima non esisteva l'alternativa, Stripe era l'unica via".

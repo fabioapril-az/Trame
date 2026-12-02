@@ -62,6 +62,22 @@
   // per un evento (prezzo singolo) sia per un pacchetto (il minimo tra le
   // date, con "da" davanti al totale — stessa convenzione del prezzo
   // principale "da X€" mostrato sopra per un pacchetto).
+  // Prezzo in offerta con scadenza (backend: offertaAttiva, prezzoSingoloInVigore,
+  // prezzoSingolo = pieno, offertaFino). Restituisce cosa mostrare in vetrina.
+  function prezzoVetrina(event) {
+    var offerta = event.offertaAttiva && event.prezzoSingoloInVigore != null && event.prezzoSingolo != null &&
+      Number(event.prezzoSingoloInVigore) < Number(event.prezzoSingolo);
+    if (offerta) {
+      return { prezzo: event.prezzoSingoloInVigore, pieno: event.prezzoSingolo, fino: event.offertaFino };
+    }
+    return { prezzo: event.quotaEvento, pieno: null, fino: null };
+  }
+
+  function dataBreve(iso) {
+    var p = String(iso).slice(0, 10).split("-");
+    return p[2] + "/" + p[1];
+  }
+
   function notaIscrizioneEvento(prezzoBase, daPrefix) {
     var domanda = "<p class=\"event-card__nota-iscrizione\">Non sei ancora socio TraMe? Puoi richiedere l'iscrizione durante la prenotazione.</p>";
     if (prezzoBase == null || quotaIscrizioneSoci == null) {
@@ -422,11 +438,13 @@
       ? '<a href="' + paginaEvento(event.id) + '" class="event-card__details-link">Dettagli →</a>'
       : "";
 
+    var vetrina = prezzoVetrina(event);
     article.innerHTML =
       '<div class="event-card__media">' +
       mediaHtml +
       (event.categoria ? '<span class="event-card__badge">' + escapeHtml(categoryLabel(event.categoria)) + "</span>" : "") +
       (annunciato ? '<span class="event-card__badge event-card__badge--stato">Prossimamente</span>' : "") +
+      (vetrina.pieno ? '<span class="event-card__badge event-card__badge--offerta">Offerta fino al ' + dataBreve(vetrina.fino) + "</span>" : "") +
       "</div>" +
       '<div class="event-card__body">' +
       eyebrowHtml +
@@ -434,15 +452,16 @@
       sottotitoloHtml +
       '<p class="event-card__meta">' + metaParts.join("") + "</p>" +
       '<div class="event-card__footer">' +
-      (event.quotaEvento
-        ? '<span class="event-card__price-block"><span class="event-card__price">' + formattaPrezzo(event.quotaEvento) + "</span>" +
+      (vetrina.prezzo
+        ? '<span class="event-card__price-block"><span class="event-card__price">' + formattaPrezzo(vetrina.prezzo) +
+          (vetrina.pieno ? ' <s class="event-card__price-pieno">' + formattaPrezzo(vetrina.pieno) + "</s>" : "") + "</span>" +
           '<span class="event-card__price-socio">Prezzo socio</span></span>'
         : "<span></span>") +
       '<div class="event-card__actions">' +
       azionePrenota +
       "</div>" +
       "</div>" +
-      notaIscrizioneEvento(event.quotaEvento) +
+      notaIscrizioneEvento(vetrina.prezzo) +
       (event.descrizione ? '<div class="event-card__desc">' + formattaDescrizioneCard(event.descrizione) + "</div>" : "") +
       azioneDettagli +
       "</div>";

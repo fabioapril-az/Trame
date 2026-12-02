@@ -263,9 +263,13 @@
           document.getElementById("evento-prezzo-socio").hidden = false;
         }
 
+        // Prezzo in offerta con scadenza: prezzoSingolo resta il pieno.
+        var inOfferta = event.offertaAttiva && event.prezzoSingoloInVigore != null && event.prezzoSingolo != null &&
+          Number(event.prezzoSingoloInVigore) < Number(event.prezzoSingolo);
+        var prezzoMostrato = inOfferta ? event.prezzoSingoloInVigore : event.quotaEvento;
         var quotaIscrizioneSoci = (impostazioni && impostazioni.quotaIscrizioneSoci) || null;
         document.getElementById("evento-nota-iscrizione").innerHTML =
-          notaIscrizioneHtml(event.quotaEvento, quotaIscrizioneSoci);
+          notaIscrizioneHtml(prezzoMostrato, quotaIscrizioneSoci);
 
         // testoDettaglio: testo esteso pensato apposta per questa pagina,
         // facoltativo — finché non è compilato si mostra la descrizione
@@ -299,8 +303,16 @@
           socialEl.hidden = false;
         }
 
-        if (event.quotaEvento) {
-          document.getElementById("evento-prezzo").textContent = formattaPrezzo(event.quotaEvento);
+        if (prezzoMostrato) {
+          document.getElementById("evento-prezzo").textContent = formattaPrezzo(prezzoMostrato);
+        }
+        if (inOfferta) {
+          var pienoEl = document.getElementById("evento-prezzo-pieno");
+          pienoEl.textContent = formattaPrezzo(event.prezzoSingolo);
+          pienoEl.hidden = false;
+          var offertaEl = document.getElementById("evento-offerta");
+          offertaEl.textContent = "Prezzo in offerta per chi si iscrive entro il " + formattaData(event.offertaFino);
+          offertaEl.hidden = false;
         }
 
         var prenotaEl = document.getElementById("evento-prenota");

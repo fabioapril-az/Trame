@@ -46,6 +46,9 @@
     buono_rimborsato: "Questo buono è stato rimborsato e non è più valido.",
     buono_socio_gia_attivo: "Con questa email risulti già socio con la tessera attiva: il buono resta valido e puoi regalarlo a un'altra persona.",
     email_ripetuta: "Hai indicato la stessa email più volte.",
+    offerta_senza_data: "Hai indicato un prezzo in offerta: inserisci anche la data fino a cui è valido.",
+    offerta_senza_prezzo: "Hai indicato la data dell'offerta: inserisci anche il prezzo in offerta.",
+    prezzo_offerta_non_valido: "Il prezzo in offerta deve essere più basso del prezzo pieno corrispondente (e quel prezzo pieno deve esserci).",
     validation_error: "Controlla i dati inseriti.",
     internal_error: "Si è verificato un errore imprevisto. Riprova più tardi."
   };
