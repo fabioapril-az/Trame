@@ -311,7 +311,8 @@
           pienoEl.textContent = formattaPrezzo(event.prezzoSingolo);
           pienoEl.hidden = false;
           var offertaEl = document.getElementById("evento-offerta");
-          offertaEl.textContent = "Prezzo in offerta per chi si iscrive entro il " + formattaData(event.offertaFino);
+          var p = String(event.offertaFino).slice(0, 10).split("-");
+          offertaEl.textContent = "Offerta fino al " + new Date(Date.UTC(+p[0], +p[1] - 1, +p[2], 12)).toLocaleDateString("it-IT", { day: "numeric", month: "long", timeZone: "UTC" });
           offertaEl.hidden = false;
         }
 

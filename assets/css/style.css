@@ -2130,6 +2130,6 @@ p {
 }
 
 /* Prezzo in offerta con scadenza: prezzo pieno barrato e badge sulla foto. */
-.event-card__price-pieno { font-size: 0.85em; font-weight: 500; color: var(--color-ink-soft); margin-left: 6px; }
+.event-card__price-pieno { font-size: 0.85em; font-weight: 500; color: var(--color-ink-soft); margin-right: 4px; }
 .event-card__price-offerta { display: block; font-size: 0.85rem; color: var(--color-sage-dark); font-weight: 600; }
 .event-card__badge--offerta { top: auto; bottom: 14px; left: 14px; background: var(--color-sage-dark); }

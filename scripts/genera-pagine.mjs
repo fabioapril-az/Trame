@@ -164,6 +164,12 @@ function inOfferta(e) {
     Number(e.prezzoSingoloInVigore) < Number(e.prezzoSingolo));
 }
 
+// "25 dicembre"
+function giornoMese(iso) {
+  const [a, m, g] = String(iso).slice(0, 10).split("-").map(Number);
+  return new Date(Date.UTC(a, m - 1, g, 12)).toLocaleDateString("it-IT", { day: "numeric", month: "long", timeZone: "UTC" });
+}
+
 function prezzoMostrato(e) {
   return inOfferta(e) ? e.prezzoSingoloInVigore : e.quotaEvento;
 }
@@ -278,8 +284,8 @@ function schedaStatica(e, mappaPagine, quotaTessera) {
   if (e.luogo) meta.push('<span class="event-card__meta-luogo">📍 ' + esc(e.luogo) + "</span>");
   if (e.notaEvento) meta.push("<span>📝 " + esc(e.notaEvento) + "</span>");
   const prezzo = prezzoMostrato(e)
-    ? '<span class="event-card__price-block"><span class="event-card__price">' + formattaPrezzo(prezzoMostrato(e)) +
-      (inOfferta(e) ? ' <s class="event-card__price-pieno">' + formattaPrezzo(e.prezzoSingolo) + "</s>" : "") + "</span>" +
+    ? '<span class="event-card__price-block"><span class="event-card__price">' +
+      (inOfferta(e) ? '<s class="event-card__price-pieno">' + formattaPrezzo(e.prezzoSingolo) + "</s> " : "") + formattaPrezzo(prezzoMostrato(e)) + "</span>" +
       '<span class="event-card__price-socio">Prezzo socio</span></span>'
     : "<span></span>";
   const esaurito = e.postiDisponibili != null && e.postiDisponibili <= 0;
@@ -293,7 +299,7 @@ function schedaStatica(e, mappaPagine, quotaTessera) {
     '<div class="event-card__media">' + media +
     (e.categoria ? '<span class="event-card__badge">' + esc(CATEGORIE[e.categoria] || e.categoria) + "</span>" : "") +
     (annunciato ? '<span class="event-card__badge event-card__badge--stato">Prossimamente</span>' : "") +
-    (inOfferta(e) ? '<span class="event-card__badge event-card__badge--offerta">Offerta fino al ' + formattaData(e.offertaFino).slice(0, 5) + "</span>" : "") + "</div>" +
+    (inOfferta(e) ? '<span class="event-card__badge event-card__badge--offerta">Offerta fino al ' + giornoMese(e.offertaFino) + "</span>" : "") + "</div>" +
     '<div class="event-card__body">' +
     (e.categoria ? '<span class="event-card__eyebrow">' + esc(CATEGORIE[e.categoria] || e.categoria) + "</span>" : "") +
     '<h3 class="event-card__title">' + esc(e.titolo) + "</h3>" +
@@ -372,7 +378,7 @@ function paginaEvento(modello, e, impostazioni) {
   }
   if (inOfferta(e)) {
     html = sostituisci(html, '<s class="event-card__price-pieno" id="evento-prezzo-pieno" hidden></s>', '<s class="event-card__price-pieno" id="evento-prezzo-pieno">' + formattaPrezzo(e.prezzoSingolo) + "</s>", "prezzo-pieno");
-    html = sostituisci(html, '<span class="event-card__price-offerta" id="evento-offerta" hidden></span>', '<span class="event-card__price-offerta" id="evento-offerta">Prezzo in offerta per chi si iscrive entro il ' + esc(formattaData(e.offertaFino)) + "</span>", "offerta");
+    html = sostituisci(html, '<span class="event-card__price-offerta" id="evento-offerta" hidden></span>', '<span class="event-card__price-offerta" id="evento-offerta">Offerta fino al ' + esc(giornoMese(e.offertaFino)) + "</span>", "offerta");
   }
   if (prezzoMostrato(e)) {
     html = sostituisci(html, '<span class="event-card__price" id="evento-prezzo"></span>', '<span class="event-card__price" id="evento-prezzo">' + formattaPrezzo(prezzoMostrato(e)) + "</span>", "prezzo");

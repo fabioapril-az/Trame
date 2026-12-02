@@ -73,9 +73,10 @@
     return { prezzo: event.quotaEvento, pieno: null, fino: null };
   }
 
-  function dataBreve(iso) {
+  // "25 dicembre": giorno e mese per esteso, senza anno.
+  function dataEstesa(iso) {
     var p = String(iso).slice(0, 10).split("-");
-    return p[2] + "/" + p[1];
+    return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2], 12)).toLocaleDateString("it-IT", { day: "numeric", month: "long", timeZone: "UTC" });
   }
 
   function notaIscrizioneEvento(prezzoBase, daPrefix) {
@@ -444,7 +445,7 @@
       mediaHtml +
       (event.categoria ? '<span class="event-card__badge">' + escapeHtml(categoryLabel(event.categoria)) + "</span>" : "") +
       (annunciato ? '<span class="event-card__badge event-card__badge--stato">Prossimamente</span>' : "") +
-      (vetrina.pieno ? '<span class="event-card__badge event-card__badge--offerta">Offerta fino al ' + dataBreve(vetrina.fino) + "</span>" : "") +
+      (vetrina.pieno ? '<span class="event-card__badge event-card__badge--offerta">Offerta fino al ' + dataEstesa(vetrina.fino) + "</span>" : "") +
       "</div>" +
       '<div class="event-card__body">' +
       eyebrowHtml +
@@ -453,8 +454,8 @@
       '<p class="event-card__meta">' + metaParts.join("") + "</p>" +
       '<div class="event-card__footer">' +
       (vetrina.prezzo
-        ? '<span class="event-card__price-block"><span class="event-card__price">' + formattaPrezzo(vetrina.prezzo) +
-          (vetrina.pieno ? ' <s class="event-card__price-pieno">' + formattaPrezzo(vetrina.pieno) + "</s>" : "") + "</span>" +
+        ? '<span class="event-card__price-block"><span class="event-card__price">' +
+          (vetrina.pieno ? '<s class="event-card__price-pieno">' + formattaPrezzo(vetrina.pieno) + "</s> " : "") + formattaPrezzo(vetrina.prezzo) + "</span>" +
           '<span class="event-card__price-socio">Prezzo socio</span></span>'
         : "<span></span>") +
       '<div class="event-card__actions">' +
