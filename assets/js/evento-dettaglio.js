@@ -263,9 +263,13 @@
           document.getElementById("evento-prezzo-socio").hidden = false;
         }
 
+        // Prezzo in offerta con scadenza: prezzoSingolo resta il pieno.
+        var inOfferta = event.offertaAttiva && event.prezzoSingoloInVigore != null && event.prezzoSingolo != null &&
+          Number(event.prezzoSingoloInVigore) < Number(event.prezzoSingolo);
+        var prezzoMostrato = inOfferta ? event.prezzoSingoloInVigore : event.quotaEvento;
         var quotaIscrizioneSoci = (impostazioni && impostazioni.quotaIscrizioneSoci) || null;
         document.getElementById("evento-nota-iscrizione").innerHTML =
-          notaIscrizioneHtml(event.quotaEvento, quotaIscrizioneSoci);
+          notaIscrizioneHtml(prezzoMostrato, quotaIscrizioneSoci);
 
         // testoDettaglio: testo esteso pensato apposta per questa pagina,
         // facoltativo — finché non è compilato si mostra la descrizione
@@ -299,8 +303,17 @@
           socialEl.hidden = false;
         }
 
-        if (event.quotaEvento) {
-          document.getElementById("evento-prezzo").textContent = formattaPrezzo(event.quotaEvento);
+        if (prezzoMostrato) {
+          document.getElementById("evento-prezzo").textContent = formattaPrezzo(prezzoMostrato);
+        }
+        if (inOfferta) {
+          // Pieno barrato sulla stessa riga, prima del prezzo in offerta (come la scheda).
+          var prezzoEl = document.getElementById("evento-prezzo");
+          prezzoEl.innerHTML = '<s class="event-card__price-pieno">' + formattaPrezzo(event.prezzoSingolo) + "</s> " + formattaPrezzo(prezzoMostrato);
+          var offertaEl = document.getElementById("evento-offerta");
+          var p = String(event.offertaFino).slice(0, 10).split("-");
+          offertaEl.textContent = "Offerta fino al " + new Date(Date.UTC(+p[0], +p[1] - 1, +p[2], 12)).toLocaleDateString("it-IT", { day: "numeric", month: "long", timeZone: "UTC" });
+          offertaEl.hidden = false;
         }
 
         var prenotaEl = document.getElementById("evento-prenota");

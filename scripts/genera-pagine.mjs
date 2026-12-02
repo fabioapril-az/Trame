@@ -157,8 +157,25 @@ function dataOraIso(data, ora) {
   return data + "T" + hhmm + ":00" + offset;
 }
 
+// Prezzo in offerta con scadenza: i campi "InVigore" li calcola il backend
+// con l'ora italiana; prezzoSingolo e quotaEvento restano i prezzi pieni.
+function inOfferta(e) {
+  return Boolean(e.offertaAttiva && e.prezzoSingoloInVigore != null && e.prezzoSingolo != null &&
+    Number(e.prezzoSingoloInVigore) < Number(e.prezzoSingolo));
+}
+
+// "25 dicembre"
+function giornoMese(iso) {
+  const [a, m, g] = String(iso).slice(0, 10).split("-").map(Number);
+  return new Date(Date.UTC(a, m - 1, g, 12)).toLocaleDateString("it-IT", { day: "numeric", month: "long", timeZone: "UTC" });
+}
+
+function prezzoMostrato(e) {
+  return inOfferta(e) ? e.prezzoSingoloInVigore : e.quotaEvento;
+}
+
 function prezzoPrincipale(e) {
-  const prezzi = [e.prezzoSingolo, e.prezzoGruppoPersona, e.quotaEvento].filter((p) => p != null);
+  const prezzi = [e.prezzoSingoloInVigore ?? e.prezzoSingolo, e.prezzoGruppoPersonaInVigore ?? e.prezzoGruppoPersona, prezzoMostrato(e)].filter((p) => p != null);
   return prezzi.length ? Math.min(...prezzi) : null;
 }
 
@@ -238,6 +255,7 @@ function datiEvento(e, descrizione) {
       availability: e.stato !== "aperto" ? "https://schema.org/SoldOut" : (esaurito ? "https://schema.org/SoldOut" : "https://schema.org/InStock"),
       url: SITO + "/iscrizione-evento.html?id=" + e.id,
     };
+    if (inOfferta(e) && e.offertaFino) dati.offers.priceValidUntil = e.offertaFino;
   }
   return dati;
 }
@@ -265,8 +283,9 @@ function schedaStatica(e, mappaPagine, quotaTessera) {
   if (e.ora) meta.push("<span>🕐 " + esc(e.ora) + "</span>");
   if (e.luogo) meta.push('<span class="event-card__meta-luogo">📍 ' + esc(e.luogo) + "</span>");
   if (e.notaEvento) meta.push("<span>📝 " + esc(e.notaEvento) + "</span>");
-  const prezzo = e.quotaEvento
-    ? '<span class="event-card__price-block"><span class="event-card__price">' + formattaPrezzo(e.quotaEvento) + "</span>" +
+  const prezzo = prezzoMostrato(e)
+    ? '<span class="event-card__price-block"><span class="event-card__price">' +
+      (inOfferta(e) ? '<s class="event-card__price-pieno">' + formattaPrezzo(e.prezzoSingolo) + "</s> " : "") + formattaPrezzo(prezzoMostrato(e)) + "</span>" +
       '<span class="event-card__price-socio">Prezzo socio</span></span>'
     : "<span></span>";
   const esaurito = e.postiDisponibili != null && e.postiDisponibili <= 0;
@@ -279,14 +298,15 @@ function schedaStatica(e, mappaPagine, quotaTessera) {
   return '<article class="event-card"' + (e.categoria ? ' data-category="' + esc(e.categoria) + '"' : "") + ">" +
     '<div class="event-card__media">' + media +
     (e.categoria ? '<span class="event-card__badge">' + esc(CATEGORIE[e.categoria] || e.categoria) + "</span>" : "") +
-    (annunciato ? '<span class="event-card__badge event-card__badge--stato">Prossimamente</span>' : "") + "</div>" +
+    (annunciato ? '<span class="event-card__badge event-card__badge--stato">Prossimamente</span>' : "") +
+    (inOfferta(e) ? '<span class="event-card__badge event-card__badge--offerta">Offerta fino al ' + giornoMese(e.offertaFino) + "</span>" : "") + "</div>" +
     '<div class="event-card__body">' +
     (e.categoria ? '<span class="event-card__eyebrow">' + esc(CATEGORIE[e.categoria] || e.categoria) + "</span>" : "") +
     '<h3 class="event-card__title">' + esc(e.titolo) + "</h3>" +
     '<p class="event-card__subtitle">' + esc(e.sottotitolo || "") + "</p>" +
     '<p class="event-card__meta">' + meta.join("") + "</p>" +
     '<div class="event-card__footer">' + prezzo + '<div class="event-card__actions">' + azione + "</div></div>" +
-    notaIscrizione(e.quotaEvento, quotaTessera) +
+    notaIscrizione(prezzoMostrato(e), quotaTessera) +
     (e.descrizione ? '<div class="event-card__desc">' + pulisciHtml(e.descrizione) + "</div>" : "") +
     (pagina ? '<a href="' + pagina + '" class="event-card__details-link">Dettagli →</a>' : "") +
     "</div></article>";
@@ -356,8 +376,11 @@ function paginaEvento(modello, e, impostazioni) {
     html = sostituisci(html, '<p class="form-note" id="evento-scadenza" hidden></p>',
       '<p class="form-note" id="evento-scadenza">Prenotazioni entro il ' + esc(formattaData(e.scadenzaIscrizione)) + "</p>", "scadenza");
   }
-  if (e.quotaEvento) {
-    html = sostituisci(html, '<span class="event-card__price" id="evento-prezzo"></span>', '<span class="event-card__price" id="evento-prezzo">' + formattaPrezzo(e.quotaEvento) + "</span>", "prezzo");
+  if (inOfferta(e)) {
+    html = sostituisci(html, '<span class="event-card__price-offerta" id="evento-offerta" hidden></span>', '<span class="event-card__price-offerta" id="evento-offerta">Offerta fino al ' + esc(giornoMese(e.offertaFino)) + "</span>", "offerta");
+  }
+  if (prezzoMostrato(e)) {
+    html = sostituisci(html, '<span class="event-card__price" id="evento-prezzo"></span>', '<span class="event-card__price" id="evento-prezzo">' + (inOfferta(e) ? '<s class="event-card__price-pieno">' + formattaPrezzo(e.prezzoSingolo) + "</s> " : "") + formattaPrezzo(prezzoMostrato(e)) + "</span>", "prezzo");
     html = sostituisci(html, '<span class="event-card__price-socio" id="evento-prezzo-socio" hidden>', '<span class="event-card__price-socio" id="evento-prezzo-socio">', "prezzo-socio");
   }
   const prenota = e.stato === "annunciato" ? ["interesse-evento.html?id=" + e.id, "Informami quando parte →"]
@@ -366,7 +389,7 @@ function paginaEvento(modello, e, impostazioni) {
     prenota[0] ? '<a id="evento-prenota" href="' + prenota[0] + '" class="btn btn--primary">' + prenota[1] + "</a>"
       : '<a id="evento-prenota" class="btn btn--outline" aria-disabled="true" style="pointer-events:none; opacity:.6;">' + prenota[1] + "</a>", "prenota");
   html = sostituisci(html, '<div id="evento-nota-iscrizione"></div>',
-    '<div id="evento-nota-iscrizione">' + notaIscrizione(e.quotaEvento, impostazioni && impostazioni.quotaIscrizioneSoci) + "</div>", "nota-iscrizione");
+    '<div id="evento-nota-iscrizione">' + notaIscrizione(prezzoMostrato(e), impostazioni && impostazioni.quotaIscrizioneSoci) + "</div>", "nota-iscrizione");
   html = sostituisci(html, '<div class="event-detail__desc" id="evento-descrizione"></div>',
     '<div class="event-detail__desc" id="evento-descrizione">' + pulisciHtml(e.testoDettaglio || e.descrizione) + "</div>", "descrizione");
   return html;
@@ -386,7 +409,7 @@ function schedaTalento(t) {
 
 function llmsTxt(eventi, impostazioni, talenti) {
   const riga = (e) => {
-    const parti = [formattaData(e.dataEvento), e.ora, e.luogo, e.quotaEvento ? formattaPrezzo(e.quotaEvento) : null].filter(Boolean).join(" · ");
+    const parti = [formattaData(e.dataEvento), e.ora, e.luogo, prezzoMostrato(e) ? formattaPrezzo(prezzoMostrato(e)) + (inOfferta(e) ? " (in offerta fino al " + formattaData(e.offertaFino) + ", poi " + formattaPrezzo(e.prezzoSingolo) + ")" : "") : null].filter(Boolean).join(" · ");
     const link = e.dettagliAttivi !== false ? SITO + urlEvento(e) : SITO + "/eventi.html";
     return "- [" + e.titolo + "](" + link + "): " + (CATEGORIE[e.categoria] || "Evento") + (parti ? " — " + parti : "") +
       (e.sottotitolo ? ". " + e.sottotitolo : "");
