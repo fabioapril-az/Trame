@@ -14,6 +14,12 @@
   var campagnaId = null;
 
   var TIPI = { socio_10: "Regalo socio", natale_15: "Regalo con donazione" };
+  var NOMI_SORGENTI = {
+    facebook_ads: "Facebook Ads", instagram_ads: "Instagram Ads", altre_campagne: "Altre campagne",
+    facebook_organico: "Facebook organico", instagram_organico: "Instagram organico",
+    meta_non_distinguibile: "Facebook o Instagram (non distinguibile)", google: "Google",
+    altre_sorgenti: "Altri siti", diretto_o_non_identificato: "Diretto o non identificato", non_registrata: "Non registrata"
+  };
   var STATI = { pagato: "Da attivare", attivato: "Attivato", scaduto: "Scaduto", rimborsato: "Rimborsato" };
 
   function apiFetchAuth(path, options) {
@@ -118,7 +124,23 @@
             return "<tr><td>" + escapeHtml(v.nome) + "</td><td>" + v.voti + "</td><td>" + (totale ? Math.round(v.voti / totale * 100) + "%" : "—") + "</td></tr>";
           }).join("") + "</tbody></table>"
         : '<p class="form-note">Nessun voto ancora.</p>';
+      disegnaProvenienza(r.perSorgente);
     });
+  }
+
+  // Tabella per canale e campagna UTM (backend: riepilogo.perSorgente). Se il
+  // campo non c'è ancora (backend precedente) il pannello resta nascosto.
+  function disegnaProvenienza(righe) {
+    var pannello = document.getElementById("nt-pannello-provenienza");
+    if (!righe) { pannello.hidden = true; return; }
+    pannello.hidden = false;
+    document.getElementById("nt-provenienza").innerHTML = righe.length
+      ? '<table class="admin-table"><thead><tr><th>Provenienza</th><th>Campagna</th><th>Visite</th><th>Avvii di pagamento</th><th>Acquisti</th><th>Importo</th></tr></thead><tbody>' +
+        righe.map(function (s) {
+          return "<tr><td>" + escapeHtml(NOMI_SORGENTI[s.sorgente] || s.sorgente) + "</td><td>" + escapeHtml(s.campagna || "—") + "</td><td>" +
+            (s.visitePagina || 0) + "</td><td>" + (s.avviiPagamento || 0) + "</td><td>" + (s.acquisti || 0) + "</td><td>" + euro(s.importo || 0) + "</td></tr>";
+        }).join("") + "</tbody></table>"
+      : '<p class="form-note">Nessuna visita registrata ancora.</p>';
   }
 
   function caricaBuoni() {

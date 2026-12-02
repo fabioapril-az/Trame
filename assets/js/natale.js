@@ -59,6 +59,16 @@
     el.hidden = !messaggio;
   }
 
+  // Statistiche: visita alla pagina e provenienza degli acquisti (link con UTM
+  // dai social), come per eventi e pacchetti.
+  if (window.TrameAnalytics) {
+    window.TrameAnalytics.visitaPaginaNatale();
+  }
+
+  function conStatistiche(payload) {
+    return window.TrameAnalytics ? Object.assign(payload, window.TrameAnalytics.datiCheckout()) : payload;
+  }
+
   // --- Ritorno da Stripe ---------------------------------------------------
 
   var esito = new URLSearchParams(window.location.search).get("pagamento");
@@ -253,7 +263,7 @@
       origine: window.location.origin
     };
     if (tipoRegalo === "natale_15") payload.votoEnteId = voto;
-    avviaPagamento(document.getElementById("rg-paga"), statusEl, "/api/buoni/checkout-session", payload);
+    avviaPagamento(document.getElementById("rg-paga"), statusEl, "/api/buoni/checkout-session", conStatistiche(payload));
   });
 
   // --- Tessera per sé --------------------------------------------------------
@@ -301,6 +311,6 @@
         consensoFoto: document.querySelector('input[name="pm-foto"]:checked').value === "si"
       }]
     };
-    avviaPagamento(document.getElementById("pm-paga"), statusEl, "/api/soci/checkout-session", payload);
+    avviaPagamento(document.getElementById("pm-paga"), statusEl, "/api/soci/checkout-session", conStatistiche(payload));
   });
 })();

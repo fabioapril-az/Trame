@@ -171,7 +171,7 @@
     }
     var id = parseInt(risorsaId, 10);
     // "pagina": pagine generali con un codice chiuso concordato col backend
-    // (oggi solo 1 = elenco eventi, variante "eventi").
+    // (1 = elenco eventi, variante "eventi"; 2 = campagna di Natale, "natale").
     if (!id || (risorsaTipo !== "evento" && risorsaTipo !== "pacchetto" && risorsaTipo !== "pagina")) {
       return;
     }
@@ -195,6 +195,10 @@
     // Visita alla pagina elenco eventi (eventi.html), una volta per scheda.
     visitaPaginaEventi: function () {
       quandoVisibile(function () { traccia("page_view", "pagina", 1, "eventi"); });
+    },
+    // Visita alla pagina della campagna di Natale (natale.html), una volta per scheda.
+    visitaPaginaNatale: function () {
+      quandoVisibile(function () { traccia("page_view", "pagina", 2, "natale"); });
     },
     visita: function (risorsaTipo, risorsaId) {
       quandoVisibile(function () { traccia("event_view", risorsaTipo, risorsaId, ""); });
