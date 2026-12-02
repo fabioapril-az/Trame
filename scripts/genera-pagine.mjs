@@ -377,11 +377,10 @@ function paginaEvento(modello, e, impostazioni) {
       '<p class="form-note" id="evento-scadenza">Prenotazioni entro il ' + esc(formattaData(e.scadenzaIscrizione)) + "</p>", "scadenza");
   }
   if (inOfferta(e)) {
-    html = sostituisci(html, '<s class="event-card__price-pieno" id="evento-prezzo-pieno" hidden></s>', '<s class="event-card__price-pieno" id="evento-prezzo-pieno">' + formattaPrezzo(e.prezzoSingolo) + "</s>", "prezzo-pieno");
     html = sostituisci(html, '<span class="event-card__price-offerta" id="evento-offerta" hidden></span>', '<span class="event-card__price-offerta" id="evento-offerta">Offerta fino al ' + esc(giornoMese(e.offertaFino)) + "</span>", "offerta");
   }
   if (prezzoMostrato(e)) {
-    html = sostituisci(html, '<span class="event-card__price" id="evento-prezzo"></span>', '<span class="event-card__price" id="evento-prezzo">' + formattaPrezzo(prezzoMostrato(e)) + "</span>", "prezzo");
+    html = sostituisci(html, '<span class="event-card__price" id="evento-prezzo"></span>', '<span class="event-card__price" id="evento-prezzo">' + (inOfferta(e) ? '<s class="event-card__price-pieno">' + formattaPrezzo(e.prezzoSingolo) + "</s> " : "") + formattaPrezzo(prezzoMostrato(e)) + "</span>", "prezzo");
     html = sostituisci(html, '<span class="event-card__price-socio" id="evento-prezzo-socio" hidden>', '<span class="event-card__price-socio" id="evento-prezzo-socio">', "prezzo-socio");
   }
   const prenota = e.stato === "annunciato" ? ["interesse-evento.html?id=" + e.id, "Informami quando parte →"]

@@ -307,9 +307,9 @@
           document.getElementById("evento-prezzo").textContent = formattaPrezzo(prezzoMostrato);
         }
         if (inOfferta) {
-          var pienoEl = document.getElementById("evento-prezzo-pieno");
-          pienoEl.textContent = formattaPrezzo(event.prezzoSingolo);
-          pienoEl.hidden = false;
+          // Pieno barrato sulla stessa riga, prima del prezzo in offerta (come la scheda).
+          var prezzoEl = document.getElementById("evento-prezzo");
+          prezzoEl.innerHTML = '<s class="event-card__price-pieno">' + formattaPrezzo(event.prezzoSingolo) + "</s> " + formattaPrezzo(prezzoMostrato);
           var offertaEl = document.getElementById("evento-offerta");
           var p = String(event.offertaFino).slice(0, 10).split("-");
           offertaEl.textContent = "Offerta fino al " + new Date(Date.UTC(+p[0], +p[1] - 1, +p[2], 12)).toLocaleDateString("it-IT", { day: "numeric", month: "long", timeZone: "UTC" });
