@@ -113,12 +113,28 @@
   // elaborarlo (vedi auth-blank.html per il dettaglio). auth-blank.html
   // rimanda poi qui con un secondo redirect "same-site", passato tramite
   // "state" perché è un valore che il round-trip OAuth restituisce intatto.
+  function avviaLogin() {
+    return msalInstance.loginRedirect({
+      scopes: [window.TRAME_CONFIG.apiScope],
+      redirectUri: window.location.origin + "/auth-blank.html",
+      state: window.location.pathname + window.location.search
+    });
+  }
+
   function login() {
     return initPromise.then(function () {
-      return msalInstance.loginRedirect({
-        scopes: [window.TRAME_CONFIG.apiScope],
-        redirectUri: window.location.origin + "/auth-blank.html",
-        state: window.location.pathname + window.location.search
+      return avviaLogin().catch(function (err) {
+        // Un accesso precedente rimasto a metà (scheda chiusa durante il
+        // login, ritorno interrotto) lascia in sessionStorage il segno
+        // "interazione in corso" e blocca ogni nuovo login. Qui l'utente ha
+        // premuto Accedi apposta: si toglie il segno e si riprova una volta.
+        if (err && err.errorCode === "interaction_in_progress") {
+          Object.keys(window.sessionStorage).forEach(function (chiave) {
+            if (/interaction\.status/i.test(chiave)) window.sessionStorage.removeItem(chiave);
+          });
+          return avviaLogin();
+        }
+        throw err;
       });
     });
   }
@@ -140,6 +156,15 @@
   // può restare bloccato in bianco — bug reale trovato in test). Un
   // redirect qui ricarica la pagina cancellando i dati non salvati: capita
   // ormai solo dopo un'ora reale di inattività del token, non a ogni azione.
+  // Le pagine admin chiedono più dati insieme all'apertura: senza questo,
+  // con il token scaduto ogni richiesta avviava il proprio rinnovo e dalla
+  // seconda MSAL rispondeva "interaction_in_progress" (bug reale, segnalato
+  // dall'utente come avviso nel browser). Ora c'è un solo rinnovo alla volta,
+  // condiviso da tutte le richieste, e un solo redirect.
+  var tokenInCorso = null;
+  var redirectAvviato = false;
+  var MAI = new Promise(function () {}); // la pagina sta per essere lasciata
+
   function getToken() {
     var account = getAccount();
     if (!account) {
@@ -148,22 +173,43 @@
     if (tokenValido(tokenInMemoria)) {
       return Promise.resolve(tokenInMemoria.accessToken);
     }
-    return initPromise
+    if (redirectAvviato) {
+      return MAI;
+    }
+    if (tokenInCorso) {
+      return tokenInCorso;
+    }
+    tokenInCorso = initPromise
       .then(function () {
         return msalInstance.acquireTokenSilent({ scopes: [window.TRAME_CONFIG.apiScope], account: account });
       })
       .then(function (result) {
         salvaToken(result);
+        tokenInCorso = null;
         return result.accessToken;
       })
       .catch(function () {
+        if (redirectAvviato) {
+          return MAI;
+        }
+        redirectAvviato = true;
         return msalInstance.acquireTokenRedirect({
           scopes: [window.TRAME_CONFIG.apiScope],
           account: account,
           redirectUri: window.location.origin + "/auth-blank.html",
           state: window.location.pathname + window.location.search
+        }).then(function () { return MAI; }, function (err) {
+          // Un accesso già avviato (in questa o in un'altra scheda): si
+          // aspetta quello, senza mostrare un errore incomprensibile.
+          if (err && err.errorCode === "interaction_in_progress") {
+            return MAI;
+          }
+          redirectAvviato = false;
+          tokenInCorso = null;
+          throw err;
         });
       });
+    return tokenInCorso;
   }
 
   window.trameAuth = {
