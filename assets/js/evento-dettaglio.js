@@ -226,8 +226,9 @@
           mediaIconEl.hidden = false;
         }
 
-        document.getElementById("evento-badge").textContent = categoryLabel(event.categoria);
-        document.getElementById("evento-categoria-label").textContent = categoryLabel(event.categoria);
+        var etichetta = categoryLabel(event.categoria) + (event.categoriaSecondaria && event.categoriaSecondaria !== event.categoria ? " · " + categoryLabel(event.categoriaSecondaria) : "");
+        document.getElementById("evento-badge").textContent = etichetta;
+        document.getElementById("evento-categoria-label").textContent = etichetta;
         var titoloEl = document.getElementById("evento-titolo");
         titoloEl.textContent = event.titolo;
         adattaTitoloA2Righe(titoloEl);

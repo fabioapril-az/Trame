@@ -58,6 +58,14 @@ async function leggiJson(percorso) {
   throw ultimoErrore;
 }
 
+// "Fotografia · Itinerari urbani" quando c'è la seconda categoria facoltativa.
+function etichettaCategorie(e) {
+  const nomi = [];
+  if (e.categoria) nomi.push(CATEGORIE[e.categoria] || e.categoria);
+  if (e.categoriaSecondaria && e.categoriaSecondaria !== e.categoria) nomi.push(CATEGORIE[e.categoriaSecondaria] || e.categoriaSecondaria);
+  return nomi.join(" · ");
+}
+
 function esc(valore) {
   return String(valore == null ? "" : valore)
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
@@ -303,13 +311,14 @@ function schedaStatica(e, mappaPagine, quotaTessera) {
       ? '<a href="iscrizione-evento.html?id=' + e.id + '" class="btn btn--primary btn--small">' + (e.gratuito ? "Iscriviti gratis →" : "Prenota →") + "</a>"
       : '<span class="btn btn--outline btn--small" aria-disabled="true" style="opacity:.6; pointer-events:none;">' +
         (e.stato !== "aperto" ? "Iscrizioni chiuse" : "Posti esauriti") + "</span>");
+  const etichetta = etichettaCategorie(e);
   return '<article class="event-card"' + (e.categoria ? ' data-category="' + esc(e.categoria) + '"' : "") + ">" +
     '<div class="event-card__media">' + media +
-    (e.categoria ? '<span class="event-card__badge">' + esc(CATEGORIE[e.categoria] || e.categoria) + "</span>" : "") +
+    (e.categoria ? '<span class="event-card__badge">' + esc(etichetta) + "</span>" : "") +
     (annunciato ? '<span class="event-card__badge event-card__badge--stato">Prossimamente</span>' : "") +
     (inOfferta(e) ? '<span class="event-card__badge event-card__badge--offerta">Offerta fino al ' + giornoMese(e.offertaFino) + "</span>" : "") + "</div>" +
     '<div class="event-card__body">' +
-    (e.categoria ? '<span class="event-card__eyebrow">' + esc(CATEGORIE[e.categoria] || e.categoria) + "</span>" : "") +
+    (e.categoria ? '<span class="event-card__eyebrow">' + esc(etichetta) + "</span>" : "") +
     '<h3 class="event-card__title">' + esc(e.titolo) + "</h3>" +
     '<p class="event-card__subtitle">' + esc(e.sottotitolo || "") + "</p>" +
     '<p class="event-card__meta">' + meta.join("") + "</p>" +
@@ -343,7 +352,7 @@ function riempiMount(html, selettoreStato, eventi, mappaPagine, quotaTessera, ma
 
 function paginaEvento(modello, e, impostazioni) {
   const url = SITO + urlEvento(e);
-  const categoria = CATEGORIE[e.categoria] || e.categoria || "Evento";
+  const categoria = etichettaCategorie(e) || "Evento";
   const testo = testoSemplice(e.descrizione) || testoSemplice(e.testoDettaglio);
   const quando = [formattaDataEstesa(e.dataEvento), e.ora ? "ore " + e.ora : null].filter(Boolean).join(", ");
   const descrizione = riassunto([e.sottotitolo, quando, e.luogo, testo].filter(Boolean).join(" · "), 300);
@@ -421,7 +430,7 @@ function llmsTxt(eventi, impostazioni, talenti) {
   const riga = (e) => {
     const parti = [formattaData(e.dataEvento), e.ora, e.luogo, prezzoMostrato(e) ? formattaPrezzo(prezzoMostrato(e)) + (inOfferta(e) ? " (in offerta fino al " + formattaData(e.offertaFino) + ", poi " + formattaPrezzo(e.prezzoSingolo) + ")" : "") : null].filter(Boolean).join(" · ");
     const link = e.dettagliAttivi !== false ? SITO + urlEvento(e) : SITO + "/eventi.html";
-    return "- [" + e.titolo + "](" + link + "): " + (CATEGORIE[e.categoria] || "Evento") + (parti ? " — " + parti : "") +
+    return "- [" + e.titolo + "](" + link + "): " + (etichettaCategorie(e) || "Evento") + (parti ? " — " + parti : "") +
       (e.sottotitolo ? ". " + e.sottotitolo : "");
   };
   const aperti = ordina(eventi.filter((e) => e.stato === "aperto"));
