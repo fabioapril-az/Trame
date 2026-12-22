@@ -50,6 +50,7 @@
     offerta_senza_prezzo: "Hai indicato la data dell'offerta: inserisci anche il prezzo in offerta.",
     prezzo_offerta_non_valido: "Il prezzo in offerta deve essere più basso del prezzo pieno corrispondente (e quel prezzo pieno deve esserci).",
     prezzi_con_evento_gratuito: "Un evento gratuito non può avere prezzi: lascia vuoti i campi dei prezzi e dell'offerta.",
+    categoria_secondaria_non_valida: "La seconda categoria deve essere diversa dalla prima, e si può scegliere solo se è impostata anche la prima.",
     aperitivo_non_previsto: "Per un evento gratuito l'aperitivo non è previsto.",
     validation_error: "Controlla i dati inseriti.",
     internal_error: "Si è verificato un errore imprevisto. Riprova più tardi."
