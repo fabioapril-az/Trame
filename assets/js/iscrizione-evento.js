@@ -169,6 +169,10 @@
     var gratuito = Boolean(evento.gratuito);
     var testoBtnPaga = gratuito ? "Conferma iscrizione" : (pagamentoOnlineAttivo ? "Vai al pagamento" : "Invia iscrizione");
     pgBtnPaga.textContent = testoBtnPaga;
+    if (gratuito) {
+      document.getElementById("pg-titolo").textContent = "Iscrizione gratuita";
+      document.getElementById("pg-nota-sconto").hidden = true;
+    }
 
     function popolaSelectNumerico(select, min, max) {
       select.innerHTML = "";
