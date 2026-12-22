@@ -261,6 +261,7 @@
       luogo: document.getElementById(prefix + "luogo").value.trim() || null,
       notaEvento: document.getElementById(prefix + "nota").value.trim() || null,
       categoria: document.getElementById(prefix + "categoria").value || null,
+      categoriaSecondaria: document.getElementById(prefix + "categoria-secondaria").value || null,
       quotaEvento: quota ? parseFloat(quota) : null,
       quotaIscrizioneInclusa: quotaIscrizione ? parseFloat(quotaIscrizione) : null,
       postiMax: posti ? parseInt(posti, 10) : null,
@@ -347,7 +348,7 @@
             (ev.pacchettoNome ? '<br><small class="form-note" style="margin:0;">fa parte di: ' + escapeHtml(ev.pacchettoNome) + "</small>" : "") +
             "</td>" +
             "<td>" + formattaData(ev.dataEvento) + (ev.ora ? " · " + escapeHtml(ev.ora) : "") + "</td>" +
-            "<td>" + escapeHtml(ev.categoria ? (CATEGORY_LABELS[ev.categoria] || ev.categoria) : "—") + "</td>" +
+            "<td>" + escapeHtml(ev.categoria ? (CATEGORY_LABELS[ev.categoria] || ev.categoria) + (ev.categoriaSecondaria ? " · " + (CATEGORY_LABELS[ev.categoriaSecondaria] || ev.categoriaSecondaria) : "") : "—") + "</td>" +
             '<td><span class="status-badge status-badge--' + escapeHtml(ev.stato) + '">' +
             escapeHtml(STATO_EVENTO_LABELS[ev.stato] || ev.stato) + "</span></td>" +
             "<td>" + (ev.postiMax ? ev.postiDisponibili + " / " + ev.postiMax : "illimitati") + "</td>" +
@@ -385,6 +386,7 @@
     document.getElementById("mod-ev-luogo").value = evento.luogo || "";
     document.getElementById("mod-ev-nota").value = evento.notaEvento || "";
     document.getElementById("mod-ev-categoria").value = evento.categoria || "";
+    document.getElementById("mod-ev-categoria-secondaria").value = evento.categoriaSecondaria || "";
     document.getElementById("mod-ev-quota").value = evento.quotaEvento || "";
     document.getElementById("mod-ev-quota-iscrizione").value = evento.quotaIscrizioneInclusa || "";
     impostaContenutoQuill(quillEditors["mod-ev-condizioni-cancellazione"], evento.condizioniCancellazione);

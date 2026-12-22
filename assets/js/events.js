@@ -102,6 +102,18 @@
     return CATEGORY_LABELS[category] || category || "Altro";
   }
 
+  // Etichetta con la seconda categoria facoltativa: "Fotografia · Itinerari urbani".
+  function etichettaCategorie(evento) {
+    var nomi = [];
+    if (evento.categoria) nomi.push(categoryLabel(evento.categoria));
+    if (evento.categoriaSecondaria && evento.categoriaSecondaria !== evento.categoria) nomi.push(categoryLabel(evento.categoriaSecondaria));
+    return nomi.join(" · ");
+  }
+
+  function haCategoria(evento, categoria) {
+    return evento.categoria === categoria || evento.categoriaSecondaria === categoria;
+  }
+
   function categoryIcon(category) {
     return CATEGORY_ICONS[category] || "🗓️";
   }
@@ -391,7 +403,7 @@
     // data vanno nelle righe dedicate sotto il sottotitolo, ciascuno sulla
     // propria riga (ordine deciso dall'utente).
     var eyebrowHtml = event.categoria
-      ? '<span class="event-card__eyebrow">' + escapeHtml(categoryLabel(event.categoria)) + "</span>"
+      ? '<span class="event-card__eyebrow">' + escapeHtml(etichettaCategorie(event)) + "</span>"
       : "";
 
     // Sempre presente, anche vuoto: riserva lo spazio fisso di 2 righe su
@@ -449,7 +461,7 @@
     article.innerHTML =
       '<div class="event-card__media">' +
       mediaHtml +
-      (event.categoria ? '<span class="event-card__badge">' + escapeHtml(categoryLabel(event.categoria)) + "</span>" : "") +
+      (event.categoria ? '<span class="event-card__badge">' + escapeHtml(etichettaCategorie(event)) + "</span>" : "") +
       (annunciato ? '<span class="event-card__badge event-card__badge--stato">Prossimamente</span>' : "") +
       (vetrina.pieno ? '<span class="event-card__badge event-card__badge--offerta">Offerta fino al ' + dataEstesa(vetrina.fino) + "</span>" : "") +
       "</div>" +
@@ -548,7 +560,7 @@
     // Arrivo filtrato da una card categoria in home (eventi.html#yoga, ecc.)
     // — vedi lettura di categoriaFiltro dall'hash più sotto.
     if (categoriaFiltro) {
-      events = events.filter(function (event) { return event.categoria === categoriaFiltro; });
+      events = events.filter(function (event) { return haCategoria(event, categoriaFiltro); });
     }
 
     if (!events.length) {
