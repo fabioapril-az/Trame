@@ -270,6 +270,7 @@
       galleryUrl: document.getElementById(prefix + "galleria").value.trim() || null,
       stato: document.getElementById(prefix + "stato").value,
       apertoNonSoci: document.getElementById(prefix + "aperto-non-soci").checked,
+      gratuito: document.getElementById(prefix + "gratuito").checked,
       dettagliAttivi: document.getElementById(prefix + "dettagli-attivi").checked,
       // Le vecchie "modalità di partecipazione" non si usano più (tolte con
       // il modulo di iscrizione senza pagamento, 2026-11-14).
@@ -288,10 +289,28 @@
   // Ci si iscrive solo pagando con i prezzi Singolo/Gruppo/Aperitivo (il
   // vecchio modulo senza prezzi è stato tolto il 2026-11-14): un evento
   // aperto alle iscrizioni deve averne almeno uno. Bozze e annunciati no.
+  // Un evento gratuito non ha prezzi (il backend li rifiuta): per lui la regola non vale.
   function mancaPrezzo(payload) {
     var haPrezzi = payload.prezzoSingolo != null || payload.prezzoGruppoPersona != null || payload.prezzoAperitivoPersona != null;
-    return payload.stato === "aperto" && !haPrezzi;
+    return payload.stato === "aperto" && !haPrezzi && !payload.gratuito;
   }
+
+  // Con "Evento gratuito" spuntato i campi dei prezzi si svuotano e si
+  // disattivano: il backend rifiuta un evento gratuito con prezzi.
+  var CAMPI_PREZZO = ["quota", "prezzo-singolo", "prezzo-gruppo", "prezzo-aperitivo", "prezzo-singolo-offerta", "prezzo-gruppo-offerta", "offerta-fino"];
+  function aggiornaCampiGratuito(prefix) {
+    var gratuito = document.getElementById(prefix + "gratuito").checked;
+    CAMPI_PREZZO.forEach(function (campo) {
+      var el = document.getElementById(prefix + campo);
+      if (!el) return;
+      if (gratuito) el.value = "";
+      el.disabled = gratuito;
+    });
+  }
+  ["ev-", "mod-ev-"].forEach(function (prefix) {
+    var casella = document.getElementById(prefix + "gratuito");
+    if (casella) casella.addEventListener("change", function () { aggiornaCampiGratuito(prefix); });
+  });
 
   var STATO_EVENTO_LABELS = {
     bozza: "Bozza", annunciato: "Annunciato", aperto: "Aperto", chiuso: "Chiuso", annullato: "Annullato"
@@ -375,12 +394,14 @@
     document.getElementById("mod-ev-facebook").value = evento.facebookUrl || "";
     document.getElementById("mod-ev-galleria").value = evento.galleryUrl || "";
     document.getElementById("mod-ev-aperto-non-soci").checked = Boolean(evento.apertoNonSoci);
+    document.getElementById("mod-ev-gratuito").checked = Boolean(evento.gratuito);
     document.getElementById("mod-ev-dettagli-attivi").checked = Boolean(evento.dettagliAttivi);
     document.getElementById("mod-ev-prezzo-singolo").value = evento.prezzoSingolo != null ? evento.prezzoSingolo : "";
     document.getElementById("mod-ev-prezzo-gruppo").value = evento.prezzoGruppoPersona != null ? evento.prezzoGruppoPersona : "";
     document.getElementById("mod-ev-prezzo-singolo-offerta").value = evento.prezzoSingoloOfferta != null ? evento.prezzoSingoloOfferta : "";
     document.getElementById("mod-ev-prezzo-gruppo-offerta").value = evento.prezzoGruppoPersonaOfferta != null ? evento.prezzoGruppoPersonaOfferta : "";
     document.getElementById("mod-ev-offerta-fino").value = evento.offertaFino ? String(evento.offertaFino).slice(0, 10) : "";
+    aggiornaCampiGratuito("mod-ev-");
     document.getElementById("mod-ev-prezzo-aperitivo").value = evento.prezzoAperitivoPersona != null ? evento.prezzoAperitivoPersona : "";
     // Assente sugli eventi creati prima di questo campo: di default attivo,
     // coerente con "prima non esisteva l'alternativa, Stripe era l'unica via".

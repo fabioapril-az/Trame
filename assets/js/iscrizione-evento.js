@@ -100,7 +100,9 @@
       // partecipazione", richiesta di associazione) è stato tolto su
       // decisione dell'utente: per aprire le iscrizioni l'admin richiede
       // almeno un prezzo. Un evento gratuito andrà progettato a parte.
-      var usaPrezziPagamento = evento.prezzoSingolo != null || evento.prezzoGruppoPersona != null || evento.prezzoAperitivoPersona != null;
+      // Evento gratuito (gratuito=true): stesso modulo, senza prezzi; si paga
+      // solo l'eventuale tessera.
+      var usaPrezziPagamento = evento.gratuito || evento.prezzoSingolo != null || evento.prezzoGruppoPersona != null || evento.prezzoAperitivoPersona != null;
       if (!usaPrezziPagamento) {
         chiusoEl.hidden = false;
         chiusoEl.innerHTML = "L'iscrizione online a questo evento non è disponibile. Per informazioni scrivici a " +
@@ -164,7 +166,8 @@
     // temporaneamente sospeso per questo evento), il bottone non promette
     // un pagamento online: registra e basta, si paga a parte.
     var pagamentoOnlineAttivo = evento.pagamentoOnlineAttivo !== false;
-    var testoBtnPaga = pagamentoOnlineAttivo ? "Vai al pagamento" : "Invia iscrizione";
+    var gratuito = Boolean(evento.gratuito);
+    var testoBtnPaga = gratuito ? "Conferma iscrizione" : (pagamentoOnlineAttivo ? "Vai al pagamento" : "Invia iscrizione");
     pgBtnPaga.textContent = testoBtnPaga;
 
     function popolaSelectNumerico(select, min, max) {
@@ -184,6 +187,7 @@
     var ETICHETTE_MODALITA = { singolo: "Singolo", gruppo: "Gruppo (2-6 persone)", aperitivo: "Solo aperitivo (1-6 persone)" };
     function modalitaDisponibili() {
       var opzioni = [];
+      if (gratuito) return ["singolo", "gruppo"];
       if (evento.prezzoSingolo != null) opzioni.push("singolo");
       if (evento.prezzoGruppoPersona != null) opzioni.push("gruppo");
       if (evento.prezzoAperitivoPersona != null) opzioni.push("aperitivo");
@@ -203,8 +207,14 @@
         var email = blocchi[i].querySelector(".pg-persona-email");
         var consenso = blocchi[i].querySelector(".pg-persona-consenso");
         var newsletter = blocchi[i].querySelector(".pg-persona-newsletter");
+        var foto = blocchi[i].querySelector(".pg-persona-foto:checked");
         if (validare) {
           if (!nome.reportValidity() || !cognome.reportValidity() || !email.reportValidity() || !consenso.reportValidity()) {
+            return null;
+          }
+          if (gratuito && !foto) {
+            pgStatus.textContent = "Rispondi Sì o No alla domanda su foto e video per ogni persona.";
+            pgStatus.hidden = false;
             return null;
           }
         }
@@ -219,7 +229,8 @@
           email: email.value.trim(),
           consensoAccettato: consenso.checked,
           consensoVersione: CONSENSO_VERSIONE,
-          consensoNewsletter: newsletter.checked
+          consensoNewsletter: newsletter.checked,
+          consensoFoto: foto ? foto.value === "si" : null
         });
       }
       if (validare) {
@@ -260,20 +271,31 @@
           "<div class=\"form-row form-row--checkbox\"><label><input type=\"checkbox\" class=\"pg-persona-consenso\" required> " +
           // <span>: senza, il flex della label mette testo e link in
           // colonne separate invece che su una frase sola.
-          "<span>Ho letto e accetto <a href=\"privacy.html\" target=\"_blank\" rel=\"noopener\" class=\"link-documentazione\">l'informativa privacy</a> per questa persona.</span></label></div>";
+          "<span>Ho letto e accetto <a href=\"privacy.html\" target=\"_blank\" rel=\"noopener\" class=\"link-documentazione\">l'informativa privacy</a> per questa persona.</span></label></div>" +
+          // Eventi gratuiti, aperti a chi non è socio: qui si chiede il
+          // consenso a foto e video, che per i soci c'è già in anagrafica.
+          (gratuito
+            ? "<div class=\"form-row\"><label>Autorizzi Progetto TraMe, i suoi amministratori e i talenti che conducono gli eventi a pubblicare, sui propri canali social e nel materiale promozionale, foto e video in cui compari? " +
+              "<a href=\"consenso-foto.html\" target=\"_blank\" rel=\"noopener\" class=\"link-documentazione\">(documentazione)</a></label>" +
+              "<div class=\"form-row--radio-pair\"><label><input type=\"radio\" name=\"pg-persona-foto-" + i + "\" class=\"pg-persona-foto\" value=\"si\"> Sì</label>" +
+              "<label><input type=\"radio\" name=\"pg-persona-foto-" + i + "\" class=\"pg-persona-foto\" value=\"no\"> No</label></div></div>"
+            : "");
         if (precedenti[i]) {
           blocco.querySelector(".pg-persona-nome").value = precedenti[i].nome;
           blocco.querySelector(".pg-persona-cognome").value = precedenti[i].cognome;
           blocco.querySelector(".pg-persona-email").value = precedenti[i].email;
           blocco.querySelector(".pg-persona-consenso").checked = Boolean(precedenti[i].consensoAccettato);
           blocco.querySelector(".pg-persona-newsletter").checked = Boolean(precedenti[i].consensoNewsletter);
+          if (gratuito && precedenti[i].consensoFoto != null) {
+            blocco.querySelector('.pg-persona-foto[value="' + (precedenti[i].consensoFoto ? "si" : "no") + '"]').checked = true;
+          }
         }
         pgBlocchiPersone.appendChild(blocco);
       }
     }
 
     function aggiornaTotale() {
-      pgTotale.textContent = "Totale (senza eventuale sconto socio): " + formattaEuro(calcolaTotaleEvento());
+      pgTotale.textContent = gratuito ? "Partecipazione gratuita" : "Totale (senza eventuale sconto socio): " + formattaEuro(calcolaTotaleEvento());
     }
 
     function inVigore(attuale, pieno) {
@@ -281,6 +303,7 @@
     }
 
     function calcolaTotaleEvento() {
+      if (gratuito) return 0;
       var modalita = modalitaAttiva();
       // Prezzi "in vigore": il prezzo in offerta, se attivo, altrimenti il
       // pieno. Il server ricalcola comunque tutto al pagamento.
@@ -361,7 +384,8 @@
         Object.assign(payload, window.TrameAnalytics.datiCheckout());
       }
       btn.disabled = true;
-      btn.textContent = pagamentoOnlineAttivo ? "Reindirizzamento a Stripe…" : "Invio in corso…";
+      var conTessere = persone.some(function (p) { return p.tessera; });
+      btn.textContent = (gratuito && !conTessere) || !pagamentoOnlineAttivo ? "Invio in corso…" : "Reindirizzamento a Stripe…";
       window.trameFetch("/api/eventi/" + encodeURIComponent(eventoId) + "/checkout-session", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -370,6 +394,15 @@
         .then(function (result) {
           if (result && result.url) {
             window.location.href = result.url;
+            return;
+          }
+          if (result && result.confermato) {
+            // Evento gratuito senza tessere: confermato subito, niente Stripe.
+            document.getElementById("wizard-pagamento").hidden = true;
+            esitoEl.hidden = false;
+            esitoEl.innerHTML = "<h3>Iscrizione confermata! 🎉</h3>" +
+              "<p>Ti aspettiamo. Tra pochi minuti riceverai un'email con tutti i dettagli e l'evento da aggiungere al calendario.</p>";
+            esitoEl.scrollIntoView({ behavior: "smooth", block: "start" });
             return;
           }
           // Pagamento online disattivato per questo evento: nessun redirect,
@@ -463,6 +496,13 @@
         ? pgAssocBlocchi.querySelectorAll(".pg-assoc-scelta:checked").length
         : pgAssocBlocchi.querySelectorAll(".admin-panel").length;
       var totale = calcolaTotaleEvento() + quota * tessere;
+      if (gratuito) {
+        pgAssocTotale.textContent = tessere
+          ? "Partecipazione gratuita · da pagare solo " + (tessere === 1 ? "la tessera" : "le " + tessere + " tessere") + ": " + formattaEuro(totale)
+          : "Partecipazione gratuita: nessun pagamento";
+        pgAssocPaga.textContent = tessere ? (pagamentoOnlineAttivo ? "Vai al pagamento della tessera" : "Invia iscrizione") : "Conferma iscrizione";
+        return;
+      }
       pgAssocTotale.textContent = "Totale (evento" + (tessere ? " + " + tessere + (tessere === 1 ? " tessera" : " tessere") : "") +
         ", senza eventuale sconto socio): " + formattaEuro(totale);
     }
@@ -471,7 +511,11 @@
       var obbligatoria = !stato.apertoNonSoci;
       var quota = quotaTessera();
       var testoQuota = quota != null ? " (" + formattaEuro(quota) + ", valida 12 mesi)" : "";
-      pgAssocIntro.textContent = obbligatoria
+      pgAssocIntro.textContent = gratuito
+        ? (obbligatoria
+          ? "La partecipazione è gratuita, ma questo evento è riservato ai soci: completa i dati qui sotto e paghi solo la tessera" + testoQuota + "."
+          : "La partecipazione è gratuita. Se vuoi, puoi anche associarti a TraMe ora: paghi solo la tessera" + testoQuota + ". Altrimenti lascia le caselle vuote e conferma.")
+        : obbligatoria
         ? "Per partecipare a questo evento serve essere soci di TraMe. Completa i dati qui sotto: la tessera" + testoQuota + " viene aggiunta allo stesso pagamento dell'evento."
         : "Questo evento è aperto anche a chi non è socio. Se vuoi puoi associarti ora: la tessera" + testoQuota + " viene aggiunta allo stesso pagamento dell'evento.";
       var vantaggi = stato.impostazioni && stato.impostazioni.testoVantaggiIscrizione;

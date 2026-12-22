@@ -259,7 +259,7 @@
         }
 
 
-        if (event.quotaEvento) {
+        if (event.quotaEvento && !event.gratuito) {
           document.getElementById("evento-prezzo-socio").hidden = false;
         }
 
@@ -268,8 +268,9 @@
           Number(event.prezzoSingoloInVigore) < Number(event.prezzoSingolo);
         var prezzoMostrato = inOfferta ? event.prezzoSingoloInVigore : event.quotaEvento;
         var quotaIscrizioneSoci = (impostazioni && impostazioni.quotaIscrizioneSoci) || null;
-        document.getElementById("evento-nota-iscrizione").innerHTML =
-          notaIscrizioneHtml(prezzoMostrato, quotaIscrizioneSoci);
+        document.getElementById("evento-nota-iscrizione").innerHTML = event.gratuito
+          ? "<p class=\"event-card__nota-iscrizione\">Aperto a tutti. Se vuoi, durante l'iscrizione puoi anche associarti a TraMe.</p>"
+          : notaIscrizioneHtml(prezzoMostrato, quotaIscrizioneSoci);
 
         // testoDettaglio: testo esteso pensato apposta per questa pagina,
         // facoltativo — finché non è compilato si mostra la descrizione
@@ -303,7 +304,9 @@
           socialEl.hidden = false;
         }
 
-        if (prezzoMostrato) {
+        if (event.gratuito) {
+          document.getElementById("evento-prezzo").textContent = "Gratuito";
+        } else if (prezzoMostrato) {
           document.getElementById("evento-prezzo").textContent = formattaPrezzo(prezzoMostrato);
         }
         if (inOfferta) {
@@ -332,6 +335,7 @@
           disabilitaBottone(prenotaEl, event.postiInPagamento > 0 ? "In prenotazione, riprova tra 30 minuti" : "Posti esauriti");
         } else {
           prenotaEl.href = "iscrizione-evento.html?id=" + event.id;
+          if (event.gratuito) prenotaEl.textContent = "Iscriviti gratis →";
         }
 
         // Statistiche: visita al dettaglio e clic sul vero "Prenota" (non su

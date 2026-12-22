@@ -79,6 +79,12 @@
     return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2], 12)).toLocaleDateString("it-IT", { day: "numeric", month: "long", timeZone: "UTC" });
   }
 
+  // Evento gratuito (backend: gratuito=true, nessun prezzo): niente totale
+  // "prima partecipazione", solo l'invito ad associarsi se si vuole.
+  function notaIscrizioneGratuito() {
+    return "<p class=\"event-card__nota-iscrizione\">Aperto a tutti. Se vuoi, durante l'iscrizione puoi anche associarti a TraMe.</p>";
+  }
+
   function notaIscrizioneEvento(prezzoBase, daPrefix) {
     var domanda = "<p class=\"event-card__nota-iscrizione\">Non sei ancora socio TraMe? Puoi richiedere l'iscrizione durante la prenotazione.</p>";
     if (prezzoBase == null || quotaIscrizioneSoci == null) {
@@ -429,7 +435,7 @@
       ? '<a href="interesse-evento.html?id=' + event.id + '" class="btn btn--primary btn--small">Informami quando parte →</a>'
       : (nonPrenotabile
         ? '<span class="btn btn--outline btn--small" aria-disabled="true" style="opacity:.6; pointer-events:none;">' + etichettaNonPrenotabile + "</span>"
-        : '<a href="iscrizione-evento.html?id=' + event.id + '" class="btn btn--primary btn--small">Prenota →</a>');
+        : '<a href="iscrizione-evento.html?id=' + event.id + '" class="btn btn--primary btn--small">' + (event.gratuito ? "Iscriviti gratis →" : "Prenota →") + "</a>");
 
     // dettagliAttivi: interruttore manuale per-evento (default true se
     // omesso) — se spento, niente accesso alla pagina di dettaglio finché
@@ -453,7 +459,9 @@
       sottotitoloHtml +
       '<p class="event-card__meta">' + metaParts.join("") + "</p>" +
       '<div class="event-card__footer">' +
-      (vetrina.prezzo
+      (event.gratuito
+        ? '<span class="event-card__price-block"><span class="event-card__price">Gratuito</span></span>'
+        : vetrina.prezzo
         ? '<span class="event-card__price-block"><span class="event-card__price">' +
           (vetrina.pieno ? '<s class="event-card__price-pieno">' + formattaPrezzo(vetrina.pieno) + "</s> " : "") + formattaPrezzo(vetrina.prezzo) + "</span>" +
           '<span class="event-card__price-socio">Prezzo socio</span></span>'
@@ -462,7 +470,7 @@
       azionePrenota +
       "</div>" +
       "</div>" +
-      notaIscrizioneEvento(vetrina.prezzo) +
+      (event.gratuito ? notaIscrizioneGratuito() : notaIscrizioneEvento(vetrina.prezzo)) +
       (event.descrizione ? '<div class="event-card__desc">' + formattaDescrizioneCard(event.descrizione) + "</div>" : "") +
       azioneDettagli +
       "</div>";
