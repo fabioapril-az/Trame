@@ -49,6 +49,8 @@
     offerta_senza_data: "Hai indicato un prezzo in offerta: inserisci anche la data fino a cui è valido.",
     offerta_senza_prezzo: "Hai indicato la data dell'offerta: inserisci anche il prezzo in offerta.",
     prezzo_offerta_non_valido: "Il prezzo in offerta deve essere più basso del prezzo pieno corrispondente (e quel prezzo pieno deve esserci).",
+    prezzi_con_evento_gratuito: "Un evento gratuito non può avere prezzi: lascia vuoti i campi dei prezzi e dell'offerta.",
+    aperitivo_non_previsto: "Per un evento gratuito l'aperitivo non è previsto.",
     validation_error: "Controlla i dati inseriti.",
     internal_error: "Si è verificato un errore imprevisto. Riprova più tardi."
   };

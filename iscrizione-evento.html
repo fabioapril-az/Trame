@@ -56,7 +56,7 @@
         <div id="wizard-pagamento" hidden>
           <p class="form-note" id="pagamento-annullato-nota" role="alert" hidden>Pagamento annullato: puoi riprovare qui sotto.</p>
           <div class="admin-panel" id="pg-step-dati">
-            <h3>Iscrizione con pagamento online</h3>
+            <h3 id="pg-titolo">Iscrizione con pagamento online</h3>
 
             <!-- Opzioni popolate via JS: dipendono da quali prezzi ha
                  l'evento (Singolo/Gruppo/solo Aperitivo) — vedi
@@ -87,7 +87,7 @@
             </div>
 
             <p class="form-note" id="pg-totale" style="font-weight:600;"></p>
-            <p class="form-note">Lo sconto socio (dal 2° evento, se spetta) viene applicato automaticamente al pagamento, in base all'email inserita per ciascuna persona.</p>
+            <p class="form-note" id="pg-nota-sconto">Lo sconto socio (dal 2° evento, se spetta) viene applicato automaticamente al pagamento, in base all'email inserita per ciascuna persona.</p>
             <p class="form-note" id="pg-condizioni-cancellazione" hidden></p>
 
             <div class="admin-form__actions admin-form__actions--end">
