@@ -2151,6 +2151,8 @@ p {
 
 /* Pagina Eventi: due schede per riga anche su schermo largo (bozza da
    valutare con l'utente): descrizione e prezzo respirano di più. */
-.events-grid {
-  grid-template-columns: repeat(2, 1fr);
+@media (min-width: 721px) {
+  .events-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
