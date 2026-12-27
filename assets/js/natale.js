@@ -92,14 +92,23 @@
     document.getElementById("natale-chiusa-titolo").textContent = titolo;
     document.getElementById("natale-chiusa-testo").textContent = testo;
     chiusaEl.querySelector("a").hidden = !conAttivazione;
+    // A vendita chiusa la pagina serve solo ad attivare i buoni: niente
+    // "Regala TraMe" in testa e niente secondo link "Attivalo qui" sotto il pulsante.
+    document.getElementById("natale-attiva-link").hidden = true;
+    if (conAttivazione) {
+      document.getElementById("natale-titolo").textContent = "Hai ricevuto TraMe in regalo?";
+      document.getElementById("natale-sottotitolo").textContent = "Attiva il tuo buono: è il tuo posto nella comunità, per un anno di persone ed esperienze da vivere insieme.";
+    }
   }
 
   window.trameFetch("/api/campagne/attiva")
     .then(function (c) {
       campagna = c;
       if (!c.venditaAperta) {
-        mostraChiusa("La campagna di Natale è terminata",
-          "Grazie a chi ha partecipato! Se hai ricevuto un buono regalo, puoi attivarlo fino al " + dataEstesa(c.fineAttivazione, true) + ".",
+        mostraChiusa(c.attivazioneAperta ? "La vendita dei buoni è chiusa" : "La campagna di Natale è terminata",
+          c.attivazioneAperta
+            ? "Grazie a chi ha partecipato! Se hai ricevuto un buono regalo, attivalo entro il " + dataEstesa(c.fineAttivazione, true) + "."
+            : "Grazie a chi ha partecipato!",
           c.attivazioneAperta);
         return;
       }
