@@ -85,6 +85,29 @@
     return "<p class=\"event-card__nota-iscrizione\">Aperto a tutti. Se vuoi, durante l'iscrizione puoi anche associarti a TraMe.</p>";
   }
 
+  // Chi può partecipare, sotto il prezzo: i corsi a pagamento sono quasi
+  // sempre riservati ai soci (chi non lo è si associa durante la
+  // prenotazione), gli eventi aperti a tutti sono di solito gratuiti.
+  function etichettaAccesso(event) {
+    return event.apertoNonSoci ? "Aperto a tutti" : "Riservato ai soci";
+  }
+
+  function notaAccesso(event, prezzoBase) {
+    if (event.apertoNonSoci) {
+      return "<p class=\"event-card__nota-iscrizione\">Se vuoi, durante l'iscrizione puoi anche associarti a TraMe.</p>";
+    }
+    var tessera = quotaIscrizioneSoci != null ? formattaPrezzo(quotaIscrizioneSoci) : null;
+    if (event.gratuito || prezzoBase == null || tessera == null) {
+      return "<p class=\"event-card__nota-iscrizione\">Non sei ancora socio? Ti associ durante l'iscrizione" +
+        (event.gratuito && tessera ? ": paghi solo la tessera da " + tessera + "." : ".") + "</p>";
+    }
+    return "<p class=\"event-card__nota-iscrizione\">Non sei ancora socio? Ti associ durante la prenotazione.</p>" +
+      '<p class="event-card__nota-iscrizione event-card__nota-iscrizione--prezzo">' +
+      "<span>La prima volta, tessera da " + tessera + " inclusa</span>" +
+      "<strong>" + formattaPrezzo(Number(prezzoBase) + Number(quotaIscrizioneSoci)) + "</strong>" +
+      "</p>";
+  }
+
   function notaIscrizioneEvento(prezzoBase, daPrefix) {
     var domanda = "<p class=\"event-card__nota-iscrizione\">Non sei ancora socio TraMe? Puoi richiedere l'iscrizione durante la prenotazione.</p>";
     if (prezzoBase == null || quotaIscrizioneSoci == null) {
@@ -465,26 +488,27 @@
       (annunciato ? '<span class="event-card__badge event-card__badge--stato">Prossimamente</span>' : "") +
       (vetrina.pieno ? '<span class="event-card__badge event-card__badge--offerta">Offerta fino al ' + dataEstesa(vetrina.fino) + "</span>" : "") +
       "</div>" +
+      // Ordine: prima si capisce l'evento (titolo, quando e dove, descrizione),
+      // poi si decide (prezzo, chi può partecipare, Prenota). La categoria
+      // sta solo sul badge della foto, non ripetuta sopra il titolo.
       '<div class="event-card__body">' +
-      eyebrowHtml +
       '<h3 class="event-card__title">' + escapeHtml(event.titolo) + "</h3>" +
       sottotitoloHtml +
       '<p class="event-card__meta">' + metaParts.join("") + "</p>" +
+      (event.descrizione ? '<div class="event-card__desc">' + formattaDescrizioneCard(event.descrizione) + "</div>" : '<div class="event-card__desc"></div>') +
+      azioneDettagli +
       '<div class="event-card__footer">' +
-      (event.gratuito
-        ? '<span class="event-card__price-block"><span class="event-card__price">Gratuito</span></span>'
-        : vetrina.prezzo
+      (event.gratuito || vetrina.prezzo
         ? '<span class="event-card__price-block"><span class="event-card__price">' +
-          (vetrina.pieno ? '<s class="event-card__price-pieno">' + formattaPrezzo(vetrina.pieno) + "</s> " : "") + formattaPrezzo(vetrina.prezzo) + "</span>" +
-          '<span class="event-card__price-socio">Prezzo socio</span></span>'
+          (event.gratuito ? "Gratuito" :
+            (vetrina.pieno ? '<s class="event-card__price-pieno">' + formattaPrezzo(vetrina.pieno) + "</s> " : "") + formattaPrezzo(vetrina.prezzo)) + "</span>" +
+          '<span class="event-card__price-socio">' + etichettaAccesso(event) + "</span></span>"
         : "<span></span>") +
       '<div class="event-card__actions">' +
       azionePrenota +
       "</div>" +
       "</div>" +
-      (event.gratuito ? notaIscrizioneGratuito() : notaIscrizioneEvento(vetrina.prezzo)) +
-      (event.descrizione ? '<div class="event-card__desc">' + formattaDescrizioneCard(event.descrizione) + "</div>" : "") +
-      azioneDettagli +
+      notaAccesso(event, event.gratuito ? null : vetrina.prezzo) +
       "</div>";
 
     var descEl = article.querySelector(".event-card__desc");

@@ -2133,3 +2133,18 @@ p {
 .event-card__price-pieno { font-size: 0.85em; font-weight: 500; color: var(--color-ink-soft); margin-right: 4px; }
 .event-card__price-offerta { display: block; font-size: 0.85rem; color: var(--color-sage-dark); font-weight: 600; }
 .event-card__badge--offerta { top: auto; bottom: 14px; left: 14px; background: var(--color-sage-dark); }
+
+/* Scheda evento: descrizione prima del prezzo (dicembre 2026). Il footer
+   con prezzo e Prenota chiude la scheda, staccato dalla descrizione. */
+.event-card__body > .event-card__details-link {
+  margin-bottom: 4px;
+}
+
+.event-card__body > .event-card__desc + .event-card__footer,
+.event-card__body > .event-card__details-link + .event-card__footer {
+  margin-top: 14px;
+}
+
+.event-card__nota-iscrizione:last-child {
+  margin-bottom: 0;
+}
