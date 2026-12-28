@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Bozza: nuova scheda evento in admin — TraMe</title>
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500&family=Caveat:wght@500;600;700&family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    /* Solo per questa bozza: non è il CSS definitivo. */
+    .bz-avviso { background: var(--color-sage-light); color: var(--color-ink); padding: 12px 0; font-size: 0.95rem; }
+    .bz-layout { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 40px; align-items: start; }
+    .bz-anteprima { position: sticky; top: 24px; }
+    .bz-anteprima__titolo { font-family: var(--font-heading); font-size: 1.05rem; margin: 0 0 4px; }
+    .bz-anteprima__nota { font-size: 0.85rem; color: var(--color-ink-soft); margin: 0 0 14px; }
+    .bz-blocco { background: var(--color-white); border: 1px solid var(--color-line); border-radius: var(--radius-m); padding: 28px 30px 12px; margin-bottom: 26px; }
+    .bz-blocco > h2 { font-size: 1.35rem; margin: 0 0 4px; }
+    .bz-blocco > .bz-intro { color: var(--color-ink-soft); margin: 0 0 22px; font-size: 0.95rem; }
+    .bz-aiuto { font-size: 0.85rem; color: var(--color-ink-soft); margin: 6px 0 0; line-height: 1.5; }
+    .bz-aiuto strong { color: var(--color-ink); font-weight: 600; }
+    .bz-dove { display: inline-block; font-size: 0.78rem; font-weight: 600; color: var(--color-ink-soft); background: var(--color-cream-alt); border-radius: 999px; padding: 2px 10px; margin-left: 6px; vertical-align: middle; }
+    .bz-contatore { float: right; font-size: 0.8rem; color: var(--color-ink-soft); font-weight: 400; }
+    .bz-due { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+    .bz-tre { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0 20px; }
+    .bz-scelte { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 22px; }
+    .bz-scelta { display: block; border: 1px solid var(--color-line); border-radius: var(--radius-m); padding: 14px 16px 14px 44px; position: relative; cursor: pointer; background: var(--color-cream); }
+    .bz-scelta input { position: absolute; left: 16px; top: 17px; accent-color: var(--color-terracotta-dark); width: 18px; height: 18px; }
+    .bz-scelta strong { display: block; font-size: 0.98rem; }
+    .bz-scelta span { display: block; font-size: 0.85rem; color: var(--color-ink-soft); margin-top: 3px; line-height: 1.45; }
+    .bz-scelta:has(input:checked) { border-color: var(--color-terracotta-dark); background: var(--color-white); box-shadow: 0 0 0 1px var(--color-terracotta-dark) inset; }
+    .bz-scelte--stato { grid-template-columns: 1fr 1fr 1fr; }
+    .bz-espandi { border-top: 1px solid var(--color-line); padding: 14px 0; }
+    .bz-espandi summary { cursor: pointer; font-weight: 600; color: var(--color-terracotta-dark); }
+    .bz-espandi[open] summary { margin-bottom: 14px; }
+    .bz-azioni { display: flex; gap: 14px; align-items: center; margin: 10px 0 60px; }
+    .bz-azioni .form-note { margin: 0; }
+    .bz-anteprima .event-card__body { height: auto; min-height: 520px; }
+    .bz-anteprima .event-card__desc { max-height: 150px; }
+    @media (max-width: 1000px) {
+      .bz-layout { grid-template-columns: 1fr; }
+      .bz-anteprima { position: static; max-width: 420px; }
+    }
+    @media (max-width: 640px) {
+      .bz-due, .bz-tre, .bz-scelte, .bz-scelte--stato { grid-template-columns: 1fr; }
+      .bz-blocco { padding: 22px 18px 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bz-avviso">
+    <div class="container"><strong>Bozza da valutare.</strong> Mostra come diventerebbe la scheda per creare un evento: puoi scrivere nei campi e vedere l'anteprima a destra, ma <strong>non salva nulla</strong>.</div>
+  </div>
+
+  <main>
+    <section class="section section--alt" style="padding-top:40px;">
+      <div class="container">
+        <h1 style="font-size:2rem; margin:0 0 6px;">Nuovo evento</h1>
+        <p class="section__subtitle" style="margin:0 0 30px; text-align:left;">I campi sono divisi per argomento. Per iniziare bastano titolo e descrizione breve, con lo stato su "Bozza": tutto il resto puoi completarlo dopo.</p>
+
+        <div class="bz-layout">
+          <form id="bz-form" onsubmit="return false;">
+
+            <div class="bz-blocco">
+              <h2>L'evento</h2>
+              <p class="bz-intro">Cosa vede chi scorre l'elenco degli eventi.</p>
+              <div class="form-row">
+                <label for="bz-titolo">Titolo <span class="bz-dove">scheda e pagina</span><span class="bz-contatore" data-conta="bz-titolo" data-max="60"></span></label>
+                <input type="text" id="bz-titolo" maxlength="200" value="Primi sguardi">
+                <p class="bz-aiuto">Il nome dell'evento, breve. Sulla scheda entrano circa <strong>2 righe</strong>: oltre, il titolo si taglia. Es. "Primi sguardi", "Monza, luci da raccontare".</p>
+              </div>
+              <div class="form-row">
+                <label for="bz-sottotitolo">Sottotitolo <em>(facoltativo)</em> <span class="bz-dove">scheda e pagina</span><span class="bz-contatore" data-conta="bz-sottotitolo" data-max="81"></span></label>
+                <input type="text" id="bz-sottotitolo" maxlength="81" value="Corso base di fotografia, con un'esperienza sul territorio da vivere">
+                <p class="bz-aiuto">Una frase che dice <strong>che cos'è</strong>, massimo 81 caratteri. Es. "Corso base di fotografia, otto incontri e tre uscite".</p>
+              </div>
+              <div class="bz-due">
+                <div class="form-row">
+                  <label for="bz-categoria">Categoria</label>
+                  <select id="bz-categoria">
+                    <option value="">— nessuna —</option>
+                    <option value="yoga">Yoga</option>
+                    <option value="fotografia" selected>Fotografia</option>
+                    <option value="pasticceria">Pasticceria</option>
+                    <option value="canto">Canto</option>
+                    <option value="ballo">Ballo</option>
+                    <option value="teatro">Teatro</option>
+                    <option value="disegno">Disegno</option>
+                    <option value="trekking-urbano">Itinerari urbani</option>
+                    <option value="viaggi">Viaggi</option>
+                  </select>
+                  <p class="bz-aiuto">L'etichetta sulla foto e il filtro della pagina Eventi.</p>
+                </div>
+                <div class="form-row">
+                  <label for="bz-categoria2">Seconda categoria <em>(facoltativa)</em></label>
+                  <select id="bz-categoria2">
+                    <option value="">— nessuna —</option>
+                    <option value="yoga">Yoga</option>
+                    <option value="fotografia">Fotografia</option>
+                    <option value="pasticceria">Pasticceria</option>
+                    <option value="canto">Canto</option>
+                    <option value="ballo">Ballo</option>
+                    <option value="teatro">Teatro</option>
+                    <option value="disegno">Disegno</option>
+                    <option value="trekking-urbano">Itinerari urbani</option>
+                    <option value="viaggi">Viaggi</option>
+                  </select>
+                  <p class="bz-aiuto">Solo se l'evento unisce due trame, es. Fotografia + Itinerari urbani.</p>
+                </div>
+              </div>
+              <div class="form-row">
+                <label for="bz-immagine">Immagine <span class="bz-dove">scheda e pagina</span></label>
+                <input type="file" id="bz-immagine" accept="image/*">
+                <p class="bz-aiuto">Una foto orizzontale. Le foto dal telefono vanno bene così, il sito le rimpicciolisce da solo. Se manca, al suo posto compare l'icona della categoria.</p>
+              </div>
+              <div class="form-row">
+                <label for="bz-descrizione">Descrizione breve <span class="bz-dove">scheda</span></label>
+                <textarea id="bz-descrizione" rows="5">Non il solito corso di fotografia. Un piccolo gruppo, uno sguardo da allenare prima ancora della tecnica, un'esperienza sul territorio con un momento conviviale da vivere insieme.</textarea>
+                <p class="bz-aiuto">Il testo che <strong>invoglia</strong>: 3-5 righe. Sulla scheda lo spazio è fisso, quindi un testo più lungo scorre dentro la scheda. Gli orari dettagliati e il programma vanno nel testo esteso.</p>
+              </div>
+              <div class="form-row">
+                <label for="bz-esteso">Testo esteso <em>(facoltativo)</em> <span class="bz-dove">pagina Dettagli</span></label>
+                <textarea id="bz-esteso" rows="5" placeholder="Programma, cosa portare, chi conduce, come si arriva…"></textarea>
+                <p class="bz-aiuto">Tutto quello che serve sapere per decidere: programma, chi conduce, cosa portare, punto di ritrovo. Compare nella pagina che si apre con "Dettagli".</p>
+              </div>
+            </div>
+
+            <div class="bz-blocco">
+              <h2>Quando e dove</h2>
+              <p class="bz-intro">Per un evento "Annunciato" o in "Bozza" puoi lasciare vuota la data: il sito scrive "Data da definire".</p>
+              <div class="bz-due">
+                <div class="form-row">
+                  <label for="bz-data">Data</label>
+                  <input type="date" id="bz-data" value="2027-02-05">
+                </div>
+                <div class="form-row">
+                  <label for="bz-ora">Ora di inizio <em>(facoltativa)</em></label>
+                  <input type="time" id="bz-ora" value="21:00">
+                </div>
+              </div>
+              <div class="form-row">
+                <label for="bz-luogo">Luogo<span class="bz-contatore" data-conta="bz-luogo" data-max="70"></span></label>
+                <input type="text" id="bz-luogo" maxlength="70" value="Centro Civico Triante">
+                <p class="bz-aiuto">Il nome del posto e, se serve, la città: es. "Centro Civico Triante, Monza". Il punto di ritrovo preciso va nel testo esteso.</p>
+              </div>
+              <div class="form-row">
+                <label for="bz-nota">Nota breve <em>(facoltativa)</em></label>
+                <input type="text" id="bz-nota" maxlength="200" value="Massimo 10 partecipanti">
+                <p class="bz-aiuto">Una sola informazione pratica, accanto a data e luogo. Es. "Percorso a piedi di circa 4 km", "Evento online", "Porta scarpe comode".</p>
+              </div>
+            </div>
+
+            <div class="bz-blocco">
+              <h2>Chi partecipa e quanto costa</h2>
+              <p class="bz-intro">Scegli prima il tipo di evento: i campi qui sotto cambiano di conseguenza.</p>
+              <div class="bz-scelte" role="radiogroup" aria-label="Tipo di evento">
+                <label class="bz-scelta"><input type="radio" name="bz-tipo" value="soci" checked><strong>A pagamento, per i soci</strong><span>Il caso normale dei corsi. Chi non è socio si associa durante la prenotazione e paga anche la tessera.</span></label>
+                <label class="bz-scelta"><input type="radio" name="bz-tipo" value="gratis-tutti"><strong>Gratuito, aperto a tutti</strong><span>Es. un evento di presentazione. Chi vuole può associarsi pagando solo la tessera.</span></label>
+                <label class="bz-scelta"><input type="radio" name="bz-tipo" value="tutti"><strong>A pagamento, aperto a tutti</strong><span>Raro. Si partecipa senza associarsi; associarsi resta facoltativo.</span></label>
+                <label class="bz-scelta"><input type="radio" name="bz-tipo" value="gratis-soci"><strong>Gratuito, per i soci</strong><span>Es. un incontro riservato. Chi non è socio paga solo la tessera.</span></label>
+              </div>
+
+              <div id="bz-prezzi">
+                <div class="bz-tre">
+                  <div class="form-row">
+                    <label for="bz-prezzo">Prezzo a persona (€)</label>
+                    <input type="number" id="bz-prezzo" min="0" step="0.01" value="120">
+                    <p class="bz-aiuto">Quello che paga una persona. È il prezzo che compare sulla scheda.</p>
+                  </div>
+                  <div class="form-row">
+                    <label for="bz-prezzo-gruppo">Per i gruppi (€, a persona) <em>(facoltativo)</em></label>
+                    <input type="number" id="bz-prezzo-gruppo" min="0" step="0.01">
+                    <p class="bz-aiuto">Solo se chi si iscrive in 2-6 persone paga meno. Vuoto = nessun prezzo di gruppo.</p>
+                  </div>
+                  <div class="form-row">
+                    <label for="bz-aperitivo">Aperitivo (€, a persona) <em>(facoltativo)</em></label>
+                    <input type="number" id="bz-aperitivo" min="0" step="0.01">
+                    <p class="bz-aiuto">Solo se c'è un aperitivo da scegliere a parte. Non è mai scontato.</p>
+                  </div>
+                </div>
+                <p class="bz-aiuto" style="margin:-6px 0 16px;">Ai soci lo sconto dal 2° evento si applica da solo al pagamento: qui scrivi sempre il prezzo pieno.</p>
+
+                <details class="bz-espandi" id="bz-offerta">
+                  <summary>Aggiungi un prezzo in offerta</summary>
+                  <p class="bz-aiuto" style="margin:0 0 12px;">Per chi si iscrive entro una data, es. "120 € ma 100 € entro il 25 dicembre". Dal giorno dopo torna il prezzo pieno da solo.</p>
+                  <div class="bz-tre">
+                    <div class="form-row"><label for="bz-offerta-prezzo">Prezzo in offerta (€)</label><input type="number" id="bz-offerta-prezzo" min="0" step="0.01"></div>
+                    <div class="form-row"><label for="bz-offerta-gruppo">In offerta per i gruppi (€) <em>(facoltativo)</em></label><input type="number" id="bz-offerta-gruppo" min="0" step="0.01"></div>
+                    <div class="form-row"><label for="bz-offerta-fino">Valida fino al (compreso)</label><input type="date" id="bz-offerta-fino"></div>
+                  </div>
+                </details>
+              </div>
+              <p class="bz-aiuto" id="bz-gratis-nota" hidden style="margin:0 0 16px;">Evento gratuito: nessun prezzo da inserire. Chi si iscrive riceve subito la conferma via email.</p>
+
+              <div class="bz-due" style="border-top:1px solid var(--color-line); padding-top:16px;">
+                <div class="form-row">
+                  <label for="bz-posti">Posti <em>(facoltativo)</em></label>
+                  <input type="number" id="bz-posti" min="1" value="10">
+                  <p class="bz-aiuto">Quando sono finiti le iscrizioni si chiudono da sole. Vuoto = senza limite.</p>
+                </div>
+                <div class="form-row">
+                  <label for="bz-scadenza">Iscrizioni aperte fino al <em>(facoltativo)</em></label>
+                  <input type="date" id="bz-scadenza">
+                  <p class="bz-aiuto">Dopo questa data non ci si può più iscrivere, anche con posti liberi.</p>
+                </div>
+              </div>
+              <div class="form-row">
+                <label for="bz-cancellazione">Condizioni di cancellazione <em>(facoltativo)</em> <span class="bz-dove">prima di pagare</span></label>
+                <textarea id="bz-cancellazione" rows="2" placeholder="Es. Rimborso completo fino a 7 giorni prima dell'evento."></textarea>
+                <p class="bz-aiuto">Chi si iscrive le legge prima di pagare. Se rimborsi solo entro una data, scrivilo qui.</p>
+              </div>
+            </div>
+
+            <div class="bz-blocco">
+              <h2>Pubblicazione</h2>
+              <p class="bz-intro">Decide se e come l'evento si vede sul sito.</p>
+              <div class="bz-scelte bz-scelte--stato" role="radiogroup" aria-label="Stato">
+                <label class="bz-scelta"><input type="radio" name="bz-stato" value="bozza"><strong>Bozza</strong><span>Non si vede. Per lavorarci con calma.</span></label>
+                <label class="bz-scelta"><input type="radio" name="bz-stato" value="annunciato"><strong>Annunciato</strong><span>Si vede come "Prossimamente": raccoglie gli interessati, niente iscrizioni.</span></label>
+                <label class="bz-scelta"><input type="radio" name="bz-stato" value="aperto" checked><strong>Aperto</strong><span>Si vede e accetta iscrizioni.</span></label>
+                <label class="bz-scelta"><input type="radio" name="bz-stato" value="chiuso"><strong>Chiuso</strong><span>Finito: passa tra gli eventi passati.</span></label>
+                <label class="bz-scelta"><input type="radio" name="bz-stato" value="annullato"><strong>Annullato</strong><span>Non si vede più.</span></label>
+              </div>
+              <div class="form-row form-row--checkbox">
+                <label><input type="checkbox" id="bz-dettagli" checked> Mostra la pagina "Dettagli"</label>
+                <p class="bz-aiuto" style="margin-left:28px;">Toglila finché il testo esteso non è pronto: la scheda resta visibile, senza il link.</p>
+              </div>
+              <details class="bz-espandi">
+                <summary>Impostazioni avanzate</summary>
+                <div class="form-row form-row--checkbox">
+                  <label><input type="checkbox" id="bz-online" checked> Pagamento online attivo</label>
+                  <p class="bz-aiuto" style="margin-left:28px;">Lasciala sempre spuntata. Toglila solo se Stripe ha un problema: le iscrizioni vengono registrate e il pagamento lo raccogli tu a parte.</p>
+                </div>
+              </details>
+            </div>
+
+            <div class="bz-blocco">
+              <h2>Link e foto dopo l'evento <em style="font-weight:400; font-size:1rem;">(facoltativi)</em></h2>
+              <p class="bz-intro">Compaiono nella pagina Dettagli, di solito a evento concluso.</p>
+              <div class="bz-tre">
+                <div class="form-row"><label for="bz-ig">Instagram</label><input type="url" id="bz-ig" placeholder="https://instagram.com/…"></div>
+                <div class="form-row"><label for="bz-fb">Facebook</label><input type="url" id="bz-fb" placeholder="https://facebook.com/…"></div>
+                <div class="form-row"><label for="bz-gal">Galleria foto</label><input type="url" id="bz-gal" placeholder="https://…"></div>
+              </div>
+            </div>
+
+            <div class="bz-azioni">
+              <button type="button" class="btn btn--primary" disabled>Crea evento</button>
+              <button type="button" class="btn btn--outline" disabled>Annulla</button>
+              <p class="form-note">Nella bozza i pulsanti non fanno nulla.</p>
+            </div>
+          </form>
+
+          <aside class="bz-anteprima" aria-label="Anteprima della scheda">
+            <p class="bz-anteprima__titolo">Anteprima della scheda</p>
+            <p class="bz-anteprima__nota">Come apparirà nella pagina Eventi. Si aggiorna mentre scrivi.</p>
+            <div id="bz-scheda"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var ETICHETTE = { yoga: "Yoga", fotografia: "Fotografia", pasticceria: "Pasticceria", canto: "Canto", ballo: "Ballo", teatro: "Teatro", disegno: "Disegno", "trekking-urbano": "Itinerari urbani", viaggi: "Viaggi" };
+      var ICONE = { yoga: "🧘", fotografia: "📷", pasticceria: "🧁", canto: "🎤", ballo: "💃", teatro: "🎭", disegno: "🎨", "trekking-urbano": "🥾", viaggi: "🧳" };
+      var TESSERA = 15;
+      var immagineUrl = null;
+      function $(id) { return document.getElementById(id); }
+      function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+      function euro(n) { return Number(n).toLocaleString("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €"; }
+      function tipo() { return document.querySelector('input[name="bz-tipo"]:checked').value; }
+      function stato() { return document.querySelector('input[name="bz-stato"]:checked').value; }
+
+      function aggiorna() {
+        var t = tipo(), gratis = t.indexOf("gratis") === 0, aperto = t === "tutti" || t === "gratis-tutti";
+        $("bz-prezzi").hidden = gratis;
+        $("bz-gratis-nota").hidden = !gratis;
+
+        var cat = $("bz-categoria").value, cat2 = $("bz-categoria2").value;
+        var etichetta = [cat && ETICHETTE[cat], cat2 && cat2 !== cat && ETICHETTE[cat2]].filter(Boolean).join(" · ");
+        var data = $("bz-data").value;
+        var dataTxt = data ? data.split("-").reverse().join("/") : "Data da definire";
+        var meta = ["<span>🗓️ " + dataTxt + "</span>"];
+        if ($("bz-ora").value) meta.push("<span>🕐 " + esc($("bz-ora").value) + "</span>");
+        meta.push('<span class="event-card__meta-luogo">📍 ' + esc($("bz-luogo").value || "Da definire") + "</span>");
+        if ($("bz-nota").value) meta.push("<span>📝 " + esc($("bz-nota").value) + "</span>");
+
+        var prezzo = parseFloat($("bz-prezzo").value), offerta = parseFloat($("bz-offerta-prezzo").value);
+        var fino = $("bz-offerta-fino").value, inOfferta = $("bz-offerta").open && !isNaN(offerta) && fino && offerta < prezzo;
+        var mostrato = inOfferta ? offerta : prezzo;
+        var prezzoHtml = gratis ? "Gratuito" : (isNaN(prezzo) ? "" : (inOfferta ? '<s class="event-card__price-pieno">' + euro(prezzo) + "</s> " : "") + euro(mostrato));
+        var nota;
+        if (aperto) nota = "<p class=\"event-card__nota-iscrizione\">Se vuoi, durante l'iscrizione puoi anche associarti a TraMe.</p>";
+        else if (gratis) nota = "<p class=\"event-card__nota-iscrizione\">Non sei ancora socio? Ti associ durante l'iscrizione: paghi solo la tessera da " + euro(TESSERA) + ".</p>";
+        else nota = "<p class=\"event-card__nota-iscrizione\">Non sei ancora socio? Ti associ durante la prenotazione.</p>" +
+          (isNaN(mostrato) ? "" : '<p class="event-card__nota-iscrizione event-card__nota-iscrizione--prezzo"><span>La prima volta, tessera da ' + euro(TESSERA) + " inclusa</span><strong>" + euro(mostrato + TESSERA) + "</strong></p>");
+
+        var s = stato();
+        var pulsante = s === "annunciato" ? '<span class="btn btn--primary btn--small">Informami quando parte →</span>'
+          : s === "aperto" ? '<span class="btn btn--primary btn--small">' + (gratis ? "Iscriviti gratis →" : "Prenota →") + "</span>"
+          : '<span class="btn btn--outline btn--small" style="opacity:.6;">Iscrizioni chiuse</span>';
+        var media = immagineUrl ? '<img src="' + immagineUrl + '" alt="" class="event-card__image">' : '<span class="event-card__media-icon" aria-hidden="true">' + (ICONE[cat] || "🗓️") + "</span>";
+        var avviso = s === "bozza" || s === "annullato" ? '<p class="form-note" style="margin:0 0 10px;">Con lo stato "' + (s === "bozza" ? "Bozza" : "Annullato") + '" la scheda non si vede sul sito.</p>' : "";
+
+        $("bz-scheda").innerHTML = avviso +
+          '<article class="event-card"><div class="event-card__media">' + media +
+          (etichetta ? '<span class="event-card__badge">' + esc(etichetta) + "</span>" : "") +
+          (s === "annunciato" ? '<span class="event-card__badge event-card__badge--stato">Prossimamente</span>' : "") +
+          (inOfferta ? '<span class="event-card__badge event-card__badge--offerta">Offerta fino al ' + new Date(fino + "T12:00").toLocaleDateString("it-IT", { day: "numeric", month: "long" }) + "</span>" : "") +
+          '</div><div class="event-card__body">' +
+          '<h3 class="event-card__title">' + esc($("bz-titolo").value || "Titolo dell'evento") + "</h3>" +
+          '<p class="event-card__subtitle">' + esc($("bz-sottotitolo").value) + "</p>" +
+          '<p class="event-card__meta">' + meta.join("") + "</p>" +
+          '<div class="event-card__desc"><p>' + esc($("bz-descrizione").value).replace(/\n/g, "<br>") + "</p></div>" +
+          ($("bz-dettagli").checked ? '<span class="event-card__details-link">Dettagli →</span>' : "") +
+          '<div class="event-card__footer"><span class="event-card__price-block"><span class="event-card__price">' + prezzoHtml + "</span>" +
+          '<span class="event-card__price-socio">' + (aperto ? "Aperto a tutti" : "Riservato ai soci") + "</span></span>" +
+          '<div class="event-card__actions">' + pulsante + "</div></div>" +
+          '<div class="event-card__note">' + nota + "</div></div></article>";
+
+        document.querySelectorAll("[data-conta]").forEach(function (el) {
+          var n = $(el.getAttribute("data-conta")).value.length, max = +el.getAttribute("data-max");
+          el.textContent = n + " / " + max;
+          el.style.color = n > max ? "var(--color-heart)" : "";
+        });
+      }
+
+      $("bz-immagine").addEventListener("change", function () {
+        var f = this.files && this.files[0];
+        immagineUrl = f ? URL.createObjectURL(f) : null;
+        aggiorna();
+      });
+      $("bz-form").addEventListener("input", aggiorna);
+      $("bz-form").addEventListener("change", aggiorna);
+      $("bz-offerta").addEventListener("toggle", aggiorna);
+      aggiorna();
+    })();
+  </script>
+</body>
+</html>
