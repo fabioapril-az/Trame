@@ -76,17 +76,20 @@
       loadingEl.hidden = true;
       titoloEl.textContent = evento.titolo;
       stato.apertoNonSoci = Boolean(evento.apertoNonSoci);
-      // Un evento annunciato può non avere ancora la data.
-      var dettagli = [evento.dataEvento ? formattaData(evento.dataEvento) : null, evento.luogo || null]
-        .filter(Boolean).join(" · ");
-      var quotaMostrata = evento.offertaAttiva && evento.prezzoSingoloInVigore != null ? evento.prezzoSingoloInVigore : evento.quotaEvento;
-      if (quotaMostrata && !evento.gratuito) {
-        dettagli += " · " + Number(quotaMostrata).toLocaleString("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " € a persona" +
-          (quotaMostrata !== evento.quotaEvento ? " (in offerta)" : "");
-      } else if (evento.gratuito) {
-        dettagli += " · gratuito";
-      }
-      sottotitoloEl.textContent = dettagli;
+      // Sotto il titolo: il sottotitolo dell'evento, poi quando e dove in
+      // una riga a parte ("Sabato 30 gennaio 2027 · ore 14:45 · Monza").
+      // Il prezzo non sta qui: lo dice il totale del modulo, con la tessera
+      // per chi non è socio. Un evento annunciato può non avere la data.
+      sottotitoloEl.textContent = evento.sottotitolo || "";
+      sottotitoloEl.hidden = !evento.sottotitolo;
+      var quando = [
+        evento.dataEvento ? dataEstesa(evento.dataEvento) : null,
+        evento.ora ? "ore " + String(evento.ora).slice(0, 5) : null,
+        evento.luogo || null
+      ].filter(Boolean).join(" · ");
+      var quandoEl = document.getElementById("evento-quando");
+      quandoEl.textContent = quando;
+      quandoEl.hidden = !quando;
 
       if (evento.stato !== "aperto") {
         chiusoEl.hidden = false;
@@ -136,10 +139,14 @@
       chiusoEl.textContent = err.message;
     });
 
-  function formattaData(isoDate) {
-    var parti = isoDate.split("-");
-    return parti[2] + "/" + parti[1] + "/" + parti[0];
+  // "Sabato 30 gennaio 2027"
+  function dataEstesa(isoDate) {
+    var p = String(isoDate).slice(0, 10).split("-");
+    var testo = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2], 12)).toLocaleDateString("it-IT",
+      { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+    return testo.charAt(0).toUpperCase() + testo.slice(1);
   }
+
 
   // ================= Wizard di pagamento (Stripe) =================
   // Attivo solo per eventi con prezzoSingolo/prezzoGruppoPersona/

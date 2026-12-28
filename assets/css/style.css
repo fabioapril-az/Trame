@@ -2224,3 +2224,12 @@ p {
   .ae-due, .ae-tre, .ae-scelte, .ae-scelte--stato { grid-template-columns: 1fr; }
   .ae-blocco { padding: 20px 16px 6px; }
 }
+
+/* Iscrizione evento: quando e dove sotto il sottotitolo, in una riga a parte. */
+.page-hero__quando {
+  max-width: 620px;
+  margin: 12px auto 0;
+  color: var(--color-ink);
+  font-weight: 600;
+  font-size: 1rem;
+}
