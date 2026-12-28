@@ -53,7 +53,7 @@
 
   // Quota tessera socio (GET /api/impostazioni, pubblico): usata nel
   // conteggio "prima partecipazione" sotto il prezzo — vedi
-  // notaIscrizioneEvento(). null finché non è ancora arrivata o se manca.
+  // testoNotaAccesso(). null finché non è ancora arrivata o se manca.
   var quotaIscrizioneSoci = null;
 
   // "Non sei ancora socio...": sempre mostrato. Il conteggio con il totale
@@ -81,9 +81,6 @@
 
   // Evento gratuito (backend: gratuito=true, nessun prezzo): niente totale
   // "prima partecipazione", solo l'invito ad associarsi se si vuole.
-  function notaIscrizioneGratuito() {
-    return "<p class=\"event-card__nota-iscrizione\">Aperto a tutti. Se vuoi, durante l'iscrizione puoi anche associarti a TraMe.</p>";
-  }
 
   // Chi può partecipare, sotto il prezzo: i corsi a pagamento sono quasi
   // sempre riservati ai soci (chi non lo è si associa durante la
@@ -115,18 +112,6 @@
       "</p>";
   }
 
-  function notaIscrizioneEvento(prezzoBase, daPrefix) {
-    var domanda = "<p class=\"event-card__nota-iscrizione\">Non sei ancora socio TraMe? Puoi richiedere l'iscrizione durante la prenotazione.</p>";
-    if (prezzoBase == null || quotaIscrizioneSoci == null) {
-      return domanda;
-    }
-    var totale = formattaPrezzo(Number(prezzoBase) + Number(quotaIscrizioneSoci));
-    return domanda +
-      '<p class="event-card__nota-iscrizione event-card__nota-iscrizione--prezzo">' +
-      "<span>Prima partecipazione, inclusa tessera da " + formattaPrezzo(quotaIscrizioneSoci) + "</span>" +
-      "<strong>" + (daPrefix ? "da " : "") + totale + "</strong>" +
-      "</p>";
-  }
 
   function categoryLabel(category) {
     return CATEGORY_LABELS[category] || category || "Altro";

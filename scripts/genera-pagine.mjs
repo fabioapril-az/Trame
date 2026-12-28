@@ -183,8 +183,6 @@ function prezzoMostrato(e) {
   return inOfferta(e) ? e.prezzoSingoloInVigore : e.quotaEvento;
 }
 
-const NOTA_GRATUITO = "<p class=\"event-card__nota-iscrizione\">Aperto a tutti. Se vuoi, durante l'iscrizione puoi anche associarti a TraMe.</p>";
-
 function prezzoPrincipale(e) {
   const prezzi = [e.prezzoSingoloInVigore ?? e.prezzoSingolo, e.prezzoGruppoPersonaInVigore ?? e.prezzoGruppoPersona, prezzoMostrato(e)].filter((p) => p != null);
   return prezzi.length ? Math.min(...prezzi) : null;
@@ -279,11 +277,22 @@ function datiEvento(e, descrizione) {
 // Stessa struttura (e quindi stesse altezze fisse) di renderEventCard in
 // events.js, che la sostituisce con i dati vivi appena il backend risponde:
 // se cambia una, va cambiata anche l'altra.
-function notaIscrizione(prezzoBase, quotaTessera) {
-  const domanda = "<p class=\"event-card__nota-iscrizione\">Non sei ancora socio TraMe? Puoi richiedere l'iscrizione durante la prenotazione.</p>";
-  if (prezzoBase == null || quotaTessera == null) return domanda;
-  return domanda + '<p class="event-card__nota-iscrizione event-card__nota-iscrizione--prezzo">' +
-    "<span>Prima partecipazione, inclusa tessera da " + formattaPrezzo(quotaTessera) + "</span>" +
+
+// Chi può partecipare: stessi testi di events.js (testoNotaAccesso).
+function etichettaAccesso(e) {
+  return e.apertoNonSoci ? "Aperto a tutti" : "Riservato ai soci";
+}
+
+function notaAccesso(e, prezzoBase, quotaTessera) {
+  if (e.apertoNonSoci) return "<p class=\"event-card__nota-iscrizione\">Se vuoi, durante l'iscrizione puoi anche associarti a TraMe.</p>";
+  const tessera = quotaTessera != null ? formattaPrezzo(quotaTessera) : null;
+  if (e.gratuito || prezzoBase == null || tessera == null) {
+    return "<p class=\"event-card__nota-iscrizione\">Non sei ancora socio? Ti associ durante l'iscrizione" +
+      (e.gratuito && tessera ? ": paghi solo la tessera da " + tessera + "." : ".") + "</p>";
+  }
+  return "<p class=\"event-card__nota-iscrizione\">Non sei ancora socio? Ti associ durante la prenotazione.</p>" +
+    '<p class="event-card__nota-iscrizione event-card__nota-iscrizione--prezzo">' +
+    "<span>La prima volta, tessera da " + tessera + " inclusa</span>" +
     "<strong>" + formattaPrezzo(Number(prezzoBase) + Number(quotaTessera)) + "</strong></p>";
 }
 
@@ -297,12 +306,10 @@ function schedaStatica(e, mappaPagine, quotaTessera) {
   if (e.ora) meta.push("<span>🕐 " + esc(e.ora) + "</span>");
   if (e.luogo) meta.push('<span class="event-card__meta-luogo">📍 ' + esc(e.luogo) + "</span>");
   if (e.notaEvento) meta.push("<span>📝 " + esc(e.notaEvento) + "</span>");
-  const prezzo = e.gratuito
-    ? '<span class="event-card__price-block"><span class="event-card__price">Gratuito</span></span>'
-    : prezzoMostrato(e)
+  const prezzo = e.gratuito || prezzoMostrato(e)
     ? '<span class="event-card__price-block"><span class="event-card__price">' +
-      (inOfferta(e) ? '<s class="event-card__price-pieno">' + formattaPrezzo(e.prezzoSingolo) + "</s> " : "") + formattaPrezzo(prezzoMostrato(e)) + "</span>" +
-      '<span class="event-card__price-socio">Prezzo socio</span></span>'
+      (e.gratuito ? "Gratuito" : (inOfferta(e) ? '<s class="event-card__price-pieno">' + formattaPrezzo(e.prezzoSingolo) + "</s> " : "") + formattaPrezzo(prezzoMostrato(e))) + "</span>" +
+      '<span class="event-card__price-socio">' + etichettaAccesso(e) + "</span></span>"
     : "<span></span>";
   const esaurito = e.postiDisponibili != null && e.postiDisponibili <= 0;
   const azione = annunciato
@@ -318,14 +325,13 @@ function schedaStatica(e, mappaPagine, quotaTessera) {
     (annunciato ? '<span class="event-card__badge event-card__badge--stato">Prossimamente</span>' : "") +
     (inOfferta(e) ? '<span class="event-card__badge event-card__badge--offerta">Offerta fino al ' + giornoMese(e.offertaFino) + "</span>" : "") + "</div>" +
     '<div class="event-card__body">' +
-    (e.categoria ? '<span class="event-card__eyebrow">' + esc(etichetta) + "</span>" : "") +
     '<h3 class="event-card__title">' + esc(e.titolo) + "</h3>" +
     '<p class="event-card__subtitle">' + esc(e.sottotitolo || "") + "</p>" +
     '<p class="event-card__meta">' + meta.join("") + "</p>" +
-    '<div class="event-card__footer">' + prezzo + '<div class="event-card__actions">' + azione + "</div></div>" +
-    (e.gratuito ? NOTA_GRATUITO : notaIscrizione(prezzoMostrato(e), quotaTessera)) +
-    (e.descrizione ? '<div class="event-card__desc">' + pulisciHtml(e.descrizione) + "</div>" : "") +
+    '<div class="event-card__desc">' + (e.descrizione ? pulisciHtml(e.descrizione) : "") + "</div>" +
     (pagina ? '<a href="' + pagina + '" class="event-card__details-link">Dettagli →</a>' : "") +
+    '<div class="event-card__footer">' + prezzo + '<div class="event-card__actions">' + azione + "</div></div>" +
+    '<div class="event-card__note">' + notaAccesso(e, e.gratuito ? null : prezzoMostrato(e), quotaTessera) + "</div>" +
     "</div></article>";
 }
 
@@ -398,9 +404,10 @@ function paginaEvento(modello, e, impostazioni) {
   }
   if (e.gratuito) {
     html = sostituisci(html, '<span class="event-card__price" id="evento-prezzo"></span>', '<span class="event-card__price" id="evento-prezzo">Gratuito</span>', "gratuito");
+    html = sostituisci(html, '<span class="event-card__price-socio" id="evento-prezzo-socio" hidden>Prezzo socio</span>', '<span class="event-card__price-socio" id="evento-prezzo-socio">' + etichettaAccesso(e) + "</span>", "prezzo-socio");
   } else if (prezzoMostrato(e)) {
     html = sostituisci(html, '<span class="event-card__price" id="evento-prezzo"></span>', '<span class="event-card__price" id="evento-prezzo">' + (inOfferta(e) ? '<s class="event-card__price-pieno">' + formattaPrezzo(e.prezzoSingolo) + "</s> " : "") + formattaPrezzo(prezzoMostrato(e)) + "</span>", "prezzo");
-    html = sostituisci(html, '<span class="event-card__price-socio" id="evento-prezzo-socio" hidden>', '<span class="event-card__price-socio" id="evento-prezzo-socio">', "prezzo-socio");
+    html = sostituisci(html, '<span class="event-card__price-socio" id="evento-prezzo-socio" hidden>Prezzo socio</span>', '<span class="event-card__price-socio" id="evento-prezzo-socio">' + etichettaAccesso(e) + "</span>", "prezzo-socio");
   }
   const prenota = e.stato === "annunciato" ? ["interesse-evento.html?id=" + e.id, "Informami quando parte →"]
     : (e.stato === "aperto" ? ["iscrizione-evento.html?id=" + e.id, e.gratuito ? "Iscriviti gratis →" : "Prenota →"] : [null, "Iscrizioni chiuse"]);
@@ -408,7 +415,7 @@ function paginaEvento(modello, e, impostazioni) {
     prenota[0] ? '<a id="evento-prenota" href="' + prenota[0] + '" class="btn btn--primary">' + prenota[1] + "</a>"
       : '<a id="evento-prenota" class="btn btn--outline" aria-disabled="true" style="pointer-events:none; opacity:.6;">' + prenota[1] + "</a>", "prenota");
   html = sostituisci(html, '<div id="evento-nota-iscrizione"></div>',
-    '<div id="evento-nota-iscrizione">' + (e.gratuito ? NOTA_GRATUITO : notaIscrizione(prezzoMostrato(e), impostazioni && impostazioni.quotaIscrizioneSoci)) + "</div>", "nota-iscrizione");
+    '<div id="evento-nota-iscrizione">' + notaAccesso(e, e.gratuito ? null : prezzoMostrato(e), impostazioni && impostazioni.quotaIscrizioneSoci) + "</div>", "nota-iscrizione");
   html = sostituisci(html, '<div class="event-detail__desc" id="evento-descrizione"></div>',
     '<div class="event-detail__desc" id="evento-descrizione">' + pulisciHtml(e.testoDettaglio || e.descrizione) + "</div>", "descrizione");
   return html;
