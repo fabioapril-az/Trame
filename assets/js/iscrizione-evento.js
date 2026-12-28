@@ -64,7 +64,11 @@
   }
 
   window.trameFetch("/api/impostazioni")
-    .then(function (impostazioni) { stato.impostazioni = impostazioni; })
+    .then(function (impostazioni) {
+      stato.impostazioni = impostazioni;
+      // La nota su tessera e sconto sotto il totale usa questi importi.
+      if (stato.aggiornaTotale) stato.aggiornaTotale();
+    })
     .catch(function () { /* quota/testo vantaggi non essenziali per il resto del flusso */ });
 
   window.trameFetch("/api/eventi/" + encodeURIComponent(eventoId))
@@ -72,14 +76,20 @@
       loadingEl.hidden = true;
       titoloEl.textContent = evento.titolo;
       stato.apertoNonSoci = Boolean(evento.apertoNonSoci);
-      // Un evento annunciato può non avere ancora la data.
-      var dettagli = [evento.dataEvento ? formattaData(evento.dataEvento) : null, evento.luogo || null]
-        .filter(Boolean).join(" · ");
-      var quotaMostrata = evento.offertaAttiva && evento.prezzoSingoloInVigore != null ? evento.prezzoSingoloInVigore : evento.quotaEvento;
-      if (quotaMostrata) {
-        dettagli += " · quota: " + quotaMostrata + " €" + (quotaMostrata !== evento.quotaEvento ? " (in offerta)" : "");
-      }
-      sottotitoloEl.textContent = dettagli;
+      // Sotto il titolo: il sottotitolo dell'evento, poi quando e dove in
+      // una riga a parte ("Sabato 30 gennaio 2027 · ore 14:45 · Monza").
+      // Il prezzo non sta qui: lo dice il totale del modulo, con la tessera
+      // per chi non è socio. Un evento annunciato può non avere la data.
+      sottotitoloEl.textContent = evento.sottotitolo || "";
+      sottotitoloEl.hidden = !evento.sottotitolo;
+      var quando = [
+        evento.dataEvento ? dataEstesa(evento.dataEvento) : null,
+        evento.ora ? "ore " + String(evento.ora).slice(0, 5) : null,
+        evento.luogo || null
+      ].filter(Boolean).join(" · ");
+      var quandoEl = document.getElementById("evento-quando");
+      quandoEl.textContent = quando;
+      quandoEl.hidden = !quando;
 
       if (evento.stato !== "aperto") {
         chiusoEl.hidden = false;
@@ -129,10 +139,14 @@
       chiusoEl.textContent = err.message;
     });
 
-  function formattaData(isoDate) {
-    var parti = isoDate.split("-");
-    return parti[2] + "/" + parti[1] + "/" + parti[0];
+  // "Sabato 30 gennaio 2027"
+  function dataEstesa(isoDate) {
+    var p = String(isoDate).slice(0, 10).split("-");
+    var testo = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2], 12)).toLocaleDateString("it-IT",
+      { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+    return testo.charAt(0).toUpperCase() + testo.slice(1);
   }
+
 
   // ================= Wizard di pagamento (Stripe) =================
   // Attivo solo per eventi con prezzoSingolo/prezzoGruppoPersona/
@@ -298,9 +312,36 @@
       }
     }
 
+    // Sotto il totale: cosa succede a chi non è socio (tessera al passo
+    // successivo, con il conto della prima volta) e lo sconto per i soci.
+    // Prima si vedeva solo il prezzo socio e il costo della tessera
+    // compariva solo dopo "Vai al pagamento" (segnalato dall'utente).
     function aggiornaTotale() {
-      pgTotale.textContent = gratuito ? "Partecipazione gratuita" : "Totale (senza eventuale sconto socio): " + formattaEuro(calcolaTotaleEvento());
+      pgTotale.textContent = gratuito ? "Partecipazione gratuita" : "Totale: " + formattaEuro(calcolaTotaleEvento());
+      var notaEl = document.getElementById("pg-nota-sconto");
+      if (gratuito) { notaEl.hidden = true; return; }
+      var imp = stato.impostazioni || {};
+      var tessera = imp.quotaIscrizioneSoci != null ? Number(imp.quotaIscrizioneSoci) : null;
+      var sconto = imp.scontoSocioEuro != null ? Number(imp.scontoSocioEuro) : null;
+      var persone = modalitaAttiva() === "gruppo" ? parseInt(pgNumeroGruppo.value, 10) : 1;
+      var righe = [];
+      if (!stato.apertoNonSoci) {
+        righe.push(tessera == null
+          ? "<strong>Riservato ai soci.</strong> Se non sei ancora socio, al passo successivo aggiungi la tessera (valida 12 mesi)."
+          : "<strong>Riservato ai soci.</strong> Se non sei ancora socio, al passo successivo aggiungi la tessera da " + formattaEuro(tessera) +
+            " (valida 12 mesi)" + (persone === 1
+              ? ": la prima volta paghi <strong>" + formattaEuro(calcolaTotaleEvento() + tessera) + "</strong>."
+              : " per ogni persona non socia."));
+      } else {
+        righe.push("Aperto a tutti: se vuoi, al passo successivo puoi anche associarti a TraMe.");
+      }
+      if (sconto) {
+        righe.push("Se sei già socio, dal 2° evento lo sconto di " + formattaEuro(sconto) + " a persona si applica da solo al pagamento.");
+      }
+      notaEl.innerHTML = righe.join("<br>");
+      notaEl.hidden = false;
     }
+    stato.aggiornaTotale = aggiornaTotale;
 
     function inVigore(attuale, pieno) {
       return attuale != null ? attuale : pieno;
@@ -508,7 +549,7 @@
         return;
       }
       pgAssocTotale.textContent = "Totale (evento" + (tessere ? " + " + tessere + (tessere === 1 ? " tessera" : " tessere") : "") +
-        ", senza eventuale sconto socio): " + formattaEuro(totale);
+        "): " + formattaEuro(totale);
     }
 
     function mostraStepAssociazione(persone, daAssociare) {
