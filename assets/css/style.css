@@ -2156,3 +2156,22 @@ p {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+/* Riquadro delle note sotto prezzo e Prenota: altezza fissa su schermo
+   largo, così la riga divisoria cade alla stessa altezza su tutte le
+   schede della riga (richiesto dall'utente). Sul telefono c'è una scheda
+   per riga e l'altezza torna libera. */
+.event-card__note {
+  flex-shrink: 0;
+}
+
+.event-card__note .event-card__nota-iscrizione:last-child {
+  margin-bottom: 0;
+}
+
+@media (min-width: 721px) {
+  .event-card__note {
+    height: var(--altezza-note-scheda, 62px);
+    overflow: hidden;
+  }
+}

@@ -92,7 +92,14 @@
     return event.apertoNonSoci ? "Aperto a tutti" : "Riservato ai soci";
   }
 
-  function notaAccesso(event, prezzoBase) {
+  // Sempre dentro un riquadro ad altezza fissa (.event-card__note), così
+  // la riga sopra prezzo e Prenota cade alla stessa altezza su tutte le
+  // schede della riga, qualunque sia la nota (richiesto dall'utente).
+  function notaAccesso(event, prezzoBase, daPrefix) {
+    return '<div class="event-card__note">' + testoNotaAccesso(event, prezzoBase, daPrefix) + "</div>";
+  }
+
+  function testoNotaAccesso(event, prezzoBase, daPrefix) {
     if (event.apertoNonSoci) {
       return "<p class=\"event-card__nota-iscrizione\">Se vuoi, durante l'iscrizione puoi anche associarti a TraMe.</p>";
     }
@@ -104,7 +111,7 @@
     return "<p class=\"event-card__nota-iscrizione\">Non sei ancora socio? Ti associ durante la prenotazione.</p>" +
       '<p class="event-card__nota-iscrizione event-card__nota-iscrizione--prezzo">' +
       "<span>La prima volta, tessera da " + tessera + " inclusa</span>" +
-      "<strong>" + formattaPrezzo(Number(prezzoBase) + Number(quotaIscrizioneSoci)) + "</strong>" +
+      "<strong>" + (daPrefix ? "da " : "") + formattaPrezzo(Number(prezzoBase) + Number(quotaIscrizioneSoci)) + "</strong>" +
       "</p>";
   }
 
@@ -338,7 +345,7 @@
     var prezzoMinimo = pacchetto.prezzoMinimo.length ? Math.min.apply(null, pacchetto.prezzoMinimo) : null;
     var prezzoHtml = prezzoMinimo != null
       ? '<span class="event-card__price-block"><span class="event-card__price">da ' + formattaPrezzo(prezzoMinimo) + "</span>" +
-        '<span class="event-card__price-socio">Prezzo socio</span></span>'
+        '<span class="event-card__price-socio">' + etichettaAccesso(pacchetto) + "</span></span>"
       : "<span></span>";
 
     // dettagliAttivi: interruttore manuale, default true se omesso — stesso
@@ -388,20 +395,20 @@
       "</div>" +
       (annunciato ? '<span class="event-card__badge event-card__badge--stato">Prossimamente</span>' : "") +
       "</div>" +
+      // Stesso ordine della scheda evento: prima l'evento, poi prezzo e Prenota.
       '<div class="event-card__body">' +
-      eyebrowHtml +
       '<h3 class="event-card__title">' + escapeHtml(pacchetto.titolo) + "</h3>" +
       sottotitoloHtml +
       '<p class="event-card__meta">' + metaParts.join("") + "</p>" +
+      '<div class="event-card__desc">' + (pacchetto.descrizione ? formattaDescrizioneCard(pacchetto.descrizione) : "") + "</div>" +
+      azioneDettagli +
       '<div class="event-card__footer">' +
       prezzoHtml +
       '<div class="event-card__actions">' +
       azionePrenota +
       "</div>" +
       "</div>" +
-      notaIscrizioneEvento(prezzoMinimo, true) +
-      (pacchetto.descrizione ? '<div class="event-card__desc">' + formattaDescrizioneCard(pacchetto.descrizione) + "</div>" : "") +
-      azioneDettagli +
+      notaAccesso(pacchetto, prezzoMinimo, true) +
       "</div>";
 
     var descEl = article.querySelector(".event-card__desc");
