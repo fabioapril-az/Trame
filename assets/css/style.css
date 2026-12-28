@@ -2193,6 +2193,7 @@ p {
 .ae-anteprima__nota { font-size: 0.85rem; color: var(--color-ink-soft); margin: 0 0 14px; }
 .ae-anteprima .event-card__body { height: auto; min-height: 480px; }
 .ae-anteprima .event-card__desc { max-height: 150px; }
+.ae-anteprima .event-card__note { height: auto; }
 .ae-blocco { background: var(--color-white); border: 1px solid var(--color-line); border-radius: var(--radius-m); padding: 26px 28px 10px; margin-bottom: 24px; }
 .ae-blocco > h4 { font-family: var(--font-heading); font-size: 1.3rem; margin: 0 0 4px; }
 .ae-intro { color: var(--color-ink-soft); margin: 0 0 20px; font-size: 0.95rem; }
