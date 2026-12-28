@@ -53,7 +53,7 @@
 
   // Quota tessera socio (GET /api/impostazioni, pubblico): usata nel
   // conteggio "prima partecipazione" sotto il prezzo — vedi
-  // notaIscrizioneEvento(). null finché non è ancora arrivata o se manca.
+  // testoNotaAccesso(). null finché non è ancora arrivata o se manca.
   var quotaIscrizioneSoci = null;
 
   // "Non sei ancora socio...": sempre mostrato. Il conteggio con il totale
@@ -81,22 +81,37 @@
 
   // Evento gratuito (backend: gratuito=true, nessun prezzo): niente totale
   // "prima partecipazione", solo l'invito ad associarsi se si vuole.
-  function notaIscrizioneGratuito() {
-    return "<p class=\"event-card__nota-iscrizione\">Aperto a tutti. Se vuoi, durante l'iscrizione puoi anche associarti a TraMe.</p>";
+
+  // Chi può partecipare, sotto il prezzo: i corsi a pagamento sono quasi
+  // sempre riservati ai soci (chi non lo è si associa durante la
+  // prenotazione), gli eventi aperti a tutti sono di solito gratuiti.
+  function etichettaAccesso(event) {
+    return event.apertoNonSoci ? "Aperto a tutti" : "Riservato ai soci";
   }
 
-  function notaIscrizioneEvento(prezzoBase, daPrefix) {
-    var domanda = "<p class=\"event-card__nota-iscrizione\">Non sei ancora socio TraMe? Puoi richiedere l'iscrizione durante la prenotazione.</p>";
-    if (prezzoBase == null || quotaIscrizioneSoci == null) {
-      return domanda;
+  // Sempre dentro un riquadro ad altezza fissa (.event-card__note), così
+  // la riga sopra prezzo e Prenota cade alla stessa altezza su tutte le
+  // schede della riga, qualunque sia la nota (richiesto dall'utente).
+  function notaAccesso(event, prezzoBase, daPrefix) {
+    return '<div class="event-card__note">' + testoNotaAccesso(event, prezzoBase, daPrefix) + "</div>";
+  }
+
+  function testoNotaAccesso(event, prezzoBase, daPrefix) {
+    if (event.apertoNonSoci) {
+      return "<p class=\"event-card__nota-iscrizione\">Se vuoi, durante l'iscrizione puoi anche associarti a TraMe.</p>";
     }
-    var totale = formattaPrezzo(Number(prezzoBase) + Number(quotaIscrizioneSoci));
-    return domanda +
+    var tessera = quotaIscrizioneSoci != null ? formattaPrezzo(quotaIscrizioneSoci) : null;
+    if (event.gratuito || prezzoBase == null || tessera == null) {
+      return "<p class=\"event-card__nota-iscrizione\">Non sei ancora socio? Ti associ durante l'iscrizione" +
+        (event.gratuito && tessera ? ": paghi solo la tessera da " + tessera + "." : ".") + "</p>";
+    }
+    return "<p class=\"event-card__nota-iscrizione\">Non sei ancora socio? Ti associ durante la prenotazione.</p>" +
       '<p class="event-card__nota-iscrizione event-card__nota-iscrizione--prezzo">' +
-      "<span>Prima partecipazione, inclusa tessera da " + formattaPrezzo(quotaIscrizioneSoci) + "</span>" +
-      "<strong>" + (daPrefix ? "da " : "") + totale + "</strong>" +
+      "<span>La prima volta, tessera da " + tessera + " inclusa</span>" +
+      "<strong>" + (daPrefix ? "da " : "") + formattaPrezzo(Number(prezzoBase) + Number(quotaIscrizioneSoci)) + "</strong>" +
       "</p>";
   }
+
 
   function categoryLabel(category) {
     return CATEGORY_LABELS[category] || category || "Altro";
@@ -315,7 +330,7 @@
     var prezzoMinimo = pacchetto.prezzoMinimo.length ? Math.min.apply(null, pacchetto.prezzoMinimo) : null;
     var prezzoHtml = prezzoMinimo != null
       ? '<span class="event-card__price-block"><span class="event-card__price">da ' + formattaPrezzo(prezzoMinimo) + "</span>" +
-        '<span class="event-card__price-socio">Prezzo socio</span></span>'
+        '<span class="event-card__price-socio">' + etichettaAccesso(pacchetto) + "</span></span>"
       : "<span></span>";
 
     // dettagliAttivi: interruttore manuale, default true se omesso — stesso
@@ -365,20 +380,20 @@
       "</div>" +
       (annunciato ? '<span class="event-card__badge event-card__badge--stato">Prossimamente</span>' : "") +
       "</div>" +
+      // Stesso ordine della scheda evento: prima l'evento, poi prezzo e Prenota.
       '<div class="event-card__body">' +
-      eyebrowHtml +
       '<h3 class="event-card__title">' + escapeHtml(pacchetto.titolo) + "</h3>" +
       sottotitoloHtml +
       '<p class="event-card__meta">' + metaParts.join("") + "</p>" +
+      '<div class="event-card__desc">' + (pacchetto.descrizione ? formattaDescrizioneCard(pacchetto.descrizione) : "") + "</div>" +
+      azioneDettagli +
       '<div class="event-card__footer">' +
       prezzoHtml +
       '<div class="event-card__actions">' +
       azionePrenota +
       "</div>" +
       "</div>" +
-      notaIscrizioneEvento(prezzoMinimo, true) +
-      (pacchetto.descrizione ? '<div class="event-card__desc">' + formattaDescrizioneCard(pacchetto.descrizione) + "</div>" : "") +
-      azioneDettagli +
+      notaAccesso(pacchetto, prezzoMinimo, true) +
       "</div>";
 
     var descEl = article.querySelector(".event-card__desc");
@@ -465,26 +480,27 @@
       (annunciato ? '<span class="event-card__badge event-card__badge--stato">Prossimamente</span>' : "") +
       (vetrina.pieno ? '<span class="event-card__badge event-card__badge--offerta">Offerta fino al ' + dataEstesa(vetrina.fino) + "</span>" : "") +
       "</div>" +
+      // Ordine: prima si capisce l'evento (titolo, quando e dove, descrizione),
+      // poi si decide (prezzo, chi può partecipare, Prenota). La categoria
+      // sta solo sul badge della foto, non ripetuta sopra il titolo.
       '<div class="event-card__body">' +
-      eyebrowHtml +
       '<h3 class="event-card__title">' + escapeHtml(event.titolo) + "</h3>" +
       sottotitoloHtml +
       '<p class="event-card__meta">' + metaParts.join("") + "</p>" +
+      (event.descrizione ? '<div class="event-card__desc">' + formattaDescrizioneCard(event.descrizione) + "</div>" : '<div class="event-card__desc"></div>') +
+      azioneDettagli +
       '<div class="event-card__footer">' +
-      (event.gratuito
-        ? '<span class="event-card__price-block"><span class="event-card__price">Gratuito</span></span>'
-        : vetrina.prezzo
+      (event.gratuito || vetrina.prezzo
         ? '<span class="event-card__price-block"><span class="event-card__price">' +
-          (vetrina.pieno ? '<s class="event-card__price-pieno">' + formattaPrezzo(vetrina.pieno) + "</s> " : "") + formattaPrezzo(vetrina.prezzo) + "</span>" +
-          '<span class="event-card__price-socio">Prezzo socio</span></span>'
+          (event.gratuito ? "Gratuito" :
+            (vetrina.pieno ? '<s class="event-card__price-pieno">' + formattaPrezzo(vetrina.pieno) + "</s> " : "") + formattaPrezzo(vetrina.prezzo)) + "</span>" +
+          '<span class="event-card__price-socio">' + etichettaAccesso(event) + "</span></span>"
         : "<span></span>") +
       '<div class="event-card__actions">' +
       azionePrenota +
       "</div>" +
       "</div>" +
-      (event.gratuito ? notaIscrizioneGratuito() : notaIscrizioneEvento(vetrina.prezzo)) +
-      (event.descrizione ? '<div class="event-card__desc">' + formattaDescrizioneCard(event.descrizione) + "</div>" : "") +
-      azioneDettagli +
+      notaAccesso(event, event.gratuito ? null : vetrina.prezzo) +
       "</div>";
 
     var descEl = article.querySelector(".event-card__desc");

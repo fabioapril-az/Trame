@@ -126,10 +126,21 @@ Tutto il resto è facoltativo e si può aggiungere dopo.
 - **Luogo** (massimo 70 caratteri).
 - **Nota aggiuntiva**: un'informazione breve che compare con un'icona accanto a data, ora e luogo, ad esempio "Percorso a piedi di circa 4 km" o "Evento online".
 - **Categoria**: l'etichetta che compare sulla scheda dell'evento e che permette di filtrare gli eventi sul sito (yoga, fotografia, pasticceria, canto, ballo, teatro, disegno, itinerari urbani, viaggi). Se serve una categoria nuova non basta scriverla: va aggiunta al sistema, quindi va chiesta a chi cura il sito.
+- **Seconda categoria** (facoltativa): solo se l'evento unisce due trame, ad esempio Fotografia e Itinerari urbani. Sulla scheda compaiono tutte e due ("Fotografia · Itinerari urbani") e l'evento esce in entrambi i filtri. Deve essere diversa dalla prima.
 
 ### Come appare la scheda sul sito
 
-Ogni scheda ha la stessa altezza e lo stesso ordine: foto, categoria, titolo, sottotitolo, data, ora, luogo, nota, prezzo con "Prezzo socio" e pulsante Prenota, la frase per chi non è socio con il totale "prima partecipazione, inclusa tessera", poi la descrizione breve e il link Dettagli.
+Ogni scheda ha la stessa altezza e lo stesso ordine: prima si capisce l'evento, poi si decide.
+
+1. Foto, con l'etichetta della categoria (e "Prossimamente" o "Offerta fino al…" quando servono).
+2. Titolo, sottotitolo, data, ora, luogo, nota.
+3. Descrizione breve e link Dettagli.
+4. Prezzo (o "Gratuito") con sotto **"Riservato ai soci"** oppure **"Aperto a tutti"**, e il pulsante Prenota (o "Iscriviti gratis").
+5. La frase per chi non è socio:
+   - sui corsi per soci: "Non sei ancora socio? Ti associ durante la prenotazione. La prima volta, tessera da 15,00 € inclusa", con il totale;
+   - sugli eventi aperti a tutti: "Se vuoi, durante l'iscrizione puoi anche associarti a TraMe".
+
+Nella pagina Eventi le schede sono due per riga, e la riga con prezzo e pulsante cade alla stessa altezza su tutte le schede della riga.
 
 - Titolo, sottotitolo e luogo occupano sempre lo stesso spazio (due righe ciascuno), anche se il testo è più corto.
 - La **descrizione breve** sta in uno spazio fisso: se è lunga, nella scheda scorre. Il testo completo resta nella pagina di dettaglio.
@@ -147,7 +158,11 @@ Lasciando vuoto un campo, quella possibilità non viene offerta.
 
 > Per mettere un evento in stato **Aperto** serve **almeno uno dei tre prezzi**: senza, il salvataggio si blocca con il messaggio "Per aprire le iscrizioni inserisci almeno un prezzo". Bozze ed eventi annunciati si possono salvare anche senza prezzi.
 
-Le vecchie "Modalità di partecipazione" e il modulo di iscrizione senza pagamento sono stati tolti a novembre 2026. Un evento **gratuito** oggi non si può gestire dal sito: se servirà, va progettato a parte.
+Le vecchie "Modalità di partecipazione" sono state tolte a novembre 2026.
+
+**Evento gratuito** (da dicembre 2026): spunta la casella *Evento gratuito*. I campi dei prezzi si svuotano e si bloccano, perché un evento gratuito non può averne. Chi si iscrive riceve subito la conferma via email, senza passare da Stripe. Chi non è socio può associarsi nello stesso momento pagando solo la tessera. Per un evento aperto a tutti spunta anche *Aperto anche ai non soci*.
+
+**Prezzo in offerta**: per chi si iscrive entro una data (ad esempio 120 € ma 100 € entro il 25 dicembre) compila *Prezzo Singolo in offerta* e *Offerta valida fino al*. Sulla scheda compaiono il prezzo pieno barrato, quello nuovo e "Offerta fino al…". Dal giorno dopo vale da solo il prezzo pieno.
 
 **Quota evento** è il campo da usare quando l'evento ha un prezzo unico e non serve distinguere nulla. **Quota iscrizione associativa inclusa** serve solo se il prezzo che hai messo comprende già la tessera, e indica quanta parte ne rappresenta: per ora è un promemoria interno, non compare sul sito.
 

@@ -56,18 +56,22 @@
   // Stessa frase/conteggio della card in eventi.html (vedi events.js,
   // notaIscrizioneEvento) — duplicata qui per lo stesso motivo degli altri
   // helper di questo file (nessun build step/bundler).
-  function notaIscrizioneHtml(quotaEvento, quotaIscrizioneSoci) {
-    var domanda = "<p class=\"event-card__nota-iscrizione\">Non sei ancora socio TraMe? Puoi richiedere l'iscrizione durante la prenotazione.</p>";
-    if (quotaEvento == null || quotaIscrizioneSoci == null) {
-      return domanda;
+  // Chi può partecipare: stessi testi della scheda (events.js, testoNotaAccesso).
+  function notaAccessoHtml(event, prezzoBase, quotaIscrizioneSoci) {
+    if (event.apertoNonSoci) {
+      return "<p class=\"event-card__nota-iscrizione\">Se vuoi, durante l'iscrizione puoi anche associarti a TraMe.</p>";
     }
-    var totale = formattaPrezzo(Number(quotaEvento) + Number(quotaIscrizioneSoci));
-    return domanda +
+    var tessera = quotaIscrizioneSoci != null ? formattaPrezzo(quotaIscrizioneSoci) : null;
+    if (event.gratuito || prezzoBase == null || tessera == null) {
+      return "<p class=\"event-card__nota-iscrizione\">Non sei ancora socio? Ti associ durante l'iscrizione" +
+        (event.gratuito && tessera ? ": paghi solo la tessera da " + tessera + "." : ".") + "</p>";
+    }
+    return "<p class=\"event-card__nota-iscrizione\">Non sei ancora socio? Ti associ durante la prenotazione.</p>" +
       '<p class="event-card__nota-iscrizione event-card__nota-iscrizione--prezzo">' +
-      "<span>Prima partecipazione, inclusa tessera da " + formattaPrezzo(quotaIscrizioneSoci) + "</span>" +
-      "<strong>" + totale + "</strong>" +
-      "</p>";
+      "<span>La prima volta, tessera da " + tessera + " inclusa</span>" +
+      "<strong>" + formattaPrezzo(Number(prezzoBase) + Number(quotaIscrizioneSoci)) + "</strong></p>";
   }
+
 
   function escapeHtml(value) {
     var div = document.createElement("div");
@@ -260,8 +264,10 @@
         }
 
 
-        if (event.quotaEvento && !event.gratuito) {
-          document.getElementById("evento-prezzo-socio").hidden = false;
+        if (event.quotaEvento || event.gratuito) {
+          var etichettaEl = document.getElementById("evento-prezzo-socio");
+          etichettaEl.textContent = event.apertoNonSoci ? "Aperto a tutti" : "Riservato ai soci";
+          etichettaEl.hidden = false;
         }
 
         // Prezzo in offerta con scadenza: prezzoSingolo resta il pieno.
@@ -269,9 +275,8 @@
           Number(event.prezzoSingoloInVigore) < Number(event.prezzoSingolo);
         var prezzoMostrato = inOfferta ? event.prezzoSingoloInVigore : event.quotaEvento;
         var quotaIscrizioneSoci = (impostazioni && impostazioni.quotaIscrizioneSoci) || null;
-        document.getElementById("evento-nota-iscrizione").innerHTML = event.gratuito
-          ? "<p class=\"event-card__nota-iscrizione\">Aperto a tutti. Se vuoi, durante l'iscrizione puoi anche associarti a TraMe.</p>"
-          : notaIscrizioneHtml(prezzoMostrato, quotaIscrizioneSoci);
+        document.getElementById("evento-nota-iscrizione").innerHTML =
+          notaAccessoHtml(event, event.gratuito ? null : prezzoMostrato, quotaIscrizioneSoci);
 
         // testoDettaglio: testo esteso pensato apposta per questa pagina,
         // facoltativo — finché non è compilato si mostra la descrizione

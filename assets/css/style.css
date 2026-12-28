@@ -2133,3 +2133,52 @@ p {
 .event-card__price-pieno { font-size: 0.85em; font-weight: 500; color: var(--color-ink-soft); margin-right: 4px; }
 .event-card__price-offerta { display: block; font-size: 0.85rem; color: var(--color-sage-dark); font-weight: 600; }
 .event-card__badge--offerta { top: auto; bottom: 14px; left: 14px; background: var(--color-sage-dark); }
+
+/* Scheda evento: descrizione prima del prezzo (dicembre 2026). Il footer
+   con prezzo e Prenota chiude la scheda, staccato dalla descrizione. */
+.event-card__body > .event-card__details-link {
+  margin-bottom: 4px;
+}
+
+.event-card__body > .event-card__desc + .event-card__footer,
+.event-card__body > .event-card__details-link + .event-card__footer {
+  margin-top: 14px;
+}
+
+.event-card__nota-iscrizione:last-child {
+  margin-bottom: 0;
+}
+
+/* Pagina Eventi: due schede per riga anche su schermo largo (bozza da
+   valutare con l'utente): descrizione e prezzo respirano di più. */
+@media (min-width: 721px) {
+  .events-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Riquadro delle note sotto prezzo e Prenota: altezza fissa su schermo
+   largo, così la riga divisoria cade alla stessa altezza su tutte le
+   schede della riga (richiesto dall'utente). Sul telefono c'è una scheda
+   per riga e l'altezza torna libera. */
+.event-card__note {
+  flex-shrink: 0;
+}
+
+.event-card__note .event-card__nota-iscrizione:last-child {
+  margin-bottom: 0;
+}
+
+@media (min-width: 721px) {
+  .event-card__note {
+    /* Misurato: fino a 900px la nota per i non soci va su 5 righe. */
+    height: 104px;
+    overflow: hidden;
+  }
+}
+
+@media (min-width: 900px) {
+  .event-card__note {
+    height: 62px;
+  }
+}

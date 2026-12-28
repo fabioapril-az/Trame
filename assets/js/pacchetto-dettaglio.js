@@ -35,14 +35,14 @@
   // notaIscrizioneEvento), qui con "da" davanti al totale: il prezzo di un
   // pacchetto è il minimo tra le date, non un valore singolo.
   function notaIscrizioneHtml(prezzoBase, quotaIscrizioneSoci) {
-    var domanda = "<p class=\"event-card__nota-iscrizione\">Non sei ancora socio TraMe? Puoi richiedere l'iscrizione durante la prenotazione.</p>";
+    var domanda = "<p class=\"event-card__nota-iscrizione\">Non sei ancora socio? Ti associ durante la prenotazione.</p>";
     if (prezzoBase == null || quotaIscrizioneSoci == null) {
       return domanda;
     }
     var totale = formattaPrezzo(Number(prezzoBase) + Number(quotaIscrizioneSoci));
     return domanda +
       '<p class="event-card__nota-iscrizione event-card__nota-iscrizione--prezzo">' +
-      "<span>Prima partecipazione, inclusa tessera da " + formattaPrezzo(quotaIscrizioneSoci) + "</span>" +
+      "<span>La prima volta, tessera da " + formattaPrezzo(quotaIscrizioneSoci) + " inclusa</span>" +
       "<strong>da " + totale + "</strong>" +
       "</p>";
   }
