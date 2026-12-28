@@ -2182,3 +2182,44 @@ p {
     height: 62px;
   }
 }
+
+/* ==========================================================================
+   Admin: modulo evento (nuovo e modifica), diviso in blocchi con aiuti e
+   anteprima della scheda a fianco (bozza approvata dall'utente, dicembre 2026)
+   ========================================================================== */
+.ae-layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 36px; align-items: start; margin-top: 18px; }
+.ae-anteprima { position: sticky; top: 24px; }
+.ae-anteprima__titolo { font-family: var(--font-heading); font-size: 1.05rem; margin: 0 0 4px; }
+.ae-anteprima__nota { font-size: 0.85rem; color: var(--color-ink-soft); margin: 0 0 14px; }
+.ae-anteprima .event-card__body { height: auto; min-height: 480px; }
+.ae-anteprima .event-card__desc { max-height: 150px; }
+.ae-blocco { background: var(--color-white); border: 1px solid var(--color-line); border-radius: var(--radius-m); padding: 26px 28px 10px; margin-bottom: 24px; }
+.ae-blocco > h4 { font-family: var(--font-heading); font-size: 1.3rem; margin: 0 0 4px; }
+.ae-intro { color: var(--color-ink-soft); margin: 0 0 20px; font-size: 0.95rem; }
+.ae-aiuto { font-size: 0.85rem; color: var(--color-ink-soft); margin: 6px 0 0; line-height: 1.5; }
+.ae-aiuto strong { color: var(--color-ink); font-weight: 600; }
+.ae-dove { display: inline-block; font-size: 0.78rem; font-weight: 600; color: var(--color-ink-soft); background: var(--color-cream-alt); border-radius: 999px; padding: 2px 10px; margin-left: 6px; vertical-align: middle; }
+.ae-contatore { float: right; font-size: 0.8rem; color: var(--color-ink-soft); font-weight: 400; }
+.ae-contatore--oltre { color: var(--color-heart); font-weight: 600; }
+.ae-due { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+.ae-tre { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0 20px; }
+.ae-separa { border-top: 1px solid var(--color-line); padding-top: 16px; }
+.ae-scelte { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+.ae-scelte--stato { grid-template-columns: 1fr 1fr 1fr; }
+.ae-scelta { display: block; border: 1px solid var(--color-line); border-radius: var(--radius-m); padding: 14px 16px 14px 44px; position: relative; cursor: pointer; background: var(--color-cream); font-weight: 400; }
+.ae-scelta input { position: absolute; left: 16px; top: 17px; accent-color: var(--color-terracotta-dark); width: 18px; height: 18px; }
+.ae-scelta strong { display: block; font-size: 0.98rem; }
+.ae-scelta span { display: block; font-size: 0.85rem; color: var(--color-ink-soft); margin-top: 3px; line-height: 1.45; }
+.ae-scelta:has(input:checked) { border-color: var(--color-terracotta-dark); background: var(--color-white); box-shadow: 0 0 0 1px var(--color-terracotta-dark) inset; }
+.ae-scelta:has(input:focus-visible) { outline: 2px solid var(--color-terracotta-dark); outline-offset: 2px; }
+.ae-espandi { border-top: 1px solid var(--color-line); padding: 14px 0; }
+.ae-espandi summary { cursor: pointer; font-weight: 600; color: var(--color-terracotta-dark); }
+.ae-espandi[open] summary { margin-bottom: 14px; }
+@media (max-width: 1100px) {
+  .ae-layout { grid-template-columns: 1fr; }
+  .ae-anteprima { position: static; max-width: 400px; }
+}
+@media (max-width: 640px) {
+  .ae-due, .ae-tre, .ae-scelte, .ae-scelte--stato { grid-template-columns: 1fr; }
+  .ae-blocco { padding: 20px 16px 6px; }
+}

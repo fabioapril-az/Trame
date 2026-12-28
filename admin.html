@@ -113,105 +113,210 @@
 
           <div class="admin-panel" id="pannello-nuovo-evento" hidden>
             <h3>Nuovo evento</h3>
-            <div class="form-row"><label for="ev-titolo">Titolo</label><input type="text" id="ev-titolo" maxlength="200"></div>
-            <div class="form-row">
-              <label for="ev-sottotitolo">Sottotitolo (facoltativo, massimo 81 caratteri, una riga breve sotto il titolo nella card)</label>
-              <input type="text" id="ev-sottotitolo" maxlength="81">
+            <p class="ae-intro">I campi sono divisi per argomento. Per iniziare bastano titolo e descrizione breve, con lo stato su "Bozza": tutto il resto puoi completarlo dopo.</p>
+            <div class="ae-layout">
+            <div class="ae-form">
+
+            <div class="ae-blocco">
+              <h4>L'evento</h4>
+              <p class="ae-intro">Cosa vede chi scorre l'elenco degli eventi.</p>
+              <div class="form-row">
+                <label for="ev-titolo">Titolo <span class="ae-dove">scheda e pagina</span><span class="ae-contatore" data-conta="ev-titolo" data-max="60"></span></label>
+                <input type="text" id="ev-titolo" maxlength="200">
+                <p class="ae-aiuto">Il nome dell'evento, breve. Sulla scheda entrano circa <strong>2 righe</strong>: oltre, il titolo si taglia. Es. "Primi sguardi", "Monza, luci da raccontare".</p>
+              </div>
+              <div class="form-row">
+                <label for="ev-sottotitolo">Sottotitolo <em>(facoltativo)</em> <span class="ae-dove">scheda e pagina</span><span class="ae-contatore" data-conta="ev-sottotitolo" data-max="81"></span></label>
+                <input type="text" id="ev-sottotitolo" maxlength="81">
+                <p class="ae-aiuto">Una frase che dice <strong>che cos'è</strong>, massimo 81 caratteri. Es. "Corso base di fotografia, otto incontri e tre uscite".</p>
+              </div>
+              <div class="ae-due">
+                <div class="form-row">
+                  <label for="ev-categoria">Categoria</label>
+                  <select id="ev-categoria">
+                    <option value="">— nessuna —</option>
+                    <option value="yoga">Yoga</option>
+                    <option value="fotografia">Fotografia</option>
+                    <option value="pasticceria">Pasticceria</option>
+                    <option value="canto">Canto</option>
+                    <option value="ballo">Ballo</option>
+                    <option value="teatro">Teatro</option>
+                    <option value="disegno">Disegno</option>
+                    <option value="trekking-urbano">Itinerari urbani</option>
+                    <option value="viaggi">Viaggi</option>
+                  </select>
+                  <p class="ae-aiuto">L'etichetta sulla foto e il filtro della pagina Eventi.</p>
+                </div>
+                <div class="form-row">
+                  <label for="ev-categoria-secondaria">Seconda categoria <em>(facoltativa)</em></label>
+                  <select id="ev-categoria-secondaria">
+                    <option value="">— nessuna —</option>
+                    <option value="yoga">Yoga</option>
+                    <option value="fotografia">Fotografia</option>
+                    <option value="pasticceria">Pasticceria</option>
+                    <option value="canto">Canto</option>
+                    <option value="ballo">Ballo</option>
+                    <option value="teatro">Teatro</option>
+                    <option value="disegno">Disegno</option>
+                    <option value="trekking-urbano">Itinerari urbani</option>
+                    <option value="viaggi">Viaggi</option>
+                  </select>
+                  <p class="ae-aiuto">Solo se l'evento unisce due trame, es. Fotografia + Itinerari urbani.</p>
+                </div>
+              </div>
+              <div class="form-row">
+                <label for="ev-immagine-file">Immagine <span class="ae-dove">scheda e pagina</span></label>
+                <input type="file" id="ev-immagine-file" accept="image/jpeg,image/png,image/webp">
+                <p class="ae-aiuto">Una foto orizzontale. Le foto dal telefono vanno bene così, il sito le rimpicciolisce da solo. Viene caricata subito dopo "Crea evento". Se manca, al suo posto compare l'icona della categoria.</p>
+              </div>
+              <div class="form-row">
+                <label>Descrizione breve <span class="ae-dove">scheda</span></label>
+                <div id="ev-descrizione-editor" class="quill-editor" style="min-height:90px;"></div>
+                <p class="ae-aiuto">Il testo che <strong>invoglia</strong>: 3-5 righe. Sulla scheda lo spazio è fisso, quindi un testo più lungo scorre dentro la scheda. Programma e orari dettagliati vanno nel testo esteso.</p>
+              </div>
+              <div class="form-row">
+                <label>Testo esteso <em>(facoltativo)</em> <span class="ae-dove">pagina Dettagli</span></label>
+                <div id="ev-testo-dettaglio-editor" class="quill-editor" style="min-height:150px;"></div>
+                <p class="ae-aiuto">Tutto quello che serve per decidere: programma, chi conduce, cosa portare, punto di ritrovo. Compare nella pagina che si apre con "Dettagli". Le immagini dentro il testo si possono aggiungere dopo, da "Modifica".</p>
+              </div>
             </div>
-            <div class="form-row"><label>Descrizione breve (per la card)</label><div id="ev-descrizione-editor" class="quill-editor" style="min-height:90px;"></div></div>
-            <div class="form-row"><label>Testo esteso (per la pagina dettaglio, facoltativo)</label><div id="ev-testo-dettaglio-editor" class="quill-editor" style="min-height:150px;"></div></div>
-            <div class="form-row"><label for="ev-data">Data evento</label><input type="date" id="ev-data"></div>
-            <div class="form-row"><label for="ev-ora">Ora (facoltativa)</label><input type="time" id="ev-ora"></div>
-            <div class="form-row"><label for="ev-luogo">Luogo (massimo 70 caratteri)</label><input type="text" id="ev-luogo" maxlength="70"></div>
-            <div class="form-row">
-              <label for="ev-nota">Nota aggiuntiva (facoltativa, mostrata con un'icona nella card)</label>
-              <input type="text" id="ev-nota" maxlength="200" placeholder="es. Percorso a piedi di circa 4 km, Evento online, Porta scarpe comode...">
+
+            <div class="ae-blocco">
+              <h4>Quando e dove</h4>
+              <p class="ae-intro">Per un evento "Annunciato" o in "Bozza" puoi lasciare vuota la data: il sito scrive "Data da definire".</p>
+              <div class="ae-due">
+                <div class="form-row"><label for="ev-data">Data</label><input type="date" id="ev-data"></div>
+                <div class="form-row"><label for="ev-ora">Ora di inizio <em>(facoltativa)</em></label><input type="time" id="ev-ora"></div>
+              </div>
+              <div class="form-row">
+                <label for="ev-luogo">Luogo<span class="ae-contatore" data-conta="ev-luogo" data-max="70"></span></label>
+                <input type="text" id="ev-luogo" maxlength="70">
+                <p class="ae-aiuto">Il nome del posto e, se serve, la città: es. "Centro Civico Triante, Monza". Il punto di ritrovo preciso va nel testo esteso.</p>
+              </div>
+              <div class="form-row">
+                <label for="ev-nota">Nota breve <em>(facoltativa)</em></label>
+                <input type="text" id="ev-nota" maxlength="200">
+                <p class="ae-aiuto">Una sola informazione pratica, accanto a data e luogo. Es. "Percorso a piedi di circa 4 km", "Evento online", "Porta scarpe comode".</p>
+              </div>
             </div>
-            <div class="form-row">
-              <label for="ev-categoria">Categoria (facoltativa, per il tag sul sito)</label>
-              <select id="ev-categoria">
-                <option value="">— nessuna —</option>
-                <option value="yoga">Yoga</option>
-                <option value="fotografia">Fotografia</option>
-                <option value="pasticceria">Pasticceria</option>
-                <option value="canto">Canto</option>
-                <option value="ballo">Ballo</option>
-                <option value="teatro">Teatro</option>
-                <option value="disegno">Disegno</option>
-                <option value="trekking-urbano">Itinerari urbani</option>
-                <option value="viaggi">Viaggi</option>
-              </select>
+
+            <div class="ae-blocco">
+              <h4>Chi partecipa e quanto costa</h4>
+              <p class="ae-intro">Scegli prima il tipo di evento: i campi qui sotto cambiano di conseguenza.</p>
+              <div class="ae-scelte" role="radiogroup" aria-label="Tipo di evento" data-tipo="ev-">
+                <label class="ae-scelta"><input type="radio" name="ev-tipo" value="soci" checked><strong>A pagamento, per i soci</strong><span>Il caso normale dei corsi. Chi non è socio si associa durante la prenotazione e paga anche la tessera.</span></label>
+                <label class="ae-scelta"><input type="radio" name="ev-tipo" value="gratis-tutti"><strong>Gratuito, aperto a tutti</strong><span>Es. un evento di presentazione. Chi vuole può associarsi pagando solo la tessera.</span></label>
+                <label class="ae-scelta"><input type="radio" name="ev-tipo" value="tutti"><strong>A pagamento, aperto a tutti</strong><span>Raro. Si partecipa senza associarsi; associarsi resta facoltativo.</span></label>
+                <label class="ae-scelta"><input type="radio" name="ev-tipo" value="gratis-soci"><strong>Gratuito, per i soci</strong><span>Es. un incontro riservato. Chi non è socio paga solo la tessera.</span></label>
+              </div>
+              <input type="checkbox" id="ev-gratuito" hidden>
+              <input type="checkbox" id="ev-aperto-non-soci" hidden>
+              <input type="hidden" id="ev-quota">
+              <input type="hidden" id="ev-quota-iscrizione">
+
+              <div id="ev-prezzi">
+                <div class="ae-tre">
+                  <div class="form-row">
+                    <label for="ev-prezzo-singolo">Prezzo a persona (€)</label>
+                    <input type="number" id="ev-prezzo-singolo" min="0" step="0.01">
+                    <p class="ae-aiuto">Quello che paga una persona. È anche il prezzo che compare sulla scheda.</p>
+                  </div>
+                  <div class="form-row">
+                    <label for="ev-prezzo-gruppo">Per i gruppi (€, a persona) <em>(facoltativo)</em></label>
+                    <input type="number" id="ev-prezzo-gruppo" min="0" step="0.01">
+                    <p class="ae-aiuto">Solo se chi si iscrive in 2-6 persone paga meno. Vuoto = nessun prezzo di gruppo.</p>
+                  </div>
+                  <div class="form-row">
+                    <label for="ev-prezzo-aperitivo">Aperitivo (€, a persona) <em>(facoltativo)</em></label>
+                    <input type="number" id="ev-prezzo-aperitivo" min="0" step="0.01">
+                    <p class="ae-aiuto">Solo se c'è un aperitivo da scegliere a parte. Non è mai scontato.</p>
+                  </div>
+                </div>
+                <p class="ae-aiuto" style="margin:-6px 0 14px;">Ai soci lo sconto dal 2° evento si applica da solo al pagamento: qui scrivi sempre il prezzo pieno.</p>
+                <details class="ae-espandi" id="ev-offerta-box">
+                  <summary>Prezzo in offerta</summary>
+                  <p class="ae-aiuto" style="margin:0 0 12px;">Per chi si iscrive entro una data, es. "120 € ma 100 € entro il 25 dicembre": la data è compresa, fino alle 23:59. Dal giorno dopo torna il prezzo pieno da solo. Lo sconto socio si applica anche al prezzo in offerta.</p>
+                  <div class="ae-tre">
+                    <div class="form-row"><label for="ev-prezzo-singolo-offerta">Prezzo in offerta (€)</label><input type="number" id="ev-prezzo-singolo-offerta" min="0" step="0.01"></div>
+                    <div class="form-row"><label for="ev-prezzo-gruppo-offerta">In offerta per i gruppi (€) <em>(facoltativo)</em></label><input type="number" id="ev-prezzo-gruppo-offerta" min="0" step="0.01"></div>
+                    <div class="form-row"><label for="ev-offerta-fino">Valida fino al (compreso)</label><input type="date" id="ev-offerta-fino"></div>
+                  </div>
+                </details>
+              </div>
+              <p class="ae-aiuto" id="ev-gratis-nota" hidden style="margin:0 0 14px;">Evento gratuito: nessun prezzo da inserire. Chi si iscrive riceve subito la conferma via email.</p>
+
+              <div class="ae-due ae-separa">
+                <div class="form-row">
+                  <label for="ev-posti">Posti <em>(facoltativo)</em></label>
+                  <input type="number" id="ev-posti" min="1">
+                  <p class="ae-aiuto">Quando sono finiti le iscrizioni si chiudono da sole. Vuoto = senza limite.</p>
+                </div>
+                <div class="form-row">
+                  <label for="ev-scadenza-iscrizione">Iscrizioni aperte fino al <em>(facoltativo)</em></label>
+                  <input type="date" id="ev-scadenza-iscrizione">
+                  <p class="ae-aiuto">Dopo questa data non ci si può più iscrivere, anche con posti liberi.</p>
+                </div>
+              </div>
+              <div class="form-row">
+                <label>Condizioni di cancellazione <em>(facoltativo)</em> <span class="ae-dove">prima di pagare</span></label>
+                <div id="ev-condizioni-cancellazione-editor" class="quill-editor" style="min-height:70px;"></div>
+                <p class="ae-aiuto">Chi si iscrive le legge prima di pagare. Se rimborsi solo entro una data, scrivilo qui: es. "Rimborso completo fino a 7 giorni prima dell'evento".</p>
+              </div>
             </div>
-            <div class="form-row">
-              <label for="ev-categoria-secondaria">Seconda categoria (facoltativa, se l'evento unisce due trame)</label>
-              <select id="ev-categoria-secondaria">
-                <option value="">— nessuna —</option>
-                <option value="yoga">Yoga</option>
-                <option value="fotografia">Fotografia</option>
-                <option value="pasticceria">Pasticceria</option>
-                <option value="canto">Canto</option>
-                <option value="ballo">Ballo</option>
-                <option value="teatro">Teatro</option>
-                <option value="disegno">Disegno</option>
-                <option value="trekking-urbano">Itinerari urbani</option>
-                <option value="viaggi">Viaggi</option>
-              </select>
-            </div>
-            <hr style="margin:24px 0; border:none; border-top:1px solid var(--color-line);">
-            <div class="form-row"><label for="ev-quota">Quota evento (€, facoltativa)</label><input type="number" id="ev-quota" min="0" step="0.01"></div>
-            <div class="form-row">
-              <label for="ev-quota-iscrizione">Quota iscrizione associativa inclusa (€, facoltativa)</label>
-              <input type="number" id="ev-quota-iscrizione" min="0" step="0.01">
-              <p class="form-note">Se la Quota evento sopra include già il costo della tessera associativa, indica qui quanto ne rappresenta (es. evento che include l'iscrizione all'associazione). Campo solo informativo qui in admin: non è ancora mostrato sul sito pubblico.</p>
-            </div>
-            <div class="form-row">
-              <label>Prezzi Singolo / Gruppo / Aperitivo (almeno uno obbligatorio per aprire le iscrizioni)</label>
-              <p class="form-note">Usati dal form pubblico di iscrizione con pagamento Stripe. Lascia vuoto un campo per non offrire quell'opzione. Se imposti più di un'opzione (incluso Aperitivo), chi si iscrive sceglie tra quelle disponibili; se ne imposti solo una, si usa direttamente quella. L'aperitivo può essere scelto anche da solo (senza partecipare all'evento), oppure aggiunto a Singolo/Gruppo — mai scontato in nessuno dei due casi.</p>
-              <div class="form-row"><label for="ev-prezzo-singolo">Prezzo Singolo (€, a persona)</label><input type="number" id="ev-prezzo-singolo" min="0" step="0.01"></div>
-              <div class="form-row"><label for="ev-prezzo-gruppo">Prezzo Gruppo (€, a persona, 2-6 persone)</label><input type="number" id="ev-prezzo-gruppo" min="0" step="0.01"></div>
-              <div class="form-row"><label for="ev-prezzo-aperitivo">Prezzo Aperitivo (€, a persona, 0-6 persone)</label><input type="number" id="ev-prezzo-aperitivo" min="0" step="0.01"></div>
-              <p class="form-note"><strong>Prezzo in offerta (facoltativo).</strong> Per chi si iscrive entro una data, per esempio "120 € ma 100 € entro il 25 dicembre": la data è compresa, fino alle 23:59. Dal giorno dopo vale da solo il prezzo pieno qui sopra. Lo sconto socio si applica anche al prezzo in offerta.</p>
-              <div class="form-row"><label for="ev-prezzo-singolo-offerta">Prezzo Singolo in offerta (€)</label><input type="number" id="ev-prezzo-singolo-offerta" min="0" step="0.01"></div>
-              <div class="form-row"><label for="ev-prezzo-gruppo-offerta">Prezzo Gruppo in offerta (€, a persona, facoltativo)</label><input type="number" id="ev-prezzo-gruppo-offerta" min="0" step="0.01"></div>
-              <div class="form-row"><label for="ev-offerta-fino">Offerta valida fino al (compreso)</label><input type="date" id="ev-offerta-fino"></div>
-            </div>
-            <div class="form-row">
-              <label>Condizioni di cancellazione (facoltativo)</label>
-              <div id="ev-condizioni-cancellazione-editor" class="quill-editor" style="min-height:90px;"></div>
-              <p class="form-note">Mostrato a chi si iscrive, prima di pagare.</p>
-            </div>
-            <hr style="margin:24px 0; border:none; border-top:1px solid var(--color-line);">
-            <div class="form-row"><label for="ev-posti">Posti massimi (facoltativo)</label><input type="number" id="ev-posti" min="1"></div>
-            <div class="form-row"><label for="ev-scadenza-iscrizione">Iscrizioni entro il (facoltativo)</label><input type="date" id="ev-scadenza-iscrizione"></div>
-            <div class="form-row"><label for="ev-instagram">Link Instagram di questo evento (facoltativo)</label><input type="url" id="ev-instagram" placeholder="https://instagram.com/..."></div>
-            <div class="form-row"><label for="ev-facebook">Link Facebook di questo evento (facoltativo)</label><input type="url" id="ev-facebook" placeholder="https://facebook.com/..."></div>
-            <div class="form-row"><label for="ev-galleria">Link galleria fotografica di questo evento (facoltativo)</label><input type="url" id="ev-galleria" placeholder="https://..."></div>
-            <div class="form-row">
-              <label for="ev-stato">Stato</label>
-              <select id="ev-stato">
+
+            <div class="ae-blocco">
+              <h4>Pubblicazione</h4>
+              <p class="ae-intro">Decide se e come l'evento si vede sul sito.</p>
+              <select id="ev-stato" hidden>
                 <option value="bozza">Bozza</option>
-                <option value="annunciato">Annunciato (visibile, senza iscrizioni)</option>
-                <option value="aperto">Aperto (iscrizioni attive)</option>
+                <option value="annunciato">Annunciato</option>
+                <option value="aperto">Aperto</option>
                 <option value="chiuso">Chiuso</option>
                 <option value="annullato">Annullato</option>
               </select>
-              <p class="form-note">"Annunciato"/"Bozza" non richiedono una data: lasciala vuota per "Data da definire".</p>
+              <div class="ae-scelte ae-scelte--stato" role="radiogroup" aria-label="Stato" data-stato="ev-">
+                <label class="ae-scelta"><input type="radio" name="ev-stato-scelta" value="bozza" checked><strong>Bozza</strong><span>Non si vede. Per lavorarci con calma.</span></label>
+                <label class="ae-scelta"><input type="radio" name="ev-stato-scelta" value="annunciato"><strong>Annunciato</strong><span>Si vede come "Prossimamente": raccoglie gli interessati, niente iscrizioni.</span></label>
+                <label class="ae-scelta"><input type="radio" name="ev-stato-scelta" value="aperto"><strong>Aperto</strong><span>Si vede e accetta iscrizioni.</span></label>
+                <label class="ae-scelta"><input type="radio" name="ev-stato-scelta" value="chiuso"><strong>Chiuso</strong><span>Finito: passa tra gli eventi passati.</span></label>
+                <label class="ae-scelta"><input type="radio" name="ev-stato-scelta" value="annullato"><strong>Annullato</strong><span>Non si vede più.</span></label>
+              </div>
+              <div class="form-row form-row--checkbox">
+                <label><input type="checkbox" id="ev-dettagli-attivi" checked> Mostra la pagina "Dettagli"</label>
+                <p class="ae-aiuto" style="margin-left:28px;">Toglila finché il testo esteso non è pronto: la scheda resta visibile, senza il link.</p>
+              </div>
+              <details class="ae-espandi">
+                <summary>Impostazioni avanzate</summary>
+                <div class="form-row form-row--checkbox">
+                  <label><input type="checkbox" id="ev-pagamento-online-attivo" checked> Pagamento online attivo</label>
+                  <p class="ae-aiuto" style="margin-left:28px;">Lasciala sempre spuntata. Toglila solo se Stripe ha un problema: le iscrizioni vengono registrate e il pagamento lo raccogli tu a parte (restano "In attesa pagamento manuale").</p>
+                </div>
+              </details>
             </div>
-            <div class="form-row form-row--checkbox">
-              <label><input type="checkbox" id="ev-aperto-non-soci"> Aperto anche ai non soci (l'iscrizione all'evento non richiede di associarsi)</label>
-              <label style="display:block;margin-top:8px;"><input type="checkbox" id="ev-gratuito"> <strong>Evento gratuito</strong> (iscrizione senza pagamento: i prezzi non servono e vanno lasciati vuoti; chi vuole può associarsi pagando solo la tessera)</label>
+
+            <div class="ae-blocco">
+              <h4>Link e foto dopo l'evento <em style="font-weight:400; font-size:0.95rem;">(facoltativi)</em></h4>
+              <p class="ae-intro">Compaiono nella pagina Dettagli, di solito a evento concluso.</p>
+              <div class="ae-tre">
+                <div class="form-row"><label for="ev-instagram">Instagram</label><input type="url" id="ev-instagram" placeholder="https://instagram.com/…"></div>
+                <div class="form-row"><label for="ev-facebook">Facebook</label><input type="url" id="ev-facebook" placeholder="https://facebook.com/…"></div>
+                <div class="form-row"><label for="ev-galleria">Galleria foto</label><input type="url" id="ev-galleria" placeholder="https://…"></div>
+              </div>
             </div>
-            <div class="form-row form-row--checkbox">
-              <label><input type="checkbox" id="ev-pagamento-online-attivo" checked> Pagamento online attivo (se disattivato, il form pubblico registra l'iscrizione senza passare da Stripe: il pagamento va raccolto a parte, es. PayPal diretto)</label>
-            </div>
-            <div class="form-row form-row--checkbox">
-              <label><input type="checkbox" id="ev-dettagli-attivi" checked> Pagina dettaglio attiva sul sito (se disattivata, "Dettagli" non è raggiungibile nemmeno con link diretto)</label>
-            </div>
+
             <div class="admin-form__actions">
               <button type="button" class="btn btn--primary" id="btn-crea-evento">Crea evento</button>
               <button type="button" class="btn btn--outline" id="btn-annulla-nuovo-evento">Annulla</button>
             </div>
             <p class="form-note" id="crea-evento-status" role="alert" hidden></p>
+            </div>
+
+            <aside class="ae-anteprima" aria-label="Anteprima della scheda">
+              <p class="ae-anteprima__titolo">Anteprima della scheda</p>
+              <p class="ae-anteprima__nota">Come apparirà nella pagina Eventi. Si aggiorna mentre scrivi.</p>
+              <div id="ev-anteprima"></div>
+            </aside>
+            </div>
           </div>
 
           <div class="admin-panel">
@@ -238,121 +343,217 @@
 
             <div id="evento-dettaglio" hidden>
               <h3>Modifica evento</h3>
-              <div class="form-row"><label for="mod-ev-titolo">Titolo</label><input type="text" id="mod-ev-titolo" maxlength="200"></div>
-              <div class="form-row">
-                <label for="mod-ev-sottotitolo">Sottotitolo (facoltativo, massimo 81 caratteri, una riga breve sotto il titolo nella card)</label>
-                <input type="text" id="mod-ev-sottotitolo" maxlength="81">
+              <div class="ae-layout">
+              <div class="ae-form">
+
+              <div class="ae-blocco">
+                <h4>L'evento</h4>
+                <p class="ae-intro">Cosa vede chi scorre l'elenco degli eventi.</p>
+                <div class="form-row">
+                  <label for="mod-ev-titolo">Titolo <span class="ae-dove">scheda e pagina</span><span class="ae-contatore" data-conta="mod-ev-titolo" data-max="60"></span></label>
+                  <input type="text" id="mod-ev-titolo" maxlength="200">
+                  <p class="ae-aiuto">Il nome dell'evento, breve. Sulla scheda entrano circa <strong>2 righe</strong>: oltre, il titolo si taglia. Es. "Primi sguardi", "Monza, luci da raccontare".</p>
+                </div>
+                <div class="form-row">
+                  <label for="mod-ev-sottotitolo">Sottotitolo <em>(facoltativo)</em> <span class="ae-dove">scheda e pagina</span><span class="ae-contatore" data-conta="mod-ev-sottotitolo" data-max="81"></span></label>
+                  <input type="text" id="mod-ev-sottotitolo" maxlength="81">
+                  <p class="ae-aiuto">Una frase che dice <strong>che cos'è</strong>, massimo 81 caratteri. Es. "Corso base di fotografia, otto incontri e tre uscite".</p>
+                </div>
+                <div class="ae-due">
+                  <div class="form-row">
+                    <label for="mod-ev-categoria">Categoria</label>
+                    <select id="mod-ev-categoria">
+                      <option value="">— nessuna —</option>
+                      <option value="yoga">Yoga</option>
+                      <option value="fotografia">Fotografia</option>
+                      <option value="pasticceria">Pasticceria</option>
+                      <option value="canto">Canto</option>
+                      <option value="ballo">Ballo</option>
+                      <option value="teatro">Teatro</option>
+                      <option value="disegno">Disegno</option>
+                      <option value="trekking-urbano">Itinerari urbani</option>
+                      <option value="viaggi">Viaggi</option>
+                    </select>
+                    <p class="ae-aiuto">L'etichetta sulla foto e il filtro della pagina Eventi.</p>
+                  </div>
+                  <div class="form-row">
+                    <label for="mod-ev-categoria-secondaria">Seconda categoria <em>(facoltativa)</em></label>
+                    <select id="mod-ev-categoria-secondaria">
+                      <option value="">— nessuna —</option>
+                      <option value="yoga">Yoga</option>
+                      <option value="fotografia">Fotografia</option>
+                      <option value="pasticceria">Pasticceria</option>
+                      <option value="canto">Canto</option>
+                      <option value="ballo">Ballo</option>
+                      <option value="teatro">Teatro</option>
+                      <option value="disegno">Disegno</option>
+                      <option value="trekking-urbano">Itinerari urbani</option>
+                      <option value="viaggi">Viaggi</option>
+                    </select>
+                    <p class="ae-aiuto">Solo se l'evento unisce due trame, es. Fotografia + Itinerari urbani.</p>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <label for="mod-ev-immagine-file">Immagine <span class="ae-dove">scheda e pagina</span></label>
+                  <img id="mod-ev-immagine-anteprima" alt="" hidden style="max-width:200px; display:block; margin-bottom:10px; border-radius:8px;">
+                  <input type="file" id="mod-ev-immagine-file" accept="image/jpeg,image/png,image/webp">
+                  <div class="admin-form__actions" style="margin-top:8px;">
+                    <button type="button" class="btn btn--outline btn--small" id="btn-carica-immagine">Carica immagine</button>
+                    <button type="button" class="btn btn--outline btn--small" id="btn-rimuovi-immagine">Rimuovi immagine</button>
+                  </div>
+                  <p class="form-note" id="immagine-evento-status" role="alert" hidden></p>
+                  <p class="ae-aiuto">Una foto orizzontale. Le foto dal telefono vanno bene così, il sito le rimpicciolisce da solo. Si carica subito, senza "Salva modifiche".</p>
+                </div>
+                <div class="form-row">
+                  <label>Descrizione breve <span class="ae-dove">scheda</span></label>
+                  <div id="mod-ev-descrizione-editor" class="quill-editor" style="min-height:90px;"></div>
+                  <p class="ae-aiuto">Il testo che <strong>invoglia</strong>: 3-5 righe. Sulla scheda lo spazio è fisso, quindi un testo più lungo scorre dentro la scheda. Programma e orari dettagliati vanno nel testo esteso.</p>
+                </div>
+                <div class="form-row">
+                  <label>Testo esteso <em>(facoltativo)</em> <span class="ae-dove">pagina Dettagli</span></label>
+                  <div id="mod-ev-testo-dettaglio-editor" class="quill-editor" style="min-height:150px;"></div>
+                  <p class="ae-aiuto">Tutto quello che serve per decidere: programma, chi conduce, cosa portare, punto di ritrovo. Compare nella pagina che si apre con "Dettagli".</p>
+                </div>
               </div>
-              <div class="form-row"><label>Descrizione breve (per la card)</label><div id="mod-ev-descrizione-editor" class="quill-editor" style="min-height:90px;"></div></div>
-              <div class="form-row"><label>Testo esteso (per la pagina dettaglio, facoltativo)</label><div id="mod-ev-testo-dettaglio-editor" class="quill-editor" style="min-height:150px;"></div></div>
-              <div class="form-row"><label for="mod-ev-data">Data evento</label><input type="date" id="mod-ev-data"></div>
-              <div class="form-row"><label for="mod-ev-ora">Ora (facoltativa)</label><input type="time" id="mod-ev-ora"></div>
-              <div class="form-row"><label for="mod-ev-luogo">Luogo (massimo 70 caratteri)</label><input type="text" id="mod-ev-luogo" maxlength="70"></div>
-              <div class="form-row">
-                <label for="mod-ev-nota">Nota aggiuntiva (facoltativa, mostrata con un'icona nella card)</label>
-                <input type="text" id="mod-ev-nota" maxlength="200" placeholder="es. Percorso a piedi di circa 4 km, Evento online, Porta scarpe comode...">
+
+              <div class="ae-blocco">
+                <h4>Quando e dove</h4>
+                <p class="ae-intro">Per un evento "Annunciato" o in "Bozza" puoi lasciare vuota la data: il sito scrive "Data da definire".</p>
+                <div class="ae-due">
+                  <div class="form-row"><label for="mod-ev-data">Data</label><input type="date" id="mod-ev-data"></div>
+                  <div class="form-row"><label for="mod-ev-ora">Ora di inizio <em>(facoltativa)</em></label><input type="time" id="mod-ev-ora"></div>
+                </div>
+                <div class="form-row">
+                  <label for="mod-ev-luogo">Luogo<span class="ae-contatore" data-conta="mod-ev-luogo" data-max="70"></span></label>
+                  <input type="text" id="mod-ev-luogo" maxlength="70">
+                  <p class="ae-aiuto">Il nome del posto e, se serve, la città: es. "Centro Civico Triante, Monza". Il punto di ritrovo preciso va nel testo esteso.</p>
+                </div>
+                <div class="form-row">
+                  <label for="mod-ev-nota">Nota breve <em>(facoltativa)</em></label>
+                  <input type="text" id="mod-ev-nota" maxlength="200">
+                  <p class="ae-aiuto">Una sola informazione pratica, accanto a data e luogo. Es. "Percorso a piedi di circa 4 km", "Evento online", "Porta scarpe comode".</p>
+                </div>
               </div>
-              <div class="form-row">
-                <label for="mod-ev-categoria">Categoria</label>
-                <select id="mod-ev-categoria">
-                  <option value="">— nessuna —</option>
-                  <option value="yoga">Yoga</option>
-                  <option value="fotografia">Fotografia</option>
-                  <option value="pasticceria">Pasticceria</option>
-                  <option value="canto">Canto</option>
-                  <option value="ballo">Ballo</option>
-                  <option value="teatro">Teatro</option>
-                  <option value="disegno">Disegno</option>
-                  <option value="trekking-urbano">Itinerari urbani</option>
-                  <option value="viaggi">Viaggi</option>
-                </select>
+
+              <div class="ae-blocco">
+                <h4>Chi partecipa e quanto costa</h4>
+                <p class="ae-intro">Scegli prima il tipo di evento: i campi qui sotto cambiano di conseguenza.</p>
+                <div class="ae-scelte" role="radiogroup" aria-label="Tipo di evento" data-tipo="mod-ev-">
+                  <label class="ae-scelta"><input type="radio" name="mod-ev-tipo" value="soci" checked><strong>A pagamento, per i soci</strong><span>Il caso normale dei corsi. Chi non è socio si associa durante la prenotazione e paga anche la tessera.</span></label>
+                  <label class="ae-scelta"><input type="radio" name="mod-ev-tipo" value="gratis-tutti"><strong>Gratuito, aperto a tutti</strong><span>Es. un evento di presentazione. Chi vuole può associarsi pagando solo la tessera.</span></label>
+                  <label class="ae-scelta"><input type="radio" name="mod-ev-tipo" value="tutti"><strong>A pagamento, aperto a tutti</strong><span>Raro. Si partecipa senza associarsi; associarsi resta facoltativo.</span></label>
+                  <label class="ae-scelta"><input type="radio" name="mod-ev-tipo" value="gratis-soci"><strong>Gratuito, per i soci</strong><span>Es. un incontro riservato. Chi non è socio paga solo la tessera.</span></label>
+                </div>
+                <input type="checkbox" id="mod-ev-gratuito" hidden>
+                <input type="checkbox" id="mod-ev-aperto-non-soci" hidden>
+                <input type="hidden" id="mod-ev-quota">
+                <input type="hidden" id="mod-ev-quota-iscrizione">
+
+                <div id="mod-ev-prezzi">
+                  <div class="ae-tre">
+                    <div class="form-row">
+                      <label for="mod-ev-prezzo-singolo">Prezzo a persona (€)</label>
+                      <input type="number" id="mod-ev-prezzo-singolo" min="0" step="0.01">
+                      <p class="ae-aiuto">Quello che paga una persona. È anche il prezzo che compare sulla scheda.</p>
+                    </div>
+                    <div class="form-row">
+                      <label for="mod-ev-prezzo-gruppo">Per i gruppi (€, a persona) <em>(facoltativo)</em></label>
+                      <input type="number" id="mod-ev-prezzo-gruppo" min="0" step="0.01">
+                      <p class="ae-aiuto">Solo se chi si iscrive in 2-6 persone paga meno. Vuoto = nessun prezzo di gruppo.</p>
+                    </div>
+                    <div class="form-row">
+                      <label for="mod-ev-prezzo-aperitivo">Aperitivo (€, a persona) <em>(facoltativo)</em></label>
+                      <input type="number" id="mod-ev-prezzo-aperitivo" min="0" step="0.01">
+                      <p class="ae-aiuto">Solo se c'è un aperitivo da scegliere a parte. Non è mai scontato.</p>
+                    </div>
+                  </div>
+                  <p class="ae-aiuto" style="margin:-6px 0 14px;">Ai soci lo sconto dal 2° evento si applica da solo al pagamento: qui scrivi sempre il prezzo pieno.</p>
+                  <details class="ae-espandi" id="mod-ev-offerta-box">
+                    <summary>Prezzo in offerta</summary>
+                    <p class="ae-aiuto" style="margin:0 0 12px;">Per chi si iscrive entro una data, es. "120 € ma 100 € entro il 25 dicembre": la data è compresa, fino alle 23:59. Dal giorno dopo torna il prezzo pieno da solo. Lo sconto socio si applica anche al prezzo in offerta.</p>
+                    <div class="ae-tre">
+                      <div class="form-row"><label for="mod-ev-prezzo-singolo-offerta">Prezzo in offerta (€)</label><input type="number" id="mod-ev-prezzo-singolo-offerta" min="0" step="0.01"></div>
+                      <div class="form-row"><label for="mod-ev-prezzo-gruppo-offerta">In offerta per i gruppi (€) <em>(facoltativo)</em></label><input type="number" id="mod-ev-prezzo-gruppo-offerta" min="0" step="0.01"></div>
+                      <div class="form-row"><label for="mod-ev-offerta-fino">Valida fino al (compreso)</label><input type="date" id="mod-ev-offerta-fino"></div>
+                    </div>
+                  </details>
+                </div>
+                <p class="ae-aiuto" id="mod-ev-gratis-nota" hidden style="margin:0 0 14px;">Evento gratuito: nessun prezzo da inserire. Chi si iscrive riceve subito la conferma via email.</p>
+
+                <div class="ae-due ae-separa">
+                  <div class="form-row">
+                    <label for="mod-ev-posti">Posti <em>(facoltativo)</em></label>
+                    <input type="number" id="mod-ev-posti" min="1">
+                    <p class="ae-aiuto">Quando sono finiti le iscrizioni si chiudono da sole. Vuoto = senza limite.</p>
+                    <p class="ae-aiuto" id="evento-posti-info"></p>
+                  </div>
+                  <div class="form-row">
+                    <label for="mod-ev-scadenza-iscrizione">Iscrizioni aperte fino al <em>(facoltativo)</em></label>
+                    <input type="date" id="mod-ev-scadenza-iscrizione">
+                    <p class="ae-aiuto">Dopo questa data non ci si può più iscrivere, anche con posti liberi.</p>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <label>Condizioni di cancellazione <em>(facoltativo)</em> <span class="ae-dove">prima di pagare</span></label>
+                  <div id="mod-ev-condizioni-cancellazione-editor" class="quill-editor" style="min-height:70px;"></div>
+                  <p class="ae-aiuto">Chi si iscrive le legge prima di pagare. Se rimborsi solo entro una data, scrivilo qui: es. "Rimborso completo fino a 7 giorni prima dell'evento".</p>
+                </div>
               </div>
-              <div class="form-row">
-                <label for="mod-ev-categoria-secondaria">Seconda categoria (facoltativa)</label>
-                <select id="mod-ev-categoria-secondaria">
-                  <option value="">— nessuna —</option>
-                  <option value="yoga">Yoga</option>
-                  <option value="fotografia">Fotografia</option>
-                  <option value="pasticceria">Pasticceria</option>
-                  <option value="canto">Canto</option>
-                  <option value="ballo">Ballo</option>
-                  <option value="teatro">Teatro</option>
-                  <option value="disegno">Disegno</option>
-                  <option value="trekking-urbano">Itinerari urbani</option>
-                  <option value="viaggi">Viaggi</option>
-                </select>
-              </div>
-              <hr style="margin:24px 0; border:none; border-top:1px solid var(--color-line);">
-              <div class="form-row"><label for="mod-ev-quota">Quota evento (€)</label><input type="number" id="mod-ev-quota" min="0" step="0.01"></div>
-              <div class="form-row">
-                <label for="mod-ev-quota-iscrizione">Quota iscrizione inclusa (€)</label>
-                <input type="number" id="mod-ev-quota-iscrizione" min="0" step="0.01">
-                <p class="form-note">Se la Quota evento sopra include già il costo della tessera associativa, indica qui quanto ne rappresenta (es. evento che include l'iscrizione all'associazione). Campo solo informativo qui in admin: non è ancora mostrato sul sito pubblico.</p>
-              </div>
-              <div class="form-row">
-                <label>Prezzi Singolo / Gruppo / Aperitivo (almeno uno obbligatorio per aprire le iscrizioni)</label>
-                <p class="form-note">Usati dal form pubblico di iscrizione con pagamento Stripe. Lascia vuoto un campo per non offrire quell'opzione. Se imposti più di un'opzione (incluso Aperitivo), chi si iscrive sceglie tra quelle disponibili; se ne imposti solo una, si usa direttamente quella. L'aperitivo può essere scelto anche da solo (senza partecipare all'evento), oppure aggiunto a Singolo/Gruppo — mai scontato in nessuno dei due casi.</p>
-                <div class="form-row"><label for="mod-ev-prezzo-singolo">Prezzo Singolo (€, a persona)</label><input type="number" id="mod-ev-prezzo-singolo" min="0" step="0.01"></div>
-                <div class="form-row"><label for="mod-ev-prezzo-gruppo">Prezzo Gruppo (€, a persona, 2-6 persone)</label><input type="number" id="mod-ev-prezzo-gruppo" min="0" step="0.01"></div>
-                <div class="form-row"><label for="mod-ev-prezzo-aperitivo">Prezzo Aperitivo (€, a persona, 0-6 persone)</label><input type="number" id="mod-ev-prezzo-aperitivo" min="0" step="0.01"></div>
-              <p class="form-note"><strong>Prezzo in offerta (facoltativo).</strong> Per chi si iscrive entro una data, per esempio "120 € ma 100 € entro il 25 dicembre": la data è compresa, fino alle 23:59. Dal giorno dopo vale da solo il prezzo pieno qui sopra. Lo sconto socio si applica anche al prezzo in offerta.</p>
-              <div class="form-row"><label for="mod-ev-prezzo-singolo-offerta">Prezzo Singolo in offerta (€)</label><input type="number" id="mod-ev-prezzo-singolo-offerta" min="0" step="0.01"></div>
-              <div class="form-row"><label for="mod-ev-prezzo-gruppo-offerta">Prezzo Gruppo in offerta (€, a persona, facoltativo)</label><input type="number" id="mod-ev-prezzo-gruppo-offerta" min="0" step="0.01"></div>
-              <div class="form-row"><label for="mod-ev-offerta-fino">Offerta valida fino al (compreso)</label><input type="date" id="mod-ev-offerta-fino"></div>
-              </div>
-              <div class="form-row">
-                <label>Condizioni di cancellazione (facoltativo)</label>
-                <div id="mod-ev-condizioni-cancellazione-editor" class="quill-editor" style="min-height:90px;"></div>
-                <p class="form-note">Mostrato a chi si iscrive, prima di pagare.</p>
-              </div>
-              <hr style="margin:24px 0; border:none; border-top:1px solid var(--color-line);">
-              <div class="form-row"><label for="mod-ev-posti">Posti massimi</label><input type="number" id="mod-ev-posti" min="1"></div>
-              <div class="form-row"><label for="mod-ev-scadenza-iscrizione">Iscrizioni entro il (facoltativo)</label><input type="date" id="mod-ev-scadenza-iscrizione"></div>
-              <div class="form-row"><label for="mod-ev-instagram">Link Instagram di questo evento (facoltativo)</label><input type="url" id="mod-ev-instagram" placeholder="https://instagram.com/..."></div>
-              <div class="form-row"><label for="mod-ev-facebook">Link Facebook di questo evento (facoltativo)</label><input type="url" id="mod-ev-facebook" placeholder="https://facebook.com/..."></div>
-              <div class="form-row"><label for="mod-ev-galleria">Link galleria fotografica di questo evento (facoltativo)</label><input type="url" id="mod-ev-galleria" placeholder="https://..."></div>
-              <div class="form-row">
-                <label for="mod-ev-stato">Stato</label>
-                <select id="mod-ev-stato">
+
+              <div class="ae-blocco">
+                <h4>Pubblicazione</h4>
+                <p class="ae-intro">Decide se e come l'evento si vede sul sito.</p>
+                <select id="mod-ev-stato" hidden>
                   <option value="bozza">Bozza</option>
-                  <option value="annunciato">Annunciato (visibile, senza iscrizioni)</option>
+                  <option value="annunciato">Annunciato</option>
                   <option value="aperto">Aperto</option>
                   <option value="chiuso">Chiuso</option>
                   <option value="annullato">Annullato</option>
                 </select>
-                <p class="form-note">"Annunciato"/"Bozza" non richiedono una data: lasciala vuota per "Data da definire".</p>
+                <div class="ae-scelte ae-scelte--stato" role="radiogroup" aria-label="Stato" data-stato="mod-ev-">
+                  <label class="ae-scelta"><input type="radio" name="mod-ev-stato-scelta" value="bozza" checked><strong>Bozza</strong><span>Non si vede. Per lavorarci con calma.</span></label>
+                  <label class="ae-scelta"><input type="radio" name="mod-ev-stato-scelta" value="annunciato"><strong>Annunciato</strong><span>Si vede come "Prossimamente": raccoglie gli interessati, niente iscrizioni.</span></label>
+                  <label class="ae-scelta"><input type="radio" name="mod-ev-stato-scelta" value="aperto"><strong>Aperto</strong><span>Si vede e accetta iscrizioni.</span></label>
+                  <label class="ae-scelta"><input type="radio" name="mod-ev-stato-scelta" value="chiuso"><strong>Chiuso</strong><span>Finito: passa tra gli eventi passati.</span></label>
+                  <label class="ae-scelta"><input type="radio" name="mod-ev-stato-scelta" value="annullato"><strong>Annullato</strong><span>Non si vede più.</span></label>
+                </div>
+                <div class="form-row form-row--checkbox">
+                  <label><input type="checkbox" id="mod-ev-dettagli-attivi"> Mostra la pagina "Dettagli"</label>
+                  <p class="ae-aiuto" style="margin-left:28px;">Toglila finché il testo esteso non è pronto: la scheda resta visibile, senza il link.</p>
+                </div>
+                <details class="ae-espandi">
+                  <summary>Impostazioni avanzate</summary>
+                  <div class="form-row form-row--checkbox">
+                    <label><input type="checkbox" id="mod-ev-pagamento-online-attivo" checked> Pagamento online attivo</label>
+                    <p class="ae-aiuto" style="margin-left:28px;">Lasciala sempre spuntata. Toglila solo se Stripe ha un problema: le iscrizioni vengono registrate e il pagamento lo raccogli tu a parte (restano "In attesa pagamento manuale").</p>
+                  </div>
+                </details>
               </div>
-              <div class="form-row form-row--checkbox">
-                <label><input type="checkbox" id="mod-ev-aperto-non-soci"> Aperto anche ai non soci (l'iscrizione all'evento non richiede di associarsi)</label>
-                <label style="display:block;margin-top:8px;"><input type="checkbox" id="mod-ev-gratuito"> <strong>Evento gratuito</strong> (iscrizione senza pagamento: i prezzi non servono e vanno lasciati vuoti; chi vuole può associarsi pagando solo la tessera)</label>
+
+              <div class="ae-blocco">
+                <h4>Link e foto dopo l'evento <em style="font-weight:400; font-size:0.95rem;">(facoltativi)</em></h4>
+                <p class="ae-intro">Compaiono nella pagina Dettagli, di solito a evento concluso.</p>
+                <div class="ae-tre">
+                  <div class="form-row"><label for="mod-ev-instagram">Instagram</label><input type="url" id="mod-ev-instagram" placeholder="https://instagram.com/…"></div>
+                  <div class="form-row"><label for="mod-ev-facebook">Facebook</label><input type="url" id="mod-ev-facebook" placeholder="https://facebook.com/…"></div>
+                  <div class="form-row"><label for="mod-ev-galleria">Galleria foto</label><input type="url" id="mod-ev-galleria" placeholder="https://…"></div>
+                </div>
               </div>
-              <div class="form-row form-row--checkbox">
-                <label><input type="checkbox" id="mod-ev-pagamento-online-attivo" checked> Pagamento online attivo (se disattivato, il form pubblico registra l'iscrizione senza passare da Stripe: il pagamento va raccolto a parte, es. PayPal diretto)</label>
-              </div>
-              <div class="form-row form-row--checkbox">
-                <label><input type="checkbox" id="mod-ev-dettagli-attivi"> Pagina dettaglio attiva sul sito (se disattivata, "Dettagli" non è raggiungibile nemmeno con link diretto)</label>
-              </div>
-              <p class="form-note" id="evento-posti-info"></p>
+
               <div class="admin-form__actions">
                 <button type="button" class="btn btn--primary" id="btn-salva-evento">Salva modifiche</button>
                 <button type="button" class="btn btn--outline" id="btn-vedi-iscritti">Vedi iscritti</button>
                 <button type="button" class="btn btn--outline" id="btn-chiudi-evento">Chiudi</button>
               </div>
-
-              <!-- Immagine di copertina: caricamento a parte (richiede che
-                   l'evento esista già), ridimensionata lato client prima
-                   dell'invio — coordinato con la sessione sul sito pubblico. -->
-              <div class="form-row">
-                <label>Immagine di copertina</label>
-                <img id="mod-ev-immagine-anteprima" alt="" hidden style="max-width:200px; display:block; margin-bottom:10px; border-radius:8px;">
-                <input type="file" id="mod-ev-immagine-file" accept="image/jpeg,image/png,image/webp">
-                <div class="admin-form__actions">
-                  <button type="button" class="btn btn--outline btn--small" id="btn-carica-immagine">Carica immagine</button>
-                  <button type="button" class="btn btn--outline btn--small" id="btn-rimuovi-immagine">Rimuovi immagine</button>
-                </div>
-                <p class="form-note" id="immagine-evento-status" role="alert" hidden></p>
-              </div>
               <p class="form-note" id="modifica-evento-status" role="alert" hidden></p>
+              </div>
+
+              <aside class="ae-anteprima" aria-label="Anteprima della scheda">
+                <p class="ae-anteprima__titolo">Anteprima della scheda</p>
+                <p class="ae-anteprima__nota">Come apparirà nella pagina Eventi. Si aggiorna mentre scrivi.</p>
+                <div id="mod-ev-anteprima"></div>
+              </aside>
+              </div>
             </div>
 
             <!-- Correzione del contatore "eventi scontati": serve solo per un
