@@ -134,14 +134,16 @@ p {
   transform: translateY(-2px);
 }
 
+/* Terracotta scuro della palette ufficiale: bianco su #a9603a è 4,75:1,
+   leggibile anche per i soci più anziani (sul terracotta chiaro era 3,1:1). */
 .btn--primary {
-  background: var(--color-terracotta);
+  background: var(--color-terracotta-dark);
   color: var(--color-white);
   box-shadow: var(--shadow-soft);
 }
 
 .btn--primary:hover {
-  background: var(--color-terracotta-dark);
+  background: #8f4f2f;
 }
 
 .btn--outline {
@@ -156,12 +158,12 @@ p {
 }
 
 .btn--sage {
-  background: var(--color-sage);
+  background: var(--color-sage-dark);
   color: var(--color-white);
 }
 
 .btn--sage:hover {
-  background: var(--color-sage-dark);
+  background: #5e6b3d;
 }
 
 /* ---------- header / navigazione ---------- */
@@ -1151,8 +1153,8 @@ p {
 }
 
 .filter-btn.is-active {
-  background: var(--color-terracotta);
-  border-color: var(--color-terracotta);
+  background: var(--color-terracotta-dark);
+  border-color: var(--color-terracotta-dark);
   color: var(--color-white);
 }
 
@@ -1290,8 +1292,9 @@ p {
 }
 
 /* ---------- CTA band ---------- */
+/* Salvia scuro: il testo bianco sul salvia chiaro era 3:1. */
 .cta-band {
-  background: var(--color-sage);
+  background: var(--color-sage-dark);
   color: var(--color-white);
   text-align: center;
   padding: 70px 0;
@@ -1305,7 +1308,6 @@ p {
 .cta-band p {
   max-width: 560px;
   margin: 0 auto 28px;
-  opacity: 0.95;
 }
 
 .cta-band .btn--primary {
@@ -1415,7 +1417,7 @@ p {
 }
 
 .social-links a:hover {
-  background: var(--color-terracotta);
+  background: var(--color-terracotta-dark);
   color: var(--color-white);
 }
 
@@ -2232,4 +2234,13 @@ p {
   color: var(--color-ink);
   font-weight: 600;
   font-size: 1rem;
+}
+
+/* Pagine di iscrizione: ritorno all'elenco sopra l'intestazione. */
+.page-hero__indietro {
+  display: table;
+  margin: 0 auto 12px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--color-terracotta-dark);
 }
