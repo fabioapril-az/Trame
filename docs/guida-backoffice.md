@@ -100,6 +100,20 @@ Le pagine mostrano gli stessi pulsanti a tutti: chi può fare una cosa lo decide
 
 Si fa su **admin.html**, scheda **Eventi**, con **+ Nuovo evento**.
 
+### Com'è fatto il modulo
+
+Da dicembre 2026 il modulo (uguale per *Nuovo evento* e *Modifica evento*) è diviso in cinque blocchi:
+
+1. **L'evento**: titolo, sottotitolo, categorie, immagine, descrizione breve, testo esteso.
+2. **Quando e dove**: data, ora, luogo, nota breve.
+3. **Chi partecipa e quanto costa**: tipo di evento, prezzi, offerta, posti, scadenza iscrizioni, condizioni di cancellazione.
+4. **Pubblicazione**: stato, pagina Dettagli, impostazioni avanzate.
+5. **Link e foto dopo l'evento**: Instagram, Facebook, galleria.
+
+Sotto ogni campo c'è una riga che spiega cosa scriverci, con un esempio, e un'etichetta che dice dove si vede (*scheda*, *pagina Dettagli*, *prima di pagare*). Titolo, sottotitolo e luogo hanno un contatore dei caratteri.
+
+A destra c'è l'**anteprima della scheda**: mostra come apparirà l'evento nella pagina Eventi e si aggiorna mentre scrivi. Non salva nulla: per salvare servono *Crea evento* o *Salva modifiche*.
+
 ### Il minimo indispensabile
 
 - **Titolo**
@@ -146,25 +160,33 @@ Nella pagina Eventi le schede sono due per riga, e la riga con prezzo e pulsante
 - La **descrizione breve** sta in uno spazio fisso: se è lunga, nella scheda scorre. Il testo completo resta nella pagina di dettaglio.
 - Nella pagina di dettaglio il titolo si rimpicciolisce da solo per stare in due righe.
 
-### I prezzi: almeno uno è obbligatorio
+### Il tipo di evento
 
-Ci si iscrive a un evento solo pagando online, e il pagamento usa questi tre prezzi. Compilane uno o più:
+Nel blocco *Chi partecipa e quanto costa* si sceglie prima il tipo:
 
-- **Prezzo Singolo**: per chi si iscrive da solo, a persona.
-- **Prezzo Gruppo**: prezzo a persona per chi si iscrive in 2-6 persone, tipicamente più basso.
-- **Prezzo Aperitivo**: prezzo a persona del solo aperitivo. Si può scegliere da solo oppure aggiungere a Singolo o Gruppo, e non è mai scontato.
+| Tipo | Prezzi | Chi non è socio |
+|---|---|---|
+| **A pagamento, per i soci** (il caso normale dei corsi) | sì | si associa durante la prenotazione e paga anche la tessera |
+| **Gratuito, aperto a tutti** | no | partecipa; se vuole si associa pagando solo la tessera |
+| **A pagamento, aperto a tutti** (raro) | sì | partecipa senza associarsi |
+| **Gratuito, per i soci** | no | paga solo la tessera |
 
-Lasciando vuoto un campo, quella possibilità non viene offerta.
+Per i tipi gratuiti i prezzi spariscono dal modulo: chi si iscrive riceve subito la conferma via email.
 
-> Per mettere un evento in stato **Aperto** serve **almeno uno dei tre prezzi**: senza, il salvataggio si blocca con il messaggio "Per aprire le iscrizioni inserisci almeno un prezzo". Bozze ed eventi annunciati si possono salvare anche senza prezzi.
+### I prezzi
+
+- **Prezzo a persona**: quello che paga una persona. È anche il prezzo che compare sulla scheda: da dicembre 2026 c'è un solo campo, così il prezzo mostrato e quello pagato non possono più essere diversi.
+- **Per i gruppi** (facoltativo): prezzo a persona per chi si iscrive in 2-6 persone, tipicamente più basso.
+- **Aperitivo** (facoltativo): prezzo a persona del solo aperitivo. Si può scegliere da solo oppure aggiungere all'evento, e non è mai scontato.
+
+Lasciando vuoto un campo, quella possibilità non viene offerta. Scrivi sempre il prezzo pieno: lo sconto socio dal 2° evento si applica da solo al pagamento.
+
+> Per mettere un evento a pagamento in stato **Aperto** serve il **prezzo a persona** (o almeno quello di gruppo o dell'aperitivo): senza, il salvataggio si blocca con il messaggio "Per aprire le iscrizioni inserisci il prezzo a persona, oppure scegli un evento gratuito". Bozze ed eventi annunciati si possono salvare anche senza prezzi.
 
 Le vecchie "Modalità di partecipazione" sono state tolte a novembre 2026.
 
-**Evento gratuito** (da dicembre 2026): spunta la casella *Evento gratuito*. I campi dei prezzi si svuotano e si bloccano, perché un evento gratuito non può averne. Chi si iscrive riceve subito la conferma via email, senza passare da Stripe. Chi non è socio può associarsi nello stesso momento pagando solo la tessera. Per un evento aperto a tutti spunta anche *Aperto anche ai non soci*.
+**Prezzo in offerta**: per chi si iscrive entro una data (ad esempio 120 € ma 100 € entro il 25 dicembre) apri *Prezzo in offerta* e compila il prezzo e *Valida fino al*. Sulla scheda compaiono il prezzo pieno barrato, quello nuovo e "Offerta fino al…". Dal giorno dopo vale da solo il prezzo pieno.
 
-**Prezzo in offerta**: per chi si iscrive entro una data (ad esempio 120 € ma 100 € entro il 25 dicembre) compila *Prezzo Singolo in offerta* e *Offerta valida fino al*. Sulla scheda compaiono il prezzo pieno barrato, quello nuovo e "Offerta fino al…". Dal giorno dopo vale da solo il prezzo pieno.
-
-**Quota evento** è il campo da usare quando l'evento ha un prezzo unico e non serve distinguere nulla. **Quota iscrizione associativa inclusa** serve solo se il prezzo che hai messo comprende già la tessera, e indica quanta parte ne rappresenta: per ora è un promemoria interno, non compare sul sito.
 
 ### Posti e chiusura delle iscrizioni
 
@@ -173,11 +195,11 @@ Le vecchie "Modalità di partecipazione" sono state tolte a novembre 2026.
 - **Ridurre i posti**: non puoi scendere sotto i posti già prenotati o in pagamento. Il salvataggio si blocca con un messaggio.
 - **Iscrizioni entro il**: dopo quella data il sito non accetta più iscrizioni, anche se lo stato è *Aperto*.
 
-### Le tre caselle in fondo
+### Pubblicazione
 
-- **Aperto anche ai non soci**: se spuntata, si può partecipare senza associarsi, e associarsi diventa una scelta facoltativa. Se non lo è, chi non è socio deve associarsi: nel pagamento online la tessera viene aggiunta allo stesso pagamento dell'evento (capitolo 9).
-- **Pagamento online attivo**: normalmente lasciala spuntata, così chi si iscrive paga subito con carta, PayPal o Satispay. Togliendola, l'iscrizione viene registrata ma il pagamento lo raccogli tu a parte: quelle iscrizioni restano "In attesa pagamento manuale" finché non le confermi a mano.
-- **Pagina dettaglio attiva**: se la togli, la scheda dell'evento resta nell'elenco ma il link "Dettagli" non porta a nessuna pagina.
+- **Stato**: si sceglie tra i riquadri Bozza, Annunciato, Aperto, Chiuso, Annullato (vedi la tabella sopra).
+- **Mostra la pagina "Dettagli"**: se la togli, la scheda dell'evento resta nell'elenco ma il link "Dettagli" non porta a nessuna pagina.
+- **Impostazioni avanzate → Pagamento online attivo**: lasciala sempre spuntata, così chi si iscrive paga subito con carta, PayPal o Satispay. Togliendola, l'iscrizione viene registrata ma il pagamento lo raccogli tu a parte: quelle iscrizioni restano "In attesa pagamento manuale" finché non le confermi a mano.
 
 ### Condizioni di cancellazione
 
@@ -185,10 +207,9 @@ Testo mostrato a chi si iscrive, prima di pagare. Se prevedi rimborsi solo entro
 
 ### Dopo aver creato l'evento
 
-Con **Crea evento** l'evento compare nell'elenco. Poi apri **Modifica** sulla sua riga per fare le due cose che si possono fare solo su un evento che esiste:
+Con **Crea evento** l'evento compare nell'elenco. Se hai scelto un'immagine, viene caricata subito dopo la creazione (le foto dal telefono vengono rimpicciolite automaticamente, non serve prepararle).
 
-- **caricare l'immagine**: scegli il file e premi *Carica immagine*. Le foto dal telefono vengono rimpicciolite automaticamente, non serve prepararle. *Rimuovi immagine* la toglie.
-- **scrivere il testo esteso**, quello della pagina di dettaglio, più lungo della descrizione breve.
+In **Modifica** puoi poi cambiare o togliere l'immagine (*Carica immagine*, *Rimuovi immagine*: hanno effetto subito, senza *Salva modifiche*) e inserire immagini dentro la descrizione e il testo esteso.
 
 Quando l'evento è pronto, cambia lo stato in **Aperto** e salva: da quel momento è sul sito e accetta iscrizioni.
 

@@ -224,16 +224,31 @@
     var payload = leggiCampiEvento("ev-");
     if (mancaPrezzo(payload)) {
       mostraMessaggio(document.getElementById("crea-evento-status"),
-        "Per aprire le iscrizioni inserisci almeno un prezzo tra Singolo, Gruppo e Aperitivo.", true);
+        "Per aprire le iscrizioni inserisci il prezzo a persona, oppure scegli un evento gratuito.", true);
       return;
     }
+    var fileImmagine = document.getElementById("ev-immagine-file").files[0];
     apiFetchAuth("/api/eventi", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload)
     })
-      .then(function () {
-        mostraMessaggio(document.getElementById("crea-evento-status"), "Evento creato.", false);
+      .then(function (creato) {
+        // L'immagine si carica solo su un evento che esiste: subito dopo la
+        // creazione, con lo stesso endpoint di "Modifica".
+        if (!fileImmagine || !creato || !creato.id) return { immagine: false };
+        return ridimensionaImmagine(fileImmagine, 1600, 0.8)
+          .then(function (blob) {
+            var formData = new FormData();
+            formData.append("file", blob, "evento.jpg");
+            return apiFetchAuth("/api/eventi/" + creato.id + "/immagine", { method: "POST", body: formData });
+          })
+          .then(function () { return { immagine: true }; }, function (err) { return { immagine: false, errore: err.message }; });
+      })
+      .then(function (esito) {
+        mostraMessaggio(document.getElementById("crea-evento-status"),
+          esito.errore ? "Evento creato, ma l'immagine non è stata caricata (" + esito.errore + "): caricala da \"Modifica\"." : "Evento creato.",
+          Boolean(esito.errore));
         caricaEventi();
       })
       .catch(function (err) { mostraMessaggio(document.getElementById("crea-evento-status"), err.message, true); });
@@ -245,7 +260,6 @@
   }
 
   function leggiCampiEvento(prefix) {
-    var quota = document.getElementById(prefix + "quota").value;
     var quotaIscrizione = document.getElementById(prefix + "quota-iscrizione").value;
     var posti = document.getElementById(prefix + "posti").value;
     var prezzoSingolo = document.getElementById(prefix + "prezzo-singolo").value;
@@ -262,7 +276,10 @@
       notaEvento: document.getElementById(prefix + "nota").value.trim() || null,
       categoria: document.getElementById(prefix + "categoria").value || null,
       categoriaSecondaria: document.getElementById(prefix + "categoria-secondaria").value || null,
-      quotaEvento: quota ? parseFloat(quota) : null,
+      // Un solo prezzo in admin: quello mostrato sulla scheda (quotaEvento)
+      // è sempre uguale a quello pagato (prezzoSingolo), così non possono
+      // più divergere.
+      quotaEvento: prezzoSingolo ? parseFloat(prezzoSingolo) : null,
       quotaIscrizioneInclusa: quotaIscrizione ? parseFloat(quotaIscrizione) : null,
       postiMax: posti ? parseInt(posti, 10) : null,
       scadenzaIscrizione: document.getElementById(prefix + "scadenza-iscrizione").value || null,
@@ -308,10 +325,157 @@
       el.disabled = gratuito;
     });
   }
+  // --- Modulo evento a blocchi (dicembre 2026) ---
+  // "Tipo di evento" e "Stato" sono scelte a riquadri: sotto restano le
+  // caselle gratuito/aperto-non-soci e il select dello stato, nascosti, che
+  // leggiCampiEvento legge come prima.
+  var TIPI = {
+    soci: { gratuito: false, aperto: false },
+    tutti: { gratuito: false, aperto: true },
+    "gratis-tutti": { gratuito: true, aperto: true },
+    "gratis-soci": { gratuito: true, aperto: false }
+  };
+  var immagineAnteprima = { "ev-": null, "mod-ev-": null };
+  var quotaTesseraAnteprima = 15;
+  window.trameFetch("/api/impostazioni")
+    .then(function (imp) { if (imp && imp.quotaIscrizioneSoci != null) quotaTesseraAnteprima = Number(imp.quotaIscrizioneSoci); })
+    .catch(function () { /* l'anteprima resta con 15 € */ });
+
+  function applicaTipo(prefix) {
+    var scelta = document.querySelector('input[name="' + prefix + 'tipo"]:checked');
+    var tipo = TIPI[scelta ? scelta.value : "soci"];
+    document.getElementById(prefix + "gratuito").checked = tipo.gratuito;
+    document.getElementById(prefix + "aperto-non-soci").checked = tipo.aperto;
+    document.getElementById(prefix + "prezzi").hidden = tipo.gratuito;
+    document.getElementById(prefix + "gratis-nota").hidden = !tipo.gratuito;
+    aggiornaCampiGratuito(prefix);
+  }
+
+  function impostaSceltaDaCampi(prefix) {
+    var gratuito = document.getElementById(prefix + "gratuito").checked;
+    var aperto = document.getElementById(prefix + "aperto-non-soci").checked;
+    var valore = gratuito ? (aperto ? "gratis-tutti" : "gratis-soci") : (aperto ? "tutti" : "soci");
+    document.querySelector('input[name="' + prefix + 'tipo"][value="' + valore + '"]').checked = true;
+    var stato = document.getElementById(prefix + "stato").value || "bozza";
+    document.querySelector('input[name="' + prefix + 'stato-scelta"][value="' + stato + '"]').checked = true;
+    applicaTipo(prefix);
+  }
+
+  var ETICHETTE_ANTEPRIMA = {
+    yoga: "Yoga", fotografia: "Fotografia", pasticceria: "Pasticceria", canto: "Canto", ballo: "Ballo",
+    teatro: "Teatro", disegno: "Disegno", "trekking-urbano": "Itinerari urbani", viaggi: "Viaggi"
+  };
+  var ICONE_ANTEPRIMA = { yoga: "🧘", fotografia: "📷", pasticceria: "🧁", canto: "🎤", ballo: "💃", teatro: "🎭", disegno: "🎨", "trekking-urbano": "🥾", viaggi: "🧳" };
+
+  function euroAnteprima(n) {
+    return Number(n).toLocaleString("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+  }
+
+  // Stessa struttura della scheda pubblica (events.js): solo per vedere
+  // come apparirà, non salva nulla.
+  function aggiornaAnteprimaScheda(prefix) {
+    var box = document.getElementById(prefix + "anteprima");
+    if (!box) return;
+    function v(id) { return document.getElementById(prefix + id).value; }
+    var gratuito = document.getElementById(prefix + "gratuito").checked;
+    var aperto = document.getElementById(prefix + "aperto-non-soci").checked;
+    var stato = v("stato");
+    var cat = v("categoria"), cat2 = v("categoria-secondaria");
+    var etichetta = [cat && ETICHETTE_ANTEPRIMA[cat], cat2 && cat2 !== cat && ETICHETTE_ANTEPRIMA[cat2]].filter(Boolean).join(" · ");
+    var data = v("data");
+    var meta = ["<span>🗓️ " + (data ? data.split("-").reverse().join("/") : "Data da definire") + "</span>"];
+    if (v("ora")) meta.push("<span>🕐 " + escapeHtml(v("ora")) + "</span>");
+    meta.push('<span class="event-card__meta-luogo">📍 ' + escapeHtml(v("luogo") || "Da definire") + "</span>");
+    if (v("nota")) meta.push("<span>📝 " + escapeHtml(v("nota")) + "</span>");
+
+    var prezzo = parseFloat(v("prezzo-singolo")), offerta = parseFloat(v("prezzo-singolo-offerta")), fino = v("offerta-fino");
+    var oggi = new Date().toISOString().slice(0, 10);
+    var inOfferta = !gratuito && !isNaN(offerta) && fino && fino >= oggi && offerta < prezzo;
+    var mostrato = inOfferta ? offerta : prezzo;
+    var prezzoHtml = gratuito ? "Gratuito" : (isNaN(prezzo) ? "" : (inOfferta ? '<s class="event-card__price-pieno">' + euroAnteprima(prezzo) + "</s> " : "") + euroAnteprima(mostrato));
+    var nota;
+    if (aperto) {
+      nota = "<p class=\"event-card__nota-iscrizione\">Se vuoi, durante l'iscrizione puoi anche associarti a TraMe.</p>";
+    } else if (gratuito || isNaN(mostrato)) {
+      nota = "<p class=\"event-card__nota-iscrizione\">Non sei ancora socio? Ti associ durante l'iscrizione" +
+        (gratuito ? ": paghi solo la tessera da " + euroAnteprima(quotaTesseraAnteprima) + "." : ".") + "</p>";
+    } else {
+      nota = "<p class=\"event-card__nota-iscrizione\">Non sei ancora socio? Ti associ durante la prenotazione.</p>" +
+        '<p class="event-card__nota-iscrizione event-card__nota-iscrizione--prezzo"><span>La prima volta, tessera da ' +
+        euroAnteprima(quotaTesseraAnteprima) + " inclusa</span><strong>" + euroAnteprima(mostrato + quotaTesseraAnteprima) + "</strong></p>";
+    }
+    var pulsante = stato === "annunciato" ? '<span class="btn btn--primary btn--small">Informami quando parte →</span>'
+      : stato === "aperto" ? '<span class="btn btn--primary btn--small">' + (gratuito ? "Iscriviti gratis →" : "Prenota →") + "</span>"
+      : '<span class="btn btn--outline btn--small" style="opacity:.6;">Iscrizioni chiuse</span>';
+    var url = immagineAnteprima[prefix];
+    var media = url ? '<img src="' + escapeHtml(url) + '" alt="" class="event-card__image">'
+      : '<span class="event-card__media-icon" aria-hidden="true">' + (ICONE_ANTEPRIMA[cat] || "🗓️") + "</span>";
+    var avviso = stato === "bozza" || stato === "annullato"
+      ? '<p class="form-note" style="margin:0 0 10px;">Con lo stato "' + (stato === "bozza" ? "Bozza" : "Annullato") + '" la scheda non si vede sul sito.</p>' : "";
+    var quill = quillEditors[prefix + "descrizione"];
+    var descrizione = quill ? quill.root.innerHTML : "";
+    var div = document.createElement("div");
+    div.innerHTML = descrizione;
+    div.querySelectorAll("script, iframe, object, embed").forEach(function (n) { n.remove(); });
+    div.querySelectorAll("*").forEach(function (n) {
+      Array.prototype.slice.call(n.attributes).forEach(function (a) { if (/^on/i.test(a.name)) n.removeAttribute(a.name); });
+    });
+
+    box.innerHTML = avviso +
+      '<article class="event-card"><div class="event-card__media">' + media +
+      (etichetta ? '<span class="event-card__badge">' + escapeHtml(etichetta) + "</span>" : "") +
+      (stato === "annunciato" ? '<span class="event-card__badge event-card__badge--stato">Prossimamente</span>' : "") +
+      (inOfferta ? '<span class="event-card__badge event-card__badge--offerta">Offerta fino al ' +
+        new Date(fino + "T12:00:00").toLocaleDateString("it-IT", { day: "numeric", month: "long" }) + "</span>" : "") +
+      '</div><div class="event-card__body">' +
+      '<h3 class="event-card__title">' + escapeHtml(v("titolo") || "Titolo dell'evento") + "</h3>" +
+      '<p class="event-card__subtitle">' + escapeHtml(v("sottotitolo")) + "</p>" +
+      '<p class="event-card__meta">' + meta.join("") + "</p>" +
+      '<div class="event-card__desc">' + div.innerHTML + "</div>" +
+      (document.getElementById(prefix + "dettagli-attivi").checked ? '<span class="event-card__details-link">Dettagli →</span>' : "") +
+      '<div class="event-card__footer"><span class="event-card__price-block"><span class="event-card__price">' + prezzoHtml + "</span>" +
+      '<span class="event-card__price-socio">' + (aperto ? "Aperto a tutti" : "Riservato ai soci") + "</span></span>" +
+      '<div class="event-card__actions">' + pulsante + "</div></div>" +
+      '<div class="event-card__note">' + nota + "</div></div></article>";
+
+    document.querySelectorAll('[data-conta^="' + prefix + '"]').forEach(function (el) {
+      var campo = document.getElementById(el.getAttribute("data-conta"));
+      if (!campo) return;
+      var n = campo.value.length, max = Number(el.getAttribute("data-max"));
+      el.textContent = n + " / " + max;
+      el.classList.toggle("ae-contatore--oltre", n > max);
+    });
+  }
+
   ["ev-", "mod-ev-"].forEach(function (prefix) {
-    var casella = document.getElementById(prefix + "gratuito");
-    if (casella) casella.addEventListener("change", function () { aggiornaCampiGratuito(prefix); });
+    document.querySelectorAll('input[name="' + prefix + 'tipo"]').forEach(function (r) {
+      r.addEventListener("change", function () { applicaTipo(prefix); aggiornaAnteprimaScheda(prefix); });
+    });
+    document.querySelectorAll('input[name="' + prefix + 'stato-scelta"]').forEach(function (r) {
+      r.addEventListener("change", function () {
+        document.getElementById(prefix + "stato").value = r.value;
+        aggiornaAnteprimaScheda(prefix);
+      });
+    });
+    var pannello = document.getElementById(prefix === "ev-" ? "pannello-nuovo-evento" : "evento-dettaglio");
+    pannello.addEventListener("input", function () { aggiornaAnteprimaScheda(prefix); });
+    pannello.addEventListener("change", function () { aggiornaAnteprimaScheda(prefix); });
+    var quill = quillEditors[prefix + "descrizione"];
+    if (quill) quill.on("text-change", function () { aggiornaAnteprimaScheda(prefix); });
   });
+
+  document.getElementById("ev-immagine-file").addEventListener("change", function () {
+    var f = this.files && this.files[0];
+    immagineAnteprima["ev-"] = f ? URL.createObjectURL(f) : null;
+    aggiornaAnteprimaScheda("ev-");
+  });
+  document.getElementById("mod-ev-immagine-file").addEventListener("change", function () {
+    var f = this.files && this.files[0];
+    if (f) { immagineAnteprima["mod-ev-"] = URL.createObjectURL(f); aggiornaAnteprimaScheda("mod-ev-"); }
+  });
+
+  impostaSceltaDaCampi("ev-");
+  aggiornaAnteprimaScheda("ev-");
 
   var STATO_EVENTO_LABELS = {
     bozza: "Bozza", annunciato: "Annunciato", aperto: "Aperto", chiuso: "Chiuso", annullato: "Annullato"
@@ -398,17 +562,22 @@
     document.getElementById("mod-ev-aperto-non-soci").checked = Boolean(evento.apertoNonSoci);
     document.getElementById("mod-ev-gratuito").checked = Boolean(evento.gratuito);
     document.getElementById("mod-ev-dettagli-attivi").checked = Boolean(evento.dettagliAttivi);
-    document.getElementById("mod-ev-prezzo-singolo").value = evento.prezzoSingolo != null ? evento.prezzoSingolo : "";
+    // Eventi vecchi con la sola "Quota evento": il prezzo a persona parte da lì.
+    var prezzoPersona = evento.prezzoSingolo != null ? evento.prezzoSingolo : evento.quotaEvento;
+    document.getElementById("mod-ev-prezzo-singolo").value = prezzoPersona != null ? prezzoPersona : "";
     document.getElementById("mod-ev-prezzo-gruppo").value = evento.prezzoGruppoPersona != null ? evento.prezzoGruppoPersona : "";
     document.getElementById("mod-ev-prezzo-singolo-offerta").value = evento.prezzoSingoloOfferta != null ? evento.prezzoSingoloOfferta : "";
     document.getElementById("mod-ev-prezzo-gruppo-offerta").value = evento.prezzoGruppoPersonaOfferta != null ? evento.prezzoGruppoPersonaOfferta : "";
     document.getElementById("mod-ev-offerta-fino").value = evento.offertaFino ? String(evento.offertaFino).slice(0, 10) : "";
-    aggiornaCampiGratuito("mod-ev-");
     document.getElementById("mod-ev-prezzo-aperitivo").value = evento.prezzoAperitivoPersona != null ? evento.prezzoAperitivoPersona : "";
+    document.getElementById("mod-ev-offerta-box").open = evento.prezzoSingoloOfferta != null || evento.prezzoGruppoPersonaOfferta != null || Boolean(evento.offertaFino);
     // Assente sugli eventi creati prima di questo campo: di default attivo,
     // coerente con "prima non esisteva l'alternativa, Stripe era l'unica via".
     document.getElementById("mod-ev-pagamento-online-attivo").checked = evento.pagamentoOnlineAttivo !== false;
     document.getElementById("mod-ev-stato").value = evento.stato;
+    impostaSceltaDaCampi("mod-ev-");
+    immagineAnteprima["mod-ev-"] = evento.immagineUrl || null;
+    aggiornaAnteprimaScheda("mod-ev-");
     document.getElementById("evento-posti-info").textContent = evento.postiMax
       ? "Posti disponibili: " + evento.postiDisponibili + " / " + evento.postiMax
       : "Nessun limite di posti impostato.";
@@ -431,6 +600,8 @@
   });
 
   function aggiornaAnteprimaImmagine(url) {
+    immagineAnteprima["mod-ev-"] = url || null;
+    aggiornaAnteprimaScheda("mod-ev-");
     var img = document.getElementById("mod-ev-immagine-anteprima");
     if (url) {
       img.src = url;
@@ -445,7 +616,7 @@
     var payload = leggiCampiEvento("mod-ev-");
     if (mancaPrezzo(payload)) {
       mostraMessaggio(document.getElementById("modifica-evento-status"),
-        "Per aprire le iscrizioni inserisci almeno un prezzo tra Singolo, Gruppo e Aperitivo.", true);
+        "Per aprire le iscrizioni inserisci il prezzo a persona, oppure scegli un evento gratuito.", true);
       return;
     }
     apiFetchAuth("/api/eventi/" + stato.eventoCorrenteId, {
