@@ -2171,7 +2171,14 @@ p {
 
 @media (min-width: 721px) {
   .event-card__note {
-    height: var(--altezza-note-scheda, 62px);
+    /* Misurato: fino a 900px la nota per i non soci va su 5 righe. */
+    height: 104px;
     overflow: hidden;
+  }
+}
+
+@media (min-width: 900px) {
+  .event-card__note {
+    height: 62px;
   }
 }
