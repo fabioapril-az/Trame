@@ -2270,7 +2270,7 @@ p {
 .ap-riga__nome { font-weight: 700; font-size: 1.08rem; }
 .ap-riga__email { font-size: 0.85rem; color: var(--color-ink-soft, #5c5349); overflow-wrap: anywhere; }
 .ap-riga__etichette { display: flex; flex-wrap: wrap; gap: 6px; }
-.ap-tag { font-size: 0.78rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #f1e9dc; color: #5c5349; }
+.ap-tag { font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: #f1e9dc; color: #5c5349; }
 .ap-tag--nofoto { background: #b23b3b; color: #fff; }
 .ap-tag--grigio { background: #ece7df; color: #5c5349; }
 .ap-tag--avviso { background: #fbe7cf; color: #7a4a12; }
