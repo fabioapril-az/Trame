@@ -519,6 +519,7 @@
             '<td>' +
             '<button type="button" class="btn btn--outline btn--small" data-action="modifica">Modifica</button> ' +
             '<button type="button" class="btn btn--outline btn--small" data-action="iscritti">Iscritti</button> ' +
+            '<a class="btn btn--outline btn--small" href="appello.html?id=' + encodeURIComponent(ev.id) + '">Appello</a> ' +
             '<button type="button" class="btn btn--outline btn--small" data-action="interessati">Interessati</button> ' +
             '<button type="button" class="btn btn--outline btn--small" data-action="elimina">Elimina</button>' +
             '</td>';
