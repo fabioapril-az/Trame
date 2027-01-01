@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Appello — Progetto TraMe</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f6f0e4">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500&family=Caveat:wght@500;600;700&family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="ap-body">
+  <header class="site-header">
+    <div class="container admin-header">
+      <a href="admin.html" class="logo">
+        <img src="assets/img/logo-icon.png" alt="" class="logo__icon logo__icon--header">
+        <span class="logo__text">
+          <span class="logo__word">TraMe</span>
+          <span class="logo__tagline">appello</span>
+        </span>
+      </a>
+      <div class="admin-header__user">
+        <span id="auth-user-label">Non collegato</span>
+        <button type="button" class="btn btn--primary btn--small" id="btn-login">Accedi</button>
+        <button type="button" class="btn btn--outline btn--small" id="btn-logout" hidden>Esci</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="ap-main">
+    <div class="container">
+      <p class="form-note" id="auth-gate-note">Accedi con il tuo account Microsoft per fare l'appello.</p>
+    </div>
+
+    <!-- Appello dal telefono: elenco iscritti confermati di un evento
+         (GET /api/eventi/{id}/iscritti, lo stesso del backoffice) e un tocco
+         per segnare chi è presente. Le spunte restano SOLO su questo
+         telefono (localStorage, chiave "trame-appello-<id evento>"): si
+         salvano gli id delle iscrizioni e l'ora della spunta, mai nomi o
+         email. Nessuna scrittura sul server — scelta dell'utente (1/1/2027):
+         l'appello lo fa una persona sola, da un solo telefono. -->
+    <div id="area-riservata" hidden>
+      <div class="container ap-container">
+        <label class="ap-evento" for="ap-evento">Evento
+          <select id="ap-evento"></select>
+        </label>
+
+        <div class="ap-barra" id="ap-barra" hidden>
+          <div class="ap-conteggio">
+            <strong id="ap-presenti">0</strong> presenti su <span id="ap-totale">0</span>
+            <span class="ap-conteggio__foto" id="ap-nofoto" hidden></span>
+          </div>
+          <div class="ap-strumenti">
+            <input type="search" id="ap-cerca" placeholder="Cerca un nome" aria-label="Cerca un nome" autocomplete="off">
+            <label class="ap-solo"><input type="checkbox" id="ap-solo-mancanti"> Solo chi manca</label>
+          </div>
+        </div>
+
+        <p class="form-note" id="ap-status" role="status" hidden></p>
+
+        <ul class="ap-lista" id="ap-lista"></ul>
+
+        <div class="ap-fondo" id="ap-fondo" hidden>
+          <button type="button" class="btn btn--outline btn--small" id="ap-aggiorna">Aggiorna elenco</button>
+          <button type="button" class="btn btn--outline btn--small" id="ap-azzera">Togli tutte le spunte</button>
+          <p class="form-note">Le spunte restano solo su questo telefono, anche se chiudi o ricarichi la pagina.
+            Da un altro telefono o dal computer non si vedono.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@azure/msal-browser@5.19.0/lib/msal-browser.min.js"></script>
+  <script src="assets/js/trame-config.js"></script>
+  <script src="assets/js/trame-api.js"></script>
+  <script src="assets/js/msal-auth.js"></script>
+  <script src="assets/js/admin-appello.js"></script>
+</body>
+</html>

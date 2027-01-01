@@ -227,6 +227,7 @@ Su ogni riga:
 
 - **Modifica**: apre tutti i campi dell'evento, più immagine e posti disponibili. Ricordati di **Salva modifiche**; **Chiudi** esce senza salvare.
 - **Iscritti**: l'elenco di chi si è iscritto. Vedi sotto.
+- **Appello**: apre la pagina per fare l'appello dal telefono il giorno dell'evento. Vedi sotto.
 - **Interessati**: chi ha lasciato l'email su un evento *Annunciato*. Sola consultazione, con l'indicazione di chi ha acconsentito alla newsletter.
 - **Elimina**: **non reversibile, e cancella anche gli iscritti.** Da usare solo su eventi creati per errore o per prova. Un evento che non si è svolto va messo in *Annullato*, non eliminato: così resta la storia.
 
@@ -243,6 +244,19 @@ I pulsanti disponibili:
 - **Segna come rimborsato** / **Rimborsa gruppo** / **Rimborsa pacchetto**: **registrano soltanto** che il rimborso è avvenuto. **I soldi si restituiscono prima dalla dashboard di Stripe**: questi pulsanti non muovono denaro, tengono solo allineata la nostra situazione. Inoltre **abbassano di uno il contatore dello sconto socio** per ogni data pagata da ciascun socio coinvolto. "Rimborsa gruppo" compare quando un unico pagamento copre più righe (un gruppo, o iscrizione più aperitivo) e le sistema tutte insieme. "Rimborsa pacchetto" compare sulle iscrizioni nate da un acquisto a più date (capitolo 8): segna rimborsate tutte le righe di quell'acquisto, **anche quelle sulle altre date collegate**.
 - **Conferma pagamento ricevuto**: compare sulle iscrizioni in attesa di pagamento manuale, cioè sugli eventi con il pagamento online disattivato. Premilo quando hai davvero incassato.
 - **Registra pagamento** / **Correggi pagamento**: vedi il capitolo 6.
+
+### L'appello dal telefono (appello.html)
+
+Il giorno dell'evento apri **appello.html** dal telefono ed entra con il solito account Microsoft. Ci arrivi anche dal pulsante **Appello** sulla riga dell'evento, oppure dal collegamento in cima alla pagina admin. In alto scegli l'evento: di partenza c'è il prossimo in calendario.
+
+- Vedi solo le iscrizioni **confermate** e quelle **da pagare** (pagamento manuale, con la cifra), in ordine di cognome.
+- **Tocca un nome** per segnarlo presente: diventa verde, con l'ora della spunta. Toccalo di nuovo per togliere la spunta.
+- In alto c'è sempre il conteggio **presenti su iscritti**. Le iscrizioni di gruppo contano per il numero di persone.
+- Chi **non vuole comparire nelle foto** ha l'etichetta rossa **NO foto** e il bordo rosso. In alto c'è anche quante persone sono.
+- **Cerca un nome** filtra l'elenco. **Solo chi manca** nasconde chi è già arrivato.
+- **Aggiorna elenco** rilegge gli iscritti, se qualcuno si è iscritto all'ultimo momento, e le spunte restano. **Togli tutte le spunte** ricomincia da capo.
+
+**Le spunte restano solo su quel telefono**, anche se chiudi o ricarichi la pagina, ma da un altro telefono o dal computer non si vedono. Sul telefono si salvano soltanto le spunte, non nomi o email. L'appello quindi lo fa una persona sola, da un solo telefono. Con la navigazione privata le spunte possono perdersi ricaricando la pagina.
 
 ### Scheda Talenti
 

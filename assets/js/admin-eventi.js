@@ -519,6 +519,7 @@
             '<td>' +
             '<button type="button" class="btn btn--outline btn--small" data-action="modifica">Modifica</button> ' +
             '<button type="button" class="btn btn--outline btn--small" data-action="iscritti">Iscritti</button> ' +
+            '<a class="btn btn--outline btn--small" href="appello.html?id=' + encodeURIComponent(ev.id) + '">Appello</a> ' +
             '<button type="button" class="btn btn--outline btn--small" data-action="interessati">Interessati</button> ' +
             '<button type="button" class="btn btn--outline btn--small" data-action="elimina">Elimina</button>' +
             '</td>';
@@ -648,7 +649,7 @@
   };
   // Il valore a DB è "non_socio": senza etichetta la colonna Tipo mostrava
   // l'underscore così com'era (segnalato dall'utente su uno screenshot).
-  var TIPO_ISCRIZIONE_LABELS = { socio: "Socio", non_socio: "Non socio" };
+  var TIPO_ISCRIZIONE_LABELS = { socio: "Socio", socio_attivo: "Socio", non_socio: "Non socio" };
 
   function caricaIscritti(eventoId) {
     return apiFetchAuth("/api/eventi/" + eventoId + "/iscritti")

@@ -2244,3 +2244,41 @@ p {
   font-size: 0.9rem;
   color: var(--color-terracotta-dark);
 }
+
+/* ===== Appello dal telefono (appello.html) ===== */
+.ap-main { padding: 18px 0 48px; }
+.ap-container { max-width: 640px; }
+.ap-evento { display: block; font-weight: 700; font-size: 0.9rem; margin: 0 0 12px; }
+.ap-evento select { display: block; width: 100%; margin-top: 6px; padding: 12px; font: inherit; font-weight: 600; border: 1px solid #d9ccb8; border-radius: 10px; background: #fff; color: var(--color-ink, #221f1a); }
+.ap-barra { position: sticky; top: 0; z-index: 5; background: var(--color-cream, #f6f0e4); padding: 10px 0 12px; border-bottom: 1px solid #e6d9c5; margin-bottom: 12px; }
+.ap-conteggio { font-size: 1.05rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.ap-conteggio strong { font-family: var(--font-heading); font-size: 1.9rem; line-height: 1; color: var(--color-sage-dark, #6b7a46); }
+.ap-conteggio__foto { font-weight: 700; color: #b23b3b; }
+.ap-strumenti { display: flex; gap: 10px; align-items: center; margin-top: 10px; }
+.ap-strumenti input[type="search"] { flex: 1; min-width: 0; padding: 11px 12px; font: inherit; border: 1px solid #d9ccb8; border-radius: 10px; background: #fff; }
+.ap-solo { display: flex; align-items: center; gap: 6px; font-size: 0.9rem; white-space: nowrap; }
+.ap-solo input { width: 20px; height: 20px; }
+.ap-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ap-lista li { display: flex; gap: 8px; align-items: stretch; }
+.ap-riga { flex: 1; display: flex; gap: 14px; align-items: center; text-align: left; width: 100%; min-height: 64px; padding: 12px 14px; font: inherit; color: var(--color-ink, #221f1a); background: #fff; border: 1px solid #e6d9c5; border-radius: 14px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ap-riga:focus-visible { outline: 3px solid var(--color-terracotta-dark, #a9603a); outline-offset: 2px; }
+.ap-riga__segno { flex: 0 0 34px; height: 34px; border-radius: 50%; border: 2px solid #c7b9a3; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.15rem; color: #fff; }
+.ap-riga.is-presente { background: #eef1e6; border-color: #b9c39c; }
+.ap-riga.is-presente .ap-riga__segno { background: var(--color-sage-dark, #6b7a46); border-color: var(--color-sage-dark, #6b7a46); }
+.ap-riga.is-nofoto { border-left: 5px solid #b23b3b; }
+.ap-riga__corpo { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.ap-riga__nome { font-weight: 700; font-size: 1.08rem; }
+.ap-riga__email { font-size: 0.85rem; color: var(--color-ink-soft, #5c5349); overflow-wrap: anywhere; }
+.ap-riga__etichette { display: flex; flex-wrap: wrap; gap: 6px; }
+.ap-tag { font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: #f1e9dc; color: #5c5349; }
+.ap-tag--nofoto { background: #b23b3b; color: #fff; }
+.ap-tag--grigio { background: #ece7df; color: #5c5349; }
+.ap-tag--avviso { background: #fbe7cf; color: #7a4a12; }
+.ap-tag--ok { background: transparent; color: var(--color-sage-dark, #6b7a46); padding-left: 0; }
+.ap-tel { flex: 0 0 56px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; text-decoration: none; background: #fff; border: 1px solid #e6d9c5; border-radius: 14px; }
+.ap-fondo { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.ap-fondo .form-note { flex-basis: 100%; margin: 4px 0 0; }
+/* Sull'appello la barra col conteggio resta in alto mentre scorri: l'intestazione non segue */
+.ap-body { overflow-x: clip; }
+.ap-body .site-header { position: static; }
+@media (max-width: 480px) { .ap-body #auth-user-label { display: none; } }
