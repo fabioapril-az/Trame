@@ -147,7 +147,7 @@
       }
       if (i.consensoFoto === false) etichetta("NO foto", "ap-tag--nofoto");
       else if (i.consensoFoto == null && "consensoFoto" in i) etichetta("foto: non indicato", "ap-tag--grigio");
-      if (i.tipoIscrizione === "socio") etichetta(i.numeroTessera ? "Socio · tessera " + i.numeroTessera : "Socio");
+      if (String(i.tipoIscrizione || "").indexOf("socio") === 0) etichetta(i.numeroTessera ? "Socio · tessera " + i.numeroTessera : "Socio");
       if (persone(i) > 1) etichetta("× " + persone(i) + " persone");
       if (!nome && i.opzionePartecipazioneNome) etichetta(i.opzionePartecipazioneNome);
       if (i.stato === "in_attesa_pagamento_manuale") {

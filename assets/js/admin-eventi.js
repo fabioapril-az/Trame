@@ -649,7 +649,7 @@
   };
   // Il valore a DB è "non_socio": senza etichetta la colonna Tipo mostrava
   // l'underscore così com'era (segnalato dall'utente su uno screenshot).
-  var TIPO_ISCRIZIONE_LABELS = { socio: "Socio", non_socio: "Non socio" };
+  var TIPO_ISCRIZIONE_LABELS = { socio: "Socio", socio_attivo: "Socio", non_socio: "Non socio" };
 
   function caricaIscritti(eventoId) {
     return apiFetchAuth("/api/eventi/" + eventoId + "/iscritti")
